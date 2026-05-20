@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpa | Premium Visual Pet Care Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Swiper.js Slider CSS & JS for Premium Carousel Experiences -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Global Favicon System -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const direction = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', direction);
+        })();
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A373',
+                        secondary: '#FAEDCD',
+                        accent: '#CCD5AE',
+                        bg: '#FEFAE0',
+                        dark: '#4E5244'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 163, 115, 0.25);
+        }
+        .dark .glass-card {
+            background: rgba(28, 28, 28, 0.75) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark body {
+            background-color: #0c0d0a !important;
+            color: #f8fafc !important;
+        }
+        .dark nav {
+            background-color: rgba(18, 18, 18, 0.85) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark footer {
+            background-color: #080806 !important;
+        }
+        
+        /* Swiper slider customized controls */
+        .swiper-button-next, .swiper-button-prev {
+            color: #D4A373 !important;
+            background: rgba(255, 255, 255, 0.9);
+            width: 3rem !important;
+            height: 3rem !important;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .dark .swiper-button-next, .dark .swiper-button-prev {
+            background: rgba(30, 30, 30, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 1.1rem !important;
+            font-weight: bold;
+        }
+        .swiper-pagination-bullet-active {
+            background: #D4A373 !important;
+        }
+
+        /* Hotspot marker styling */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .hotspot-glow {
+            animation: pulse-ring 2.5s infinite;
+        }
+
+        /* Interactive Before/After slider styled ranges */
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #D4A373;
+            border: 3px solid #ffffff;
+            cursor: ew-resize;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        .dark .slider-input::-webkit-slider-thumb {
+            border-color: #1a1a1a;
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float-slow 5s ease-in-out infinite;
+        }
+
+        [dir="rtl"] .ml-auto {
+            margin-right: auto;
+            margin-left: unset;
+        }
+        [dir="rtl"] .mr-auto {
+            margin-left: auto;
+            margin-right: unset;
+        }
+    
+        /* Premium Hamburger Animation styles */
+        #mobileMenuBtn.active .hamburger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Global Style Enhancements for High Visibility & Contrast (Light/Dark Modes) */
+        
+        /* Font visibility and readability enhancements */
+        body, p, span, a, label, input, select, textarea, h1, h2, h3, h4, h5, h6 {
+            text-shadow: 0 0 1px rgba(0, 0, 0, 0.01);
+        }
+        
+        /* Make text distinct and visible in dark mode */
+        
+        /* Light Mode solid high-contrast text shades (resolves low-opacity visibility issues on warm cream background) */
+        .text-dark\/95 { color: #4E5244 !important; }
+        .text-dark\/90 { color: #4E5244 !important; }
+        .text-dark\/85 { color: #535749 !important; }
+        .text-dark\/80 { color: #5c6052 !important; }
+        .text-dark\/75 { color: #5c6052 !important; }
+        .text-dark\/70 { color: #5c6052 !important; }
+        .text-dark\/60 { color: #696d5e !important; }
+        .text-dark\/50 { color: #696d5e !important; }
+        .text-dark\/40 { color: #707465 !important; }
+        .text-dark\/30 { color: #767a6b !important; }
+        .text-dark\/20 { color: #767a6b !important; }
+
+        /* Dark Mode solid high-contrast text shades */
+        .dark .text-dark { color: #f8fafc !important; }
+        .dark .text-dark\/95 { color: rgba(248, 250, 252, 0.95) !important; }
+        .dark .text-dark\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+        .dark .text-dark\/85 { color: rgba(248, 250, 252, 0.85) !important; }
+        .dark .text-dark\/80 { color: #f1f5f9 !important; }
+        .dark .text-dark\/75 { color: #f1f5f9 !important; }
+        .dark .text-dark\/70 { color: #e2e8f0 !important; }
+        .dark .text-dark\/60 { color: #cbd5e1 !important; }
+        .dark .text-dark\/50 { color: #cbd5e1 !important; }
+        .dark .text-dark\/40 { color: #94a3b8 !important; }
+        .dark .text-dark\/30 { color: #94a3b8 !important; }
+        .dark .text-dark\/20 { color: #78889b !important; }
+        
+        /* High Contrast White Text Opacities on Dark Backgrounds */
+        .text-white\/95 { color: rgba(255, 255, 255, 0.95) !important; }
+        .text-white\/90 { color: rgba(255, 255, 255, 0.9) !important; }
+        .text-white\/85 { color: rgba(255, 255, 255, 0.85) !important; }
+        .text-white\/80 { color: #f1f5f9 !important; }
+        .text-white\/75 { color: #f1f5f9 !important; }
+        .text-white\/70 { color: #e2e8f0 !important; }
+        .text-white\/60 { color: #cbd5e1 !important; }
+        .text-white\/50 { color: #cbd5e1 !important; }
+        .text-white\/40 { color: #94a3b8 !important; }
+        .text-white\/30 { color: #94a3b8 !important; }
+        .text-white\/20 { color: #78889b !important; }
+        
+        /* Border visibility in dark mode */
+        .dark .border-secondary,
+        .dark .border-secondary\/80,
+        .dark .border-secondary\/60,
+        .dark .border-secondary\/40,
+        .dark .border-secondary\/20,
+        .dark .border-primary\/20,
+        .dark .border-white\/20,
+        .dark .border-white\/50,
+        .dark .border-white\/10,
+        .dark .border-secondary\/40,
+        .dark .border-neutral-800 {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Make section borders/separators visible in dark mode */
+        .dark hr,
+        .dark .border-t,
+        .dark .border-b,
+        .dark .border-l,
+        .dark .border-r,
+        .dark .border {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Ensure specific section element borders are visible in dark mode */
+        .dark section {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Premium Golden-tinted Glowing Shadows in Dark Mode */
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow, .dark .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(212, 163, 115, 0.22), 0 2px 4px -2px rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(212, 163, 115, 0.28), 0 4px 6px -4px rgba(212, 163, 115, 0.2) !important;
+        }
+        .dark .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(212, 163, 115, 0.35), 0 8px 10px -6px rgba(212, 163, 115, 0.25) !important;
+        }
+        .dark .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(212, 163, 115, 0.4) !important;
+        }
+        
+        /* Standard body/bg/inputs in dark mode */
+        .dark body {
+            background-color: #12130f !important; /* Premium dark background */
+            color: #f8fafc !important;
+        }
+        .dark select, .dark input, .dark textarea {
+            background-color: #1e1e1e !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+</style>
+</head>
+<body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
+
+        <!-- Global Sticky Glassmorphism Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border-b border-secondary/80 dark:border-white/10 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 h-20 flex justify-between items-center">
+            
+            <!-- Left Side Logo -->
+            <div class="flex items-center gap-3 shrink-0">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                        <i class="fa-solid fa-paw text-base"></i>
+                        <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+                </a>
+            </div>
+
+            <!-- Center Menus (Desktop - Limited & Interconnected) -->
+            <div class="hidden xl:flex space-x-5 xl:space-x-6 text-xs xl:text-xs 2xl:text-sm font-semibold items-center">
+                <!-- Home Dropdown -->
+                <div class="relative group py-4">
+                    <button class="hover:text-primary transition text-dark dark:text-white flex items-center gap-1">
+                        Home <i class="fa-solid fa-chevron-down text-[9px] mt-0.5"></i>
+                    </button>
+                    <div class="absolute left-0 top-full w-40 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-secondary dark:border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden z-50">
+                        <a href="index.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Home 1 (Classic)</a>
+                        <a href="home2.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Home 2 (Creative)</a>
+                    </div>
+                </div>
+
+                <a href="about.html" class="hover:text-primary transition text-dark dark:text-white">About</a>
+                <a href="services.html" class="hover:text-primary transition text-dark dark:text-white">Services</a>
+                <a href="packages.html" class="hover:text-primary transition text-dark dark:text-white">Packages</a>
+                <a href="gallery.html" class="hover:text-primary transition text-dark dark:text-white">Gallery</a>
+                <a href="blog.html" class="hover:text-primary transition text-dark dark:text-white">Blog</a>
+                <a href="testimonials.html" class="hover:text-primary transition text-dark dark:text-white">Reviews</a>
+                <a href="contact.html" class="hover:text-primary transition text-dark dark:text-white">Contact</a>
+
+                <!-- Dashboard Dropdown -->
+                <div class="relative group py-4">
+                    <button class="hover:text-primary transition text-dark dark:text-white flex items-center gap-1">
+                        Dashboard <i class="fa-solid fa-chevron-down text-[9px] mt-0.5"></i>
+                    </button>
+                    <div class="absolute left-0 top-full w-44 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-secondary dark:border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden z-50">
+                        <a href="dashboard-user.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">User Dashboard</a>
+                        <a href="dashboard-admin.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Admin Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Dark Mode Button (Desktop Only) -->
+                <button onclick="toggleDarkMode()" class="hidden xl:flex w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition items-center justify-center text-dark dark:text-white shadow-sm" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-sm"></i>
+                </button>
+
+                <!-- Premium Animated Hamburger Button -->
+                <button id="mobileMenuBtn" class="xl:hidden w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition-all duration-300 flex flex-col items-center justify-center gap-1.5 text-dark dark:text-white shadow-sm hover:shadow-md hover:shadow-primary/25 group hover:scale-105 active:scale-95" title="Open Menu">
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                </button>
+
+                <!-- LTR/RTL Button (Desktop) -->
+                <button onclick="toggleDirection()" id="dirToggleBtn" class="hidden xl:flex w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition items-center justify-center text-dark dark:text-white shadow-sm font-black text-[11px]" title="Toggle Page Direction">
+                    LTR
+                </button>
+
+                <!-- Visible Desktop Login & Register Buttons -->
+                <div class="hidden xl:flex items-center gap-2">
+                    <a href="login.html" class="bg-secondary/40 hover:bg-primary/20 dark:bg-white/10 dark:hover:bg-white/20 text-dark dark:text-white px-4 py-2 rounded-xl text-xs font-bold transition">Login</a>
+                    <a href="register.html" class="bg-primary hover:bg-dark text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile & Tablet Off-Canvas Drawer Menu (contains all 8 sections + preferences + auth + WhatsApp CTA) -->
+        <div id="mobileMenuDrawer" class="fixed z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-2xl shadow-2xl transition-all duration-500 ease-in-out border-primary/20 dark:border-white/10 flex flex-col font-sans bottom-0 left-0 w-full h-[92vh] rounded-t-[2.5rem] translate-y-full border-t md:inset-y-0 md:right-0 md:left-auto md:w-[80%] md:max-w-[440px] md:h-full md:rounded-l-[2.5rem] md:rounded-tr-none md:translate-x-full md:translate-y-0 md:border-l md:border-t-0">
+            <!-- Header -->
+            <div class="h-20 px-6 border-b border-primary/20 dark:border-white/10 flex justify-between items-center bg-secondary/10 dark:bg-neutral-900/50 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                        <i class="fa-solid fa-paw text-base"></i>
+                        <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+                </a>
+                <button id="closeMenuBtn" class="w-9 h-9 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white" title="Close Menu">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Drawer Body -->
+            <div class="flex-grow py-6 px-6 overflow-y-auto space-y-4 scrollbar-none">
+                <!-- Premium Welcome Glass Card -->
+                <div class="p-4 rounded-2xl bg-primary/10 dark:bg-white/5 border border-primary/20 dark:border-white/10 space-y-1 mb-4 text-left">
+                    <h4 class="font-serif font-bold text-sm text-dark dark:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-primary animate-pulse"></i> Cage-Free Luxury Grooming
+                    </h4>
+                    <p class="text-[10px] text-dark/70 dark:text-white/60 leading-relaxed font-semibold">Five-star mobile salon experience delivered right to your driveway coordinates.</p>
+                </div>
+
+                <!-- Vertical Links Grid (Touch-friendly Buttons) -->
+                <div class="space-y-2.5">
+                    <!-- 1. Home (Accordion) -->
+                    <div class="border border-secondary dark:border-white/5 rounded-2xl overflow-hidden bg-secondary/10 dark:bg-neutral-900/20">
+                        <button class="mobile-dropdown-toggle w-full flex justify-between items-center px-4 py-3 text-sm font-bold text-dark dark:text-white hover:text-primary transition" data-target="drawer-home-menu">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-house text-primary text-xs w-4"></i> Home Channels</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition duration-200"></i>
+                        </button>
+                        <div id="drawer-home-menu" class="hidden px-4 pb-3 pt-1 space-y-2 text-left">
+                            <a href="index.html" class="block text-xs font-semibold text-dark/80 dark:text-white/80 hover:text-primary transition py-1.5 border-l-2 border-primary/20 pl-3">Home 1 (Classic)</a>
+                            <a href="home2.html" class="block text-xs font-semibold text-dark/80 dark:text-white/80 hover:text-primary transition py-1.5 border-l-2 border-primary/20 pl-3">Home 2 (Creative)</a>
+                        </div>
+                    </div>
+
+                    <!-- 2. About -->
+                    <a href="about.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-info text-primary text-xs w-4"></i> About Our Story</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 3. Services -->
+                    <a href="services.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-spa text-primary text-xs w-4"></i> Spa Care Services</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 4. Packages -->
+                    <a href="packages.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-box-open text-primary text-xs w-4"></i> Grooming Packages</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 5. Gallery -->
+                    <a href="gallery.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-images text-primary text-xs w-4"></i> Pet Gallery</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 6. Blog -->
+                    <a href="blog.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-blog text-primary text-xs w-4"></i> Grooming Blog</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 7. Testimonials -->
+                    <a href="testimonials.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-comments text-primary text-xs w-4"></i> Client Reviews</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 8. Contact -->
+                    <a href="contact.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-primary text-xs w-4"></i> Contact Dispatch</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+                </div>
+
+                <!-- Dividers & Dashboards Section -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1 text-left">Client Portals</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="dashboard-user.html" class="flex items-center justify-center gap-2 px-3 py-2.5 border border-secondary dark:border-white/5 rounded-xl bg-secondary/5 dark:bg-neutral-950/20 text-xs font-bold text-dark dark:text-white hover:text-primary transition">
+                            <i class="fa-solid fa-user text-[10px]"></i> Client Hub
+                        </a>
+                        <a href="dashboard-admin.html" class="flex items-center justify-center gap-2 px-3 py-2.5 border border-secondary dark:border-white/5 rounded-xl bg-secondary/5 dark:bg-neutral-950/20 text-xs font-bold text-dark dark:text-white hover:text-primary transition">
+                            <i class="fa-solid fa-user-shield text-[10px]"></i> Admin Console
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Preferences (Appearance & Text Direction) -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2.5">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1 text-left">Preferences</p>
+                    
+                    <!-- Dark Mode Row -->
+                    <div class="flex justify-between items-center bg-secondary/10 dark:bg-white/5 p-3 rounded-xl border border-secondary dark:border-white/5">
+                        <span class="text-xs font-bold text-dark dark:text-white flex items-center gap-2"><i class="fa-solid fa-moon text-primary text-xs"></i> Dark Theme</span>
+                        <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm border border-secondary dark:border-white/10" title="Toggle Light/Dark Mode">
+                            <i class="fa-solid fa-moon dark:hidden text-xs"></i>
+                            <i class="fa-solid fa-sun hidden dark:block text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- LTR/RTL Row -->
+                    <div id="dirToggleRow" class="flex justify-between items-center bg-secondary/10 dark:bg-white/5 p-3 rounded-xl border border-secondary dark:border-white/5">
+                        <span class="text-xs font-bold text-dark dark:text-white flex items-center gap-2"><i class="fa-solid fa-left-right text-primary text-xs"></i> Page Direction</span>
+                        <button onclick="toggleDirection()" id="dirToggleBtnDrawer" class="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm border border-secondary dark:border-white/10 font-black text-[10px]" title="Toggle Text Direction">
+                            LTR
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Bottom Drawer Footer (Auth buttons & CTAs) -->
+            <div class="p-6 border-t border-secondary dark:border-white/10 bg-secondary/10 dark:bg-neutral-900/50 flex flex-col gap-3 shrink-0">
+                <!-- Auth actions -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="login.html" class="block w-full text-center bg-white dark:bg-neutral-800 hover:bg-secondary/40 text-dark dark:text-white py-2.5 rounded-xl font-bold transition text-xs border border-secondary dark:border-white/10">Login</a>
+                    <a href="register.html" class="block w-full text-center bg-primary hover:bg-dark text-white py-2.5 rounded-xl font-bold shadow hover:shadow-primary/20 transition text-xs">Register</a>
+                </div>
+                
+                <!-- Bottom CTAs: WhatsApp + Phone/Booking -->
+                <div class="flex gap-2">
+                    <a href="https://wa.me/18005557297" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold shadow transition text-xs">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Dispatch
+                    </a>
+                    <a href="booking.html" class="flex-1 flex items-center justify-center bg-dark dark:bg-primary text-white py-3 rounded-xl font-bold shadow hover:bg-primary dark:hover:bg-dark transition text-xs uppercase tracking-wider">
+                        Book Dispatch
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backdrop Overlay (Smooth Transition & Blur) -->
+        <div id="drawerBackdrop" class="fixed inset-0 bg-dark/20 dark:bg-black/60 backdrop-blur-sm z-40 hidden transition-all duration-500 opacity-0"></div>
+
+        <!-- Embedded Script for Navbar Controls -->
+        <script>
+            (function() {
+                document.addEventListener('DOMContentLoaded', () => {
+                    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                    const closeMenuBtn = document.getElementById('closeMenuBtn');
+                    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+                    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+                    if (mobileMenuBtn && closeMenuBtn && mobileMenuDrawer && drawerBackdrop) {
+                        const openDrawer = () => {
+                            mobileMenuDrawer.classList.add('open');
+                            mobileMenuDrawer.classList.remove('translate-y-full', 'md:translate-x-full');
+                            mobileMenuDrawer.classList.add('translate-y-0', 'md:translate-x-0');
+                            drawerBackdrop.classList.remove('hidden');
+                            mobileMenuBtn.classList.add('active');
+                            document.body.style.overflow = 'hidden';
+                            setTimeout(() => {
+                                drawerBackdrop.classList.remove('opacity-0');
+                                drawerBackdrop.classList.add('opacity-100');
+                            }, 10);
+                        };
+
+                        const closeDrawer = () => {
+                            mobileMenuDrawer.classList.remove('open');
+                            mobileMenuDrawer.classList.remove('translate-y-0', 'md:translate-x-0');
+                            mobileMenuDrawer.classList.add('translate-y-full', 'md:translate-x-full');
+                            drawerBackdrop.classList.remove('opacity-100');
+                            drawerBackdrop.classList.add('opacity-0');
+                            mobileMenuBtn.classList.remove('active');
+                            document.body.style.overflow = '';
+                            setTimeout(() => {
+                                drawerBackdrop.classList.add('hidden');
+                            }, 500);
+                        };
+
+                        // Clear existing simple handlers by cloning elements
+                        const newBtn = mobileMenuBtn.cloneNode(true);
+                        mobileMenuBtn.parentNode.replaceChild(newBtn, mobileMenuBtn);
+                        newBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            if (mobileMenuDrawer.classList.contains('open')) {
+                                closeDrawer();
+                            } else {
+                                openDrawer();
+                            }
+                        });
+
+                        const newCloseBtn = closeMenuBtn.cloneNode(true);
+                        closeMenuBtn.parentNode.replaceChild(newCloseBtn, closeMenuBtn);
+                        newCloseBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            closeDrawer();
+                        });
+
+                        const newBackdrop = drawerBackdrop.cloneNode(true);
+                        drawerBackdrop.parentNode.replaceChild(newBackdrop, drawerBackdrop);
+                        newBackdrop.addEventListener('click', closeDrawer);
+
+                        // Automatically close mobile menu on transition to desktop view
+                        window.addEventListener('resize', () => {
+                            if (window.innerWidth >= 1280) {
+                                if (mobileMenuDrawer.classList.contains('open')) {
+                                    closeDrawer();
+                                }
+                            }
+                        });
+                    }
+
+                    // Accordion mobile dropdown toggles
+                    const toggles = document.querySelectorAll('.mobile-dropdown-toggle');
+                    toggles.forEach(toggle => {
+                        toggle.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const targetId = toggle.getAttribute('data-target');
+                            const submenu = document.getElementById(targetId);
+                            const icon = toggle.querySelector('.fa-chevron-down');
+                            
+                            if (submenu) {
+                                const isOpen = !submenu.classList.contains('hidden');
+                                if (isOpen) {
+                                    submenu.classList.add('hidden');
+                                    if (icon) icon.classList.remove('rotate-180');
+                                } else {
+                                    submenu.classList.remove('hidden');
+                                    if (icon) icon.classList.add('rotate-180');
+                                }
+                            }
+                        });
+                    });
+
+                    // Update LTR/RTL toggle in Drawer on change
+                    const syncDirToggleLabels = () => {
+                        const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+                        const drawerToggle = document.getElementById('dirToggleBtnDrawer');
+                        if (drawerToggle) {
+                            drawerToggle.innerText = currentDir.toUpperCase();
+                        }
+                    };
+                    
+                    syncDirToggleLabels();
+                    
+                    const observer = new MutationObserver(syncDirToggleLabels);
+
+                    // Dynamic Active Menu Link Highlighting
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+                    
+                    // 1. Highlight standard horizontal nav links
+                    const desktopLinks = document.querySelectorAll('nav a');
+                    desktopLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        if (href === currentPath) {
+                            if (link.closest('.absolute')) {
+                                // This is inside a dropdown (Home or Dashboard)
+                                link.classList.remove('text-dark', 'dark:text-white');
+                                link.classList.add('text-primary', 'font-bold');
+                                
+                                // Also highlight the parent trigger button of the dropdown
+                                const parentGroup = link.closest('.group');
+                                if (parentGroup) {
+                                    const triggerBtn = parentGroup.querySelector('button');
+                                    if (triggerBtn) {
+                                        triggerBtn.classList.remove('text-dark', 'dark:text-white');
+                                        triggerBtn.classList.add('text-primary', 'font-bold');
+                                    }
+                                }
+                            } else {
+                                // Standard top-level horizontal link
+                                link.classList.remove('text-dark', 'dark:text-white', 'hover:text-primary');
+                                link.classList.add('text-primary', 'font-bold');
+                            }
+                        }
+                    });
+
+                    // 2. Highlight mobile drawer vertical links
+                    const drawerLinks = document.querySelectorAll('#mobileMenuDrawer a');
+                    drawerLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        if (href === currentPath) {
+                            if (link.closest('#drawer-home-menu')) {
+                                // Inside a drawer dropdown (like Home sub-channels)
+                                link.classList.remove('text-dark/80', 'dark:text-white/80');
+                                link.classList.add('text-primary', 'font-bold');
+                                
+                                // Highlight the accordion trigger
+                                const accordionContainer = link.closest('.border');
+                                if (accordionContainer) {
+                                    const toggle = accordionContainer.querySelector('.mobile-dropdown-toggle');
+                                    if (toggle) {
+                                        toggle.classList.remove('text-dark', 'dark:text-white');
+                                        toggle.classList.add('text-primary');
+                                        
+                                        // Auto-expand the accordion in mobile drawer
+                                        const subMenu = document.getElementById(toggle.getAttribute('data-target'));
+                                        if (subMenu) subMenu.classList.remove('hidden');
+                                        const icon = toggle.querySelector('.fa-chevron-down');
+                                        if (icon) icon.classList.add('rotate-180');
+                                    }
+                                }
+                            } else {
+                                // Standard top-level drawer link
+                                if (!link.classList.contains('w-full') && !link.classList.contains('flex-1') && !link.href.includes('wa.me')) {
+                                    if (link.closest('.grid-cols-2')) {
+                                        // This is a dashboard link inside the 2-column grid
+                                        link.classList.remove('bg-secondary/5', 'dark:bg-neutral-950/20', 'text-dark', 'dark:text-white');
+                                        link.classList.add('border-primary/30', 'bg-primary/10', 'dark:bg-primary/5', 'text-primary');
+                                    } else {
+                                        // Standard top-level drawer link
+                                        link.className = "flex justify-between items-center px-4 py-3 border border-primary/30 rounded-2xl bg-primary/10 dark:bg-primary/5 text-sm font-bold text-primary hover:border-primary/30 transition";
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+                });
+            })();
+        </script>
+    <!-- SECTION 1 — CINEMATIC BACKGROUND COVER WITH DUAL COLUMN HERO -->
+     <section class="relative min-h-[95vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden bg-neutral-950 font-poppins pt-24 pb-20 md:py-28">
+         <!-- Cinematic Aligned Background Image under deep gradient overlay -->
+         <div class="absolute inset-0 z-0">
+             <img src="images/gallery_img_1.jpg" alt="Pristine Dog Care Portfolio" class="w-full h-full object-cover object-center opacity-15 scale-100 pointer-events-none" />
+             <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/90 via-neutral-950/70 to-neutral-950 z-10"></div>
+         </div>
+
+         <div class="container mx-auto px-6 max-w-7xl relative z-20">
+             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                 <!-- Left Column: Content -->
+                 <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                     <span class="inline-flex items-center gap-2 bg-primary/20 border border-primary/40 text-primary px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest animate-pulse font-poppins">
+                         <i class="fa-solid fa-camera text-xs"></i> ✨ LUXURY PORTFOLIO WALL
+                     </span>
+                     
+                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-poppins font-black text-white leading-tight">
+                         The Visual Legacy <br />
+                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">of Pet Artistry</span>
+                     </h1>
+                     
+                     <p class="text-xs sm:text-sm text-white/70 max-w-xl mx-auto lg:mx-0 leading-relaxed font-semibold font-nunito">
+                         Step into our high-definition gallery of pristine visual transformations. Every frame captures the serene, cage-free environment of our Mercedes Sprinter mobile salons and the joyous outcomes of our professional grooming treatments.
+                     </p>
+
+                     <!-- Action buttons -->
+                     <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                         <a href="#transformations" class="px-8 py-3.5 bg-primary hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-lg hover:shadow-primary/20 flex items-center gap-2 scale-100 hover:scale-[1.03] font-poppins">
+                             <i class="fa-solid fa-images text-sm"></i> Explore Transformations
+                         </a>
+                         <a href="booking.html" class="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-2 scale-100 hover:scale-[1.03] backdrop-blur font-poppins">
+                             <i class="fa-solid fa-calendar-check text-sm text-primary"></i> Book Driveway Session
+                         </a>
+                     </div>
+
+                     <!-- Stats Ticker -->
+                     <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 font-nunito text-left">
+                         <div>
+                             <span class="block text-xl sm:text-2xl font-extrabold text-primary">3,500+</span>
+                             <span class="text-[9px] text-white/40 font-bold uppercase tracking-widest">Happy Puppies</span>
+                         </div>
+                         <div>
+                             <span class="block text-xl sm:text-2xl font-extrabold text-white">100%</span>
+                             <span class="text-[9px] text-white/40 font-bold uppercase tracking-widest">Cage-Free</span>
+                         </div>
+                         <div>
+                             <span class="block text-xl sm:text-2xl font-extrabold text-primary">4.9 ★</span>
+                             <span class="text-[9px] text-white/40 font-bold uppercase tracking-widest">Average Review</span>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Right Column: Overlapping Interactive Gallery Collage -->
+                 <div class="lg:col-span-6 relative w-full h-[450px] md:h-[500px] flex items-center justify-center">
+                     <!-- Glowing Aura Background behind the collage -->
+                     <div class="absolute w-72 h-72 rounded-full bg-primary/20 dark:bg-primary/10 blur-[80px] animate-pulse pointer-events-none"></div>
+                     <div class="absolute w-60 h-60 rounded-full bg-accent/25 dark:bg-accent/15 blur-[60px] animate-bounce pointer-events-none delay-1000"></div>
+
+                     <!-- Collage Card 1: Teddy (Golden Retriever Mix) -->
+                     <div class="absolute w-[220px] aspect-[4/5] bg-white/10 dark:bg-neutral-800/40 backdrop-blur-xl border border-white/20 p-3 rounded-[2rem] shadow-2xl transform -rotate-12 -translate-x-16 -translate-y-8 hover:rotate-0 hover:-translate-y-12 hover:scale-105 hover:z-30 transition-all duration-500 group cursor-pointer" onclick="openLightbox(0)">
+                         <div class="w-full h-[80%] rounded-[1.5rem] overflow-hidden">
+                             <img src="images/gallery_img_2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                         </div>
+                         <div class="pt-3 text-center">
+                             <h4 class="font-poppins font-black text-xs text-white">Teddy’s Groom</h4>
+                             <span class="text-[9px] text-white/60 font-semibold tracking-wider">Golden Retriever Mix</span>
+                         </div>
+                     </div>
+
+                     <!-- Collage Card 2: Bella (Labradoodle) -->
+                     <div class="absolute w-[210px] aspect-[4/5] bg-white/10 dark:bg-neutral-800/40 backdrop-blur-xl border border-white/20 p-3 rounded-[2rem] shadow-2xl transform rotate-6 translate-x-16 translate-y-12 hover:rotate-0 hover:-translate-y-4 hover:scale-105 hover:z-30 transition-all duration-500 group cursor-pointer" onclick="openLightbox(1)">
+                         <div class="w-full h-[80%] rounded-[1.5rem] overflow-hidden">
+                             <img src="images/gallery_img_3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                         </div>
+                         <div class="pt-3 text-center">
+                             <h4 class="font-poppins font-black text-xs text-white">Bella’s Spa</h4>
+                             <span class="text-[9px] text-white/60 font-semibold tracking-wider">Labradoodle</span>
+                         </div>
+                     </div>
+
+                     <!-- Collage Card 3: Coco (Poodle Mix) -->
+                     <div class="absolute w-[180px] aspect-[4/5] bg-white/10 dark:bg-neutral-800/40 backdrop-blur-xl border border-white/20 p-3 rounded-[2rem] shadow-2xl transform -rotate-3 -translate-y-24 translate-x-4 hover:rotate-0 hover:-translate-y-36 hover:scale-105 hover:z-30 transition-all duration-500 group cursor-pointer" onclick="openLightbox(2)">
+                         <div class="w-full h-[80%] rounded-[1.5rem] overflow-hidden">
+                             <img src="images/gallery_img_4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                         </div>
+                         <div class="pt-3 text-center">
+                             <h4 class="font-poppins font-black text-xs text-white">Coco’s Trim</h4>
+                             <span class="text-[9px] text-white/60 font-semibold tracking-wider">Poodle Mix</span>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+
+         <!-- Curved Wave Bottom Divider -->
+         <div class="absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
+             <svg viewBox="0 0 1440 120" fill="none" class="w-full h-auto translate-y-[2px]" xmlns="http://www.w3.org/2000/svg">
+                 <path d="M0,96L80,85.3C160,75,320,53,480,58.7C640,64,800,96,960,96C1120,96,1280,64,1360,48L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="currentColor" class="text-white dark:text-neutral-900"></path>
+             </svg>
+         </div>
+     </section>
+
+     <!-- SECTION 2 — LUXURY MASONRY TRANSFORMATION WALL -->
+    <section id="transformations" class="relative py-24 bg-white dark:bg-neutral-900 overflow-hidden font-poppins">
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <!-- Top Heading Section -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-secondary/40 dark:bg-neutral-800 px-3.5 py-1.5 rounded-full inline-block">Visual Transformations</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-dark dark:text-white tracking-tight">The Luxury Styling Wall</h2>
+                <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-nunito font-semibold leading-relaxed">
+                    Witness the dramatic transformation of local pampered dogs. Click any image to launch our high-definition glassmorphism lightbox and details.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-nunito">
+                
+                <!-- Masonry Card 1 -->
+                <div class="flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(0)">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
+                        <img src="images/gallery_img_2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Before</span>
+                    </div>
+                    <div class="p-4 text-left flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-poppins font-extrabold text-base text-dark dark:text-white flex justify-between items-center">
+                                Teddy <span class="text-xs text-primary font-bold">★ 5.0</span>
+                            </h4>
+                            <p class="text-xs text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-0.5">Golden Retriever Mix</p>
+                            <p class="text-[11px] text-dark/70 dark:text-white/60 leading-relaxed mt-2 italic font-semibold">
+                                "Teddy’s summer styling and wash was completely stress-free. The organic botanical conditioner worked absolute wonders!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Masonry Card 2 -->
+                <div class="flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(1)">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
+                        <img src="images/gallery_img_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-4 left-4 bg-accent text-dark text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Active Wash</span>
+                    </div>
+                    <div class="p-4 text-left flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-poppins font-extrabold text-base text-dark dark:text-white flex justify-between items-center">
+                                Bella <span class="text-xs text-primary font-bold">★ 4.9</span>
+                            </h4>
+                            <p class="text-xs text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-0.5">Labradoodle</p>
+                            <p class="text-[11px] text-dark/70 dark:text-white/60 leading-relaxed mt-2 italic font-semibold">
+                                "Bella smells like vanilla lavender! The on-board hydrobath is amazing, fully self-powered right in our driveway."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Masonry Card 3 -->
+                <div class="flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(2)">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
+                        <img src="images/gallery_img_4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-4 left-4 bg-amber-500 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Finished Groom</span>
+                    </div>
+                    <div class="p-4 text-left flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-poppins font-extrabold text-base text-dark dark:text-white flex justify-between items-center">
+                                Coco <span class="text-xs text-primary font-bold">★ 5.0</span>
+                            </h4>
+                            <p class="text-xs text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-0.5">Poodle Mix</p>
+                            <p class="text-[11px] text-dark/70 dark:text-white/60 leading-relaxed mt-2 italic font-semibold">
+                                "Coco used to hate salon grooming, but PawSpa’s gentle cage-free process has transformed her behavior completely."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Masonry Card 4 -->
+                <div class="masonry-extra hidden flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(3)">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
+                        <img src="images/gallery_img_5.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Scissor Cut</span>
+                    </div>
+                    <div class="p-4 text-left flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-poppins font-extrabold text-base text-dark dark:text-white flex justify-between items-center">
+                                Milo <span class="text-xs text-primary font-bold">★ 5.0</span>
+                            </h4>
+                            <p class="text-xs text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-0.5">Golden Retriever</p>
+                            <p class="text-[11px] text-dark/70 dark:text-white/60 leading-relaxed mt-2 italic font-semibold">
+                                "Incredible scissoring detail on Milo's paws and tail. They treat your dog like their own best friend."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Masonry Card 5 -->
+                <div class="masonry-extra hidden flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(4)">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
+                        <img src="images/gallery_img_6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-4 left-4 bg-red-500 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Spa Treat</span>
+                    </div>
+                    <div class="p-4 text-left flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-poppins font-extrabold text-base text-dark dark:text-white flex justify-between items-center">
+                                Rocky <span class="text-xs text-primary font-bold">★ 4.8</span>
+                            </h4>
+                            <p class="text-xs text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-0.5">Shih Tzu</p>
+                            <p class="text-[11px] text-dark/70 dark:text-white/60 leading-relaxed mt-2 italic font-semibold">
+                                "Rocky loved the lavender bubble bath! Professional, prompt, and exceptionally cleanly mobile fleet."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Masonry Card 6 -->
+                <div class="masonry-extra hidden flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(5)">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
+                        <img src="images/gallery_img_7.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-4 left-4 bg-accent text-dark text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Blow Dry</span>
+                    </div>
+                    <div class="p-4 text-left flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-poppins font-extrabold text-base text-dark dark:text-white flex justify-between items-center">
+                                Bailey <span class="text-xs text-primary font-bold">★ 5.0</span>
+                            </h4>
+                            <p class="text-xs text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-0.5">Cocker Spaniel</p>
+                            <p class="text-[11px] text-dark/70 dark:text-white/60 leading-relaxed mt-2 italic font-semibold">
+                                "Excellent deshedding blowout. The van has dedicated high-power solar blowers that make drying exceptionally safe."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Show More JavaScript action button -->
+            <div class="text-center mt-12">
+                <button onclick="revealExtraMasonry()" id="viewMoreBtn" class="px-8 py-3 bg-secondary/30 dark:bg-neutral-800 hover:bg-primary hover:text-white border border-secondary dark:border-white/10 text-dark dark:text-white rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 font-poppins shadow-sm">
+                    View More Transformations
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 — INTERACTIVE BEFORE & AFTER EXPERIENCE -->
+    <section class="relative py-24 bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-950 text-white overflow-hidden font-poppins">
+        <!-- Spotlight glow overlays -->
+        <div class="absolute top-1/4 right-0 w-80 h-80 bg-primary/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-0 w-80 h-80 bg-accent/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <!-- Top Heading Section -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-white/15 px-3.5 py-1.5 rounded-full inline-block">Interactive Experience</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">Interactive Before & After</h2>
+                <p class="text-xs sm:text-sm text-white/70 font-nunito font-semibold leading-relaxed">
+                    Grab the double-bordered gold slider handle in the center and drag it left or right to reveal the astonishing difference between our intake coat state and final pampered spa finish.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center font-nunito">
+                <!-- Left Column: Custom Interactive Image Comparison Slider Widget -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div id="sliderWrapper" class="relative w-full max-w-2xl aspect-[16/10] rounded-[2.5rem] overflow-hidden border-2 border-white/10 shadow-2xl select-none">
+                        
+                        <!-- After Image (Fully Visible Base Layer) -->
+                        <img src="images/gallery_img_8.jpg" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+                        <span class="absolute bottom-4 right-6 bg-green-500 text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-xl tracking-wider shadow-md z-20">Luxury After</span>
+
+                        <!-- Before Image (Overlaid Layer that changes width dynamically) -->
+                        <div id="beforeImageContainer" class="absolute inset-y-0 left-0 overflow-hidden w-1/2 z-10">
+                            <img src="images/gallery_img_9.jpg" class="absolute inset-y-0 left-0 w-full h-full object-cover max-w-none pointer-events-none" style="width: 100%;" />
+                            <span class="absolute bottom-4 left-6 bg-red-500 text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-xl tracking-wider shadow-md z-20">Intake Before</span>
+                        </div>
+
+                        <!-- Styled Drag Handle Input overlay -->
+                        <div id="sliderLine" class="absolute inset-y-0 left-1/2 w-1 bg-white cursor-ew-resize z-20">
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary border-2 border-white flex items-center justify-center shadow-2xl cursor-ew-resize">
+                                <i class="fa-solid fa-arrows-left-right text-xs text-white"></i>
+                            </div>
+                        </div>
+
+                        <!-- Invisible range input covering the slider for high-accuracy dragging -->
+                        <input type="range" min="0" max="100" value="50" oninput="handleSliderMove(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30 slider-input" />
+                    </div>
+                </div>
+
+                <!-- Right Column: Results statistics & styling feedback tags -->
+                <div class="lg:col-span-5 space-y-6 text-left">
+                    <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest font-poppins">
+                        <i class="fa-solid fa-square-poll-vertical text-xs"></i> Transformation Metrics
+                    </span>
+                    <h3 class="font-poppins font-extrabold text-2xl sm:text-3xl">Intake Analysis & Grooming Success</h3>
+                    <p class="text-xs sm:text-sm text-white/70 font-semibold leading-relaxed">
+                        Every pet scheduled in our mobile dispatches goes through a dedicated coat and health intake checklist. We track matting clearance, skin hydration, and shine levels to ensure absolute safety and 5-star styling quality.
+                    </p>
+
+                    <!-- Achievements stats lists -->
+                    <div class="space-y-4 pt-2">
+                        <div class="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-scissors text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white font-poppins">Matting & Tangles Removed</h4>
+                                    <p class="text-[10px] text-white/50">Cage-Free botanical wash</p>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-green-400 font-poppins">100% Resolved</span>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-accent/30 text-[#CCD5AE] flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white font-poppins">Coat Shine Improvement</h4>
+                                    <p class="text-[10px] text-white/50">Herbal skin mud conditioning</p>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-green-400 font-poppins">+95% Increase</span>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-shield text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white font-poppins">Groomer Safety Protocols</h4>
+                                    <p class="text-[10px] text-white/50">Cage-free stress check</p>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-green-400 font-poppins">100% Certified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 — HAPPY PETS STORY GALLERY -->
+    <section class="relative py-24 bg-gradient-to-b from-[#FEFAE0] via-[#FAEDCD]/30 to-[#FEFAE0] dark:from-[#0c0d0a] dark:via-neutral-900 dark:to-[#0c0d0a] overflow-hidden font-poppins">
+        <!-- Abstract wave dividers -->
+        <div class="absolute top-0 left-0 right-0 z-0 text-white dark:text-neutral-950 pointer-events-none">
+            <svg viewBox="0 0 1440 120" fill="none" class="w-full h-auto rotate-180" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,96L80,85.3C160,75,320,53,480,58.7C640,64,800,96,960,96C1120,96,1280,64,1360,48L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="currentColor"></path>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10 pt-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Side: Large Featured Pet & Testimonial Overlay -->
+                <div class="lg:col-span-5 relative text-left font-nunito">
+                    <div class="relative w-full aspect-[4/5] rounded-[3.2rem] overflow-hidden border border-secondary dark:border-white/10 shadow-2xl z-10 group">
+                        <img src="images/gallery_img_10.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/65 via-dark/20 to-transparent"></div>
+                    </div>
+
+
+                </div>
+
+                <!-- Right Side: Swiper-integrated Happy Pet Stories Grid -->
+                <div class="lg:col-span-7 space-y-8 mt-12 lg:mt-0 text-left">
+                    <div class="space-y-4">
+                        <span class="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 text-dark dark:text-[#CCD5AE] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest font-poppins">
+                            <i class="fa-solid fa-comment-dots text-xs"></i> Client Diaries
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-dark dark:text-white tracking-tight leading-tight">
+                            Happy Pets Stories <br />
+                            & Neighborhood Tales
+                        </h2>
+                        <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-semibold leading-relaxed">
+                            Every pet styling session is an opportunity to improve wellness and comfort. See what puppy owners across local coordinates are posting after their mobile spa makeovers.
+                        </p>
+                    </div>
+
+                    <!-- Swiper Carousel Container -->
+                    <div class="swiper happyPetsSwiper w-full py-4 relative z-10">
+                        <div class="swiper-wrapper">
+                            
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide glass-card p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between h-auto">
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-secondary">
+                                            <img src="images/gallery_img_11.jpg" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Teddy</h4>
+                                            <p class="text-[10px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest font-poppins">Essential Hydrobath</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-dark/70 dark:text-white/60 font-medium leading-relaxed">
+                                        "Teddy used to get so anxious traveling to the vet salon, but PawSpa’s cage-free setup right in the driveway has changed everything. He happily bounds up the van ramp!"
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-secondary/30 dark:border-white/5 flex justify-between items-center text-[10px]">
+                                    <span class="font-bold text-amber-500">★★★★★ star care</span>
+                                    <span class="text-dark/40 dark:text-white/40 font-bold uppercase tracking-wider">Beverly Hills</span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide glass-card p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between h-auto">
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-secondary">
+                                            <img src="images/gallery_img_12.jpg" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Coco</h4>
+                                            <p class="text-[10px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest font-poppins">Signature Pamper & Cut</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-dark/70 dark:text-white/60 font-medium leading-relaxed">
+                                        "Flawless scissoring and grooming results! The van has dedicated carbon filtration to ensure incredibly safe freshwater washes, and Coco smells beautifully of herbal lavender!"
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-secondary/30 dark:border-white/5 flex justify-between items-center text-[10px]">
+                                    <span class="font-bold text-amber-500">★★★★★ star care</span>
+                                    <span class="text-dark/40 dark:text-white/40 font-bold uppercase tracking-wider">Melrose Ave</span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide glass-card p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between h-auto">
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-secondary">
+                                            <img src="images/gallery_img_13.jpg" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Bella</h4>
+                                            <p class="text-[10px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest font-poppins">Claw & Paw VIP Care</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-dark/70 dark:text-white/60 font-medium leading-relaxed">
+                                        "The claw filing and lavender paw wax treatment are perfect! Our groomer was prompt, highly gentle, and completely sanitary. Absolute 5-star operations support!"
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-secondary/30 dark:border-white/5 flex justify-between items-center text-[10px]">
+                                    <span class="font-bold text-amber-500">★★★★★ star care</span>
+                                    <span class="text-dark/40 dark:text-white/40 font-bold uppercase tracking-wider">Santa Monica</span>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <!-- Navigation Arrows inside Swiper -->
+                        <div class="swiper-button-next" style="display: none;"></div>
+                        <div class="swiper-button-prev" style="display: none;"></div>
+                        <div class="swiper-pagination mt-4 !relative"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 — GROOMING VAN & SPA EXPERIENCE SHOWCASE -->
+    <section class="relative py-24 bg-white dark:bg-neutral-900 overflow-hidden font-poppins border-t border-secondary/40 dark:border-white/5">
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <!-- Top Heading Section -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-secondary/40 dark:bg-neutral-800 px-3.5 py-1.5 rounded-full inline-block">Interior Showcase</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-dark dark:text-white tracking-tight">The Mercedes Sprinter Spa Rig</h2>
+                <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-nunito font-semibold leading-relaxed">
+                    Step inside our state-of-the-art mobile pet styling studio. Click the interactive hotspots below to discover how our self-contained ozone solar dispatches work.
+                </p>
+            </div>
+
+            <!-- Hotspot Showcase visual -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center font-nunito">
+                <!-- Left: Interactive hotspot visual panel -->
+                <div class="lg:col-span-7 relative flex justify-center">
+                    <div class="relative w-full max-w-2xl aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-secondary dark:border-white/10 shadow-2xl">
+                        <img src="images/gallery_img_14.jpg" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-dark/25"></div>
+
+                        <!-- Hotspot 1: On-Board Solar power grid -->
+                        <div class="absolute top-[28%] left-[25%] z-20 cursor-pointer" onclick="toggleHotspotPopover(1)">
+                            <span class="absolute -inset-2.5 bg-primary/45 rounded-full hotspot-glow"></span>
+                            <div class="relative w-5 h-5 rounded-full bg-primary border-2 border-white flex items-center justify-center text-white text-[10px] font-bold shadow-lg">1</div>
+                        </div>
+
+                        <!-- Hotspot 2: Clean fresh water tank -->
+                        <div class="absolute top-[68%] left-[45%] z-20 cursor-pointer" onclick="toggleHotspotPopover(2)">
+                            <span class="absolute -inset-2.5 bg-primary/45 rounded-full hotspot-glow"></span>
+                            <div class="relative w-5 h-5 rounded-full bg-primary border-2 border-white flex items-center justify-center text-white text-[10px] font-bold shadow-lg">2</div>
+                        </div>
+
+                        <!-- Hotspot 3: Cage-free grooming lounge -->
+                        <div class="absolute top-[48%] left-[78%] z-20 cursor-pointer" onclick="toggleHotspotPopover(3)">
+                            <span class="absolute -inset-2.5 bg-primary/45 rounded-full hotspot-glow"></span>
+                            <div class="relative w-5 h-5 rounded-full bg-primary border-2 border-white flex items-center justify-center text-white text-[10px] font-bold shadow-lg">3</div>
+                        </div>
+
+                        <!-- Popover modal cards (Hidden by default, toggled in JS) -->
+                        <div id="hotspotCard-1" class="absolute top-[10%] left-[32%] z-30 bg-white/95 dark:bg-neutral-900/95 backdrop-blur p-4 rounded-2xl border border-secondary dark:border-white/15 shadow-xl max-w-[240px] text-left hidden transform transition-all">
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">1. Onboard Clean Solar Grid</h4>
+                            <p class="text-[10px] text-dark/70 dark:text-white/60 leading-relaxed mt-1">Our vans generate 100% self-powered green solar energy. No noisy, smelly gasoline generators required in your driveway.</p>
+                        </div>
+
+                        <div id="hotspotCard-2" class="absolute top-[48%] left-[10%] z-30 bg-white/95 dark:bg-neutral-900/95 backdrop-blur p-4 rounded-2xl border border-secondary dark:border-white/15 shadow-xl max-w-[240px] text-left hidden transform transition-all">
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">2. Carbon-Filtered Freshwater</h4>
+                            <p class="text-[10px] text-dark/70 dark:text-white/60 leading-relaxed mt-1">Onboard high-capacity tanks supply pure carbon-filtered water, completely temperature regulated for pet skin safety.</p>
+                        </div>
+
+                        <div id="hotspotCard-3" class="absolute top-[28%] left-[48%] z-30 bg-white/95 dark:bg-neutral-900/95 backdrop-blur p-4 rounded-2xl border border-secondary dark:border-white/15 shadow-xl max-w-[240px] text-left hidden transform transition-all">
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">3. Cage-Free Pamper Lounge</h4>
+                            <p class="text-[10px] text-dark/70 dark:text-white/60 leading-relaxed mt-1">Ergonomic lift tables and deep acrylic warm hydrobaths. Safe, stress-free, pure love styling environment.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right: Spa treatments gallery & tools lists -->
+                <div class="lg:col-span-5 space-y-6 text-left">
+                    <span class="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 text-dark dark:text-[#CCD5AE] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest font-poppins">
+                        <i class="fa-solid fa-spa text-xs"></i> Spa Equipment Specifications
+                    </span>
+                    <h3 class="font-poppins font-extrabold text-2xl sm:text-3xl">Fully Self-Powered & Temperature-Regulated</h3>
+                    <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-semibold leading-relaxed">
+                        We don’t ask for driveway water hookups or electric plugs. Our vehicles are rolling state-of-the-art salons, ensuring consistent warmth and clean dispatches in any coordinate zone.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 bg-bg/25 dark:bg-neutral-800/25 border border-secondary/50 dark:border-white/5 rounded-2xl">
+                            <i class="fa-solid fa-sun text-xl text-primary mb-2"></i>
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Solar Array Yield</h4>
+                            <p class="text-[10px] text-dark/60 dark:text-white/40 mt-1 font-semibold">1,200 Watts Clean Output</p>
+                        </div>
+
+                        <div class="p-4 bg-bg/25 dark:bg-neutral-800/25 border border-secondary/50 dark:border-white/5 rounded-2xl">
+                            <i class="fa-solid fa-droplet text-xl text-primary mb-2"></i>
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Water Capacity</h4>
+                            <p class="text-[10px] text-dark/60 dark:text-white/40 mt-1 font-semibold">60 Gal carbon filtered</p>
+                        </div>
+
+                        <div class="p-4 bg-bg/25 dark:bg-neutral-800/25 border border-secondary/50 dark:border-white/5 rounded-2xl">
+                            <i class="fa-solid fa-temperature-arrow-up text-xl text-primary mb-2"></i>
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Thermostatic Controls</h4>
+                            <p class="text-[10px] text-dark/60 dark:text-white/40 mt-1 font-semibold">Constant 98.6°F warmth</p>
+                        </div>
+
+                        <div class="p-4 bg-bg/25 dark:bg-neutral-800/25 border border-secondary/50 dark:border-white/5 rounded-2xl">
+                            <i class="fa-solid fa-circle-check text-xl text-primary mb-2"></i>
+                            <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Sanitization Deck</h4>
+                            <p class="text-[10px] text-dark/60 dark:text-white/40 mt-1 font-semibold">Medical UV sterilizer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6 — SOCIAL MEDIA WALL & FINAL CTA -->
+    <section class="relative py-24 bg-dark text-white text-center overflow-hidden font-poppins">
+        <!-- Dog lifestyle background with dark overlays -->
+        <div class="absolute inset-0 z-0">
+            <img src="images/gallery_img_15.jpg" class="w-full h-full object-cover opacity-15" />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/95 to-dark/90"></div>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10 space-y-12">
+            <!-- Top Heading -->
+            <div class="space-y-4 max-w-3xl mx-auto text-center">
+                <span class="text-secondary font-bold text-xs uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full inline-block">Join the Community</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-secondary tracking-tight">Join Thousands Of Happy Pet Owners</h2>
+                <p class="text-xs sm:text-sm text-white/80 font-nunito font-semibold max-w-2xl mx-auto leading-relaxed">
+                    Check out what dog moms and dads are posting about their driveway transformations on Instagram and TikTok using our custom tags.
+                </p>
+            </div>
+
+            <!-- Social Floating grid cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 font-nunito max-w-4xl mx-auto">
+                
+                <!-- Social Feed Card 1 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(0, 'social')">
+                    <div class="aspect-square relative overflow-hidden">
+                        <img src="images/gallery_img_16.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 1.2k</span>
+                            <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 84</span>
+                        </div>
+                        <span class="absolute top-3 right-3 text-white text-lg"><i class="fa-brands fa-instagram"></i></span>
+                    </div>
+                </div>
+
+                <!-- Social Feed Card 2 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(1, 'social')">
+                    <div class="aspect-square relative overflow-hidden">
+                        <img src="images/gallery_img_17.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 940</span>
+                            <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 62</span>
+                        </div>
+                        <span class="absolute top-3 right-3 text-white text-lg"><i class="fa-brands fa-tiktok"></i></span>
+                    </div>
+                </div>
+
+                <!-- Social Feed Card 3 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(2, 'social')">
+                    <div class="aspect-square relative overflow-hidden">
+                        <img src="images/gallery_img_18.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 2.4k</span>
+                            <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 185</span>
+                        </div>
+                        <span class="absolute top-3 right-3 text-white text-lg"><i class="fa-brands fa-instagram"></i></span>
+                    </div>
+                </div>
+
+                <!-- Social Feed Card 4 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(3, 'social')">
+                    <div class="aspect-square relative overflow-hidden">
+                        <img src="images/gallery_img_19.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 1.8k</span>
+                            <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 98</span>
+                        </div>
+                        <span class="absolute top-3 right-3 text-white text-lg"><i class="fa-brands fa-instagram"></i></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Large Luxury CTA Booking Banner -->
+            <div class="bg-gradient-to-r from-primary/30 to-[#FAEDCD]/20 border border-white/10 p-8 sm:p-12 rounded-[2.8rem] max-w-4xl mx-auto shadow-2xl relative overflow-hidden space-y-6">
+                <!-- Glowing decorative sphere -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full filter blur-[50px] pointer-events-none"></div>
+
+                <div class="space-y-3">
+                    <h3 class="font-poppins font-extrabold text-xl sm:text-3xl text-white">Book Your Dog’s Luxury Grooming Session</h3>
+                    <p class="text-xs sm:text-sm text-white/70 max-w-2xl mx-auto leading-relaxed">
+                        Ready to skip coordination and secure your priority driveway dispatch slot? Access our real-time calendar and styled intake options.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <a href="booking.html" class="px-8 py-3.5 bg-primary hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-sm"></i> Book Driveway Session
+                    </a>
+                    <a href="services.html" class="px-8 py-3.5 bg-white/10 hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider border border-white/20 transition-all duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-hand-holding-hand text-sm text-primary"></i> Explore Spa Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Slate-Green Footer -->
+    <footer class="bg-dark text-white pt-16 pb-10 border-t border-white/10 font-poppins relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12 text-center md:text-left">
+                <!-- 1. Company Info -->
+                <div class="lg:col-span-2 flex flex-col items-center md:items-start">
+                    <a href="index.html" class="flex items-center gap-2.5 mb-4 justify-center md:justify-start group shrink-0">
+                        <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                            <i class="fa-solid fa-paw text-base"></i>
+                            <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                        </div>
+                        <span class="font-serif font-bold text-2xl tracking-wide text-white">PawSpa</span>
+                    </a>
+                    <p class="text-white/70 mb-5 text-xs sm:text-sm leading-relaxed font-semibold max-w-sm">The premium luxury mobile pet spa bringing the 5-star cage-free salon experience directly to your driveway coordinates.</p>
+                    <!-- Social Media Icons -->
+                    <div class="flex space-x-3 justify-center md:justify-start">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Facebook"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Twitter"><i class="fa-brands fa-twitter text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Quick Links -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Quick Links</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-semibold">
+                        <li><a href="index.html" class="hover:text-primary transition-all duration-300">Home</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-all duration-300">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Spa Services</a></li>
+                        <li><a href="packages.html" class="hover:text-primary transition-all duration-300">Grooming Packages</a></li>
+                        <li><a href="booking.html" class="hover:text-primary transition-all duration-300">Book Driveway</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Spa Care -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Spa Care</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-semibold">
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Precision Cuts</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Ozone Baths</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Dermal Wellness</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Nail & Paw Care</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Spa Extras</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Contact & Newsletter -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Contact Dispatch</h4>
+                    <p class="text-xs sm:text-sm text-white/70 mb-2 font-semibold"><i class="fa-solid fa-phone mr-1.5 text-primary"></i> (800) 555-PAWS</p>
+                    <p class="text-xs sm:text-sm text-white/70 mb-5 font-semibold"><i class="fa-solid fa-envelope mr-1.5 text-primary"></i> support@pawspa.com</p>
+                    
+                    <h4 class="font-bold mb-3 text-primary uppercase tracking-wider text-[10px]">Newsletter</h4>
+                    <div class="flex w-full max-w-xs justify-center md:justify-start">
+                        <input type="email" placeholder="Email Address" class="w-full bg-white/10 border-none rounded-l-xl px-3.5 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white/20 transition-all">
+                        <button class="bg-primary px-3.5 py-2 rounded-r-xl hover:bg-white hover:text-dark transition-all duration-300" title="Subscribe"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer Links -->
+            <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs text-white/50 font-medium text-center md:text-left">
+                <p>&copy; 2026 PawSpa Mobile Grooming. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Premium Fullscreen Lightbox Overlay Modal (Perfect for Pinterest-style wall UX!) -->
+    <div id="luxuryLightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex flex-col justify-between hidden opacity-0 transition-opacity duration-300 font-poppins text-left">
+        <!-- Lightbox Header Controls -->
+        <div class="p-6 flex justify-between items-center text-white relative z-10 bg-gradient-to-b from-black/60 to-transparent">
+            <div>
+                <h4 id="lightboxPetName" class="font-extrabold text-lg">Teddy</h4>
+                <p id="lightboxBreed" class="text-xs text-primary uppercase tracking-widest font-black font-poppins mt-0.5">Golden Retriever Mix</p>
+            </div>
+            <button onclick="closeLightbox()" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white hover:text-dark text-white transition flex items-center justify-center text-xl shadow"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Central Zoomed Image & Navigation triggers -->
+        <div class="flex-grow flex items-center justify-center p-4 relative z-0">
+            <button onclick="prevLightboxImage()" class="absolute left-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white hover:text-dark text-white transition flex items-center justify-center text-xl shadow z-10"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="lightboxZoomImg" src="" class="max-h-[70vh] max-w-full rounded-2xl shadow-2xl border border-white/10 object-contain transform scale-95 transition-transform duration-300" />
+            <button onclick="nextLightboxImage()" class="absolute right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white hover:text-dark text-white transition flex items-center justify-center text-xl shadow z-10"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Lightbox Testimonial Footer caption -->
+        <div class="p-6 bg-gradient-to-t from-black/80 to-transparent text-white text-center relative z-10 font-nunito">
+            <p id="lightboxCaption" class="text-xs sm:text-sm max-w-2xl mx-auto italic font-semibold leading-relaxed">
+                "Teddy’s summer styling was completely stress-free. The organic botanical conditioner worked absolute wonders!"
+            </p>
+            <div class="flex justify-center gap-1 text-amber-500 text-xs mt-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Scripts -->
+    <script>
+        const toggleDarkMode = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        const toggleDirection = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('dir', newDir);
+            localStorage.setItem('dir', newDir);
+            updateDirToggleLabels();
+        };
+
+        const updateDirToggleLabels = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const btns = document.querySelectorAll('#dirToggleBtn, #dirToggleBtnDrawer');
+            btns.forEach(btn => {
+                btn.innerText = currentDir.toUpperCase();
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDirToggleLabels();
+        });
+    </script>
+</body>
+</html>

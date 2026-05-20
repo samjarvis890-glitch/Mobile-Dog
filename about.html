@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpa | About Our Premium Mobile Pet Spa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global Favicon System -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const direction = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', direction);
+        })();
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A373',
+                        secondary: '#FAEDCD',
+                        accent: '#CCD5AE',
+                        bg: '#FEFAE0',
+                        dark: '#4E5244'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 237, 205, 0.6);
+        }
+        .dark .glass-card {
+            background: rgba(38, 38, 38, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark body {
+            background-color: #1a1a1a !important;
+            color: #f8fafc !important;
+        }
+        .dark nav {
+            background-color: rgba(26, 26, 26, 0.9) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark footer {
+            background-color: #0f0f0f !important;
+        }
+        .dark .text-dark {
+            color: #f8fafc !important;
+        }
+        .dark .text-dark\/70 {
+            color: #cbd5e1 !important;
+        }
+        .dark .text-dark\/60 {
+            color: #94a3b8 !important;
+        }
+        .dark .text-dark\/50 {
+            color: #64748b !important;
+        }
+        .dark .bg-white {
+            background-color: #262626 !important;
+            color: #f8fafc !important;
+        }
+        .dark .bg-bg {
+            background-color: #1a1a1a !important;
+        }
+        .dark .bg-bg\/40 {
+            background-color: rgba(38, 38, 38, 0.4) !important;
+        }
+        .dark .bg-secondary\/30 {
+            background-color: rgba(212, 163, 115, 0.1) !important;
+        }
+        .dark .border-secondary {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark select, .dark input, .dark textarea {
+            background-color: #1e1e1e !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        [dir="rtl"] .ml-auto {
+            margin-right: auto;
+            margin-left: unset;
+        }
+        [dir="rtl"] .mr-auto {
+            margin-left: auto;
+            margin-right: unset;
+        }
+        [dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-x-reverse: 1;
+        }
+        [dir="rtl"] .pl-2 {
+            padding-right: 0.5rem;
+            padding-left: 0;
+            border-right-width: 1px;
+            border-left-width: 0px;
+        }
+        [dir="rtl"] .text-left {
+            text-align: right !important;
+        }
+        [dir="rtl"] .lg\:text-left {
+            text-align: right !important;
+        }
+
+        /* Micro-Animations & Interactivity Custom Rules */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+        }
+        .animate-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float-delayed 5s ease-in-out infinite;
+        }
+        .animate-spin-slow {
+            animation: spin 16s linear infinite;
+        }
+        .hotspot-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .active-hotspot {
+            background: rgba(212, 163, 115, 0.15) !important;
+            border-color: rgba(212, 163, 115, 0.6) !important;
+        }
+        .dark .active-hotspot {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(212, 163, 115, 0.5) !important;
+        }
+    
+        /* Premium Hamburger Animation styles */
+        #mobileMenuBtn.active .hamburger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Global Style Enhancements for High Visibility & Contrast (Light/Dark Modes) */
+        
+        /* Font visibility and readability enhancements */
+        body, p, span, a, label, input, select, textarea, h1, h2, h3, h4, h5, h6 {
+            text-shadow: 0 0 1px rgba(0, 0, 0, 0.01);
+        }
+        
+        /* Make text distinct and visible in dark mode */
+        
+        /* Light Mode solid high-contrast text shades (resolves low-opacity visibility issues on warm cream background) */
+        .text-dark\/95 { color: #4E5244 !important; }
+        .text-dark\/90 { color: #4E5244 !important; }
+        .text-dark\/85 { color: #535749 !important; }
+        .text-dark\/80 { color: #5c6052 !important; }
+        .text-dark\/75 { color: #5c6052 !important; }
+        .text-dark\/70 { color: #5c6052 !important; }
+        .text-dark\/60 { color: #696d5e !important; }
+        .text-dark\/50 { color: #696d5e !important; }
+        .text-dark\/40 { color: #707465 !important; }
+        .text-dark\/30 { color: #767a6b !important; }
+        .text-dark\/20 { color: #767a6b !important; }
+
+        /* Dark Mode solid high-contrast text shades */
+        .dark .text-dark { color: #f8fafc !important; }
+        .dark .text-dark\/95 { color: rgba(248, 250, 252, 0.95) !important; }
+        .dark .text-dark\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+        .dark .text-dark\/85 { color: rgba(248, 250, 252, 0.85) !important; }
+        .dark .text-dark\/80 { color: #f1f5f9 !important; }
+        .dark .text-dark\/75 { color: #f1f5f9 !important; }
+        .dark .text-dark\/70 { color: #e2e8f0 !important; }
+        .dark .text-dark\/60 { color: #cbd5e1 !important; }
+        .dark .text-dark\/50 { color: #cbd5e1 !important; }
+        .dark .text-dark\/40 { color: #94a3b8 !important; }
+        .dark .text-dark\/30 { color: #94a3b8 !important; }
+        .dark .text-dark\/20 { color: #78889b !important; }
+        
+        /* High Contrast White Text Opacities on Dark Backgrounds */
+        .text-white\/95 { color: rgba(255, 255, 255, 0.95) !important; }
+        .text-white\/90 { color: rgba(255, 255, 255, 0.9) !important; }
+        .text-white\/85 { color: rgba(255, 255, 255, 0.85) !important; }
+        .text-white\/80 { color: #f1f5f9 !important; }
+        .text-white\/75 { color: #f1f5f9 !important; }
+        .text-white\/70 { color: #e2e8f0 !important; }
+        .text-white\/60 { color: #cbd5e1 !important; }
+        .text-white\/50 { color: #cbd5e1 !important; }
+        .text-white\/40 { color: #94a3b8 !important; }
+        .text-white\/30 { color: #94a3b8 !important; }
+        .text-white\/20 { color: #78889b !important; }
+        
+        /* Border visibility in dark mode */
+        .dark .border-secondary,
+        .dark .border-secondary\/80,
+        .dark .border-secondary\/60,
+        .dark .border-secondary\/40,
+        .dark .border-secondary\/20,
+        .dark .border-primary\/20,
+        .dark .border-white\/20,
+        .dark .border-white\/50,
+        .dark .border-white\/10,
+        .dark .border-secondary\/40,
+        .dark .border-neutral-800 {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Make section borders/separators visible in dark mode */
+        .dark hr,
+        .dark .border-t,
+        .dark .border-b,
+        .dark .border-l,
+        .dark .border-r,
+        .dark .border {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Ensure specific section element borders are visible in dark mode */
+        .dark section {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Premium Golden-tinted Glowing Shadows in Dark Mode */
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow, .dark .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(212, 163, 115, 0.22), 0 2px 4px -2px rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(212, 163, 115, 0.28), 0 4px 6px -4px rgba(212, 163, 115, 0.2) !important;
+        }
+        .dark .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(212, 163, 115, 0.35), 0 8px 10px -6px rgba(212, 163, 115, 0.25) !important;
+        }
+        .dark .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(212, 163, 115, 0.4) !important;
+        }
+        
+        /* Standard body/bg/inputs in dark mode */
+        .dark body {
+            background-color: #12130f !important; /* Premium dark background */
+            color: #f8fafc !important;
+        }
+        .dark select, .dark input, .dark textarea {
+            background-color: #1e1e1e !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+</style>
+</head>
+<body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
+
+        <!-- Global Sticky Glassmorphism Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border-b border-secondary/80 dark:border-white/10 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 h-20 flex justify-between items-center">
+            
+            <!-- Left Side Logo -->
+            <div class="flex items-center gap-3 shrink-0">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                        <i class="fa-solid fa-paw text-base"></i>
+                        <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+                </a>
+            </div>
+
+            <!-- Center Menus (Desktop - Limited & Interconnected) -->
+            <div class="hidden xl:flex space-x-5 xl:space-x-6 text-xs xl:text-xs 2xl:text-sm font-semibold items-center">
+                <!-- Home Dropdown -->
+                <div class="relative group py-4">
+                    <button class="hover:text-primary transition text-dark dark:text-white flex items-center gap-1">
+                        Home <i class="fa-solid fa-chevron-down text-[9px] mt-0.5"></i>
+                    </button>
+                    <div class="absolute left-0 top-full w-40 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-secondary dark:border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden z-50">
+                        <a href="index.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Home 1 (Classic)</a>
+                        <a href="home2.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Home 2 (Creative)</a>
+                    </div>
+                </div>
+
+                <a href="about.html" class="hover:text-primary transition text-dark dark:text-white">About</a>
+                <a href="services.html" class="hover:text-primary transition text-dark dark:text-white">Services</a>
+                <a href="packages.html" class="hover:text-primary transition text-dark dark:text-white">Packages</a>
+                <a href="gallery.html" class="hover:text-primary transition text-dark dark:text-white">Gallery</a>
+                <a href="blog.html" class="hover:text-primary transition text-dark dark:text-white">Blog</a>
+                <a href="testimonials.html" class="hover:text-primary transition text-dark dark:text-white">Reviews</a>
+                <a href="contact.html" class="hover:text-primary transition text-dark dark:text-white">Contact</a>
+
+                <!-- Dashboard Dropdown -->
+                <div class="relative group py-4">
+                    <button class="hover:text-primary transition text-dark dark:text-white flex items-center gap-1">
+                        Dashboard <i class="fa-solid fa-chevron-down text-[9px] mt-0.5"></i>
+                    </button>
+                    <div class="absolute left-0 top-full w-44 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-secondary dark:border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden z-50">
+                        <a href="dashboard-user.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">User Dashboard</a>
+                        <a href="dashboard-admin.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Admin Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Dark Mode Button (Desktop Only) -->
+                <button onclick="toggleDarkMode()" class="hidden xl:flex w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition items-center justify-center text-dark dark:text-white shadow-sm" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-sm"></i>
+                </button>
+
+                <!-- Premium Animated Hamburger Button -->
+                <button id="mobileMenuBtn" class="xl:hidden w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition-all duration-300 flex flex-col items-center justify-center gap-1.5 text-dark dark:text-white shadow-sm hover:shadow-md hover:shadow-primary/25 group hover:scale-105 active:scale-95" title="Open Menu">
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                </button>
+
+                <!-- LTR/RTL Button (Desktop) -->
+                <button onclick="toggleDirection()" id="dirToggleBtn" class="hidden xl:flex w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition items-center justify-center text-dark dark:text-white shadow-sm font-black text-[11px]" title="Toggle Page Direction">
+                    LTR
+                </button>
+
+                <!-- Visible Desktop Login & Register Buttons -->
+                <div class="hidden xl:flex items-center gap-2">
+                    <a href="login.html" class="bg-secondary/40 hover:bg-primary/20 dark:bg-white/10 dark:hover:bg-white/20 text-dark dark:text-white px-4 py-2 rounded-xl text-xs font-bold transition">Login</a>
+                    <a href="register.html" class="bg-primary hover:bg-dark text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile & Tablet Off-Canvas Drawer Menu (contains all 8 sections + preferences + auth + WhatsApp CTA) -->
+        <div id="mobileMenuDrawer" class="fixed z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-2xl shadow-2xl transition-all duration-500 ease-in-out border-primary/20 dark:border-white/10 flex flex-col font-sans bottom-0 left-0 w-full h-[92vh] rounded-t-[2.5rem] translate-y-full border-t md:inset-y-0 md:right-0 md:left-auto md:w-[80%] md:max-w-[440px] md:h-full md:rounded-l-[2.5rem] md:rounded-tr-none md:translate-x-full md:translate-y-0 md:border-l md:border-t-0">
+            <!-- Header -->
+            <div class="h-20 px-6 border-b border-primary/20 dark:border-white/10 flex justify-between items-center bg-secondary/10 dark:bg-neutral-900/50 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                        <i class="fa-solid fa-paw text-base"></i>
+                        <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+                </a>
+                <button id="closeMenuBtn" class="w-9 h-9 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white" title="Close Menu">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Drawer Body -->
+            <div class="flex-grow py-6 px-6 overflow-y-auto space-y-4 scrollbar-none">
+                <!-- Premium Welcome Glass Card -->
+                <div class="p-4 rounded-2xl bg-primary/10 dark:bg-white/5 border border-primary/20 dark:border-white/10 space-y-1 mb-4 text-left">
+                    <h4 class="font-serif font-bold text-sm text-dark dark:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-primary animate-pulse"></i> Cage-Free Luxury Grooming
+                    </h4>
+                    <p class="text-[10px] text-dark/70 dark:text-white/60 leading-relaxed font-semibold">Five-star mobile salon experience delivered right to your driveway coordinates.</p>
+                </div>
+
+                <!-- Vertical Links Grid (Touch-friendly Buttons) -->
+                <div class="space-y-2.5">
+                    <!-- 1. Home (Accordion) -->
+                    <div class="border border-secondary dark:border-white/5 rounded-2xl overflow-hidden bg-secondary/10 dark:bg-neutral-900/20">
+                        <button class="mobile-dropdown-toggle w-full flex justify-between items-center px-4 py-3 text-sm font-bold text-dark dark:text-white hover:text-primary transition" data-target="drawer-home-menu">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-house text-primary text-xs w-4"></i> Home Channels</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition duration-200"></i>
+                        </button>
+                        <div id="drawer-home-menu" class="hidden px-4 pb-3 pt-1 space-y-2 text-left">
+                            <a href="index.html" class="block text-xs font-semibold text-dark/80 dark:text-white/80 hover:text-primary transition py-1.5 border-l-2 border-primary/20 pl-3">Home 1 (Classic)</a>
+                            <a href="home2.html" class="block text-xs font-semibold text-dark/80 dark:text-white/80 hover:text-primary transition py-1.5 border-l-2 border-primary/20 pl-3">Home 2 (Creative)</a>
+                        </div>
+                    </div>
+
+                    <!-- 2. About -->
+                    <a href="about.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-info text-primary text-xs w-4"></i> About Our Story</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 3. Services -->
+                    <a href="services.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-spa text-primary text-xs w-4"></i> Spa Care Services</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 4. Packages -->
+                    <a href="packages.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-box-open text-primary text-xs w-4"></i> Grooming Packages</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 5. Gallery -->
+                    <a href="gallery.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-images text-primary text-xs w-4"></i> Pet Gallery</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 6. Blog -->
+                    <a href="blog.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-blog text-primary text-xs w-4"></i> Grooming Blog</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 7. Testimonials -->
+                    <a href="testimonials.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-comments text-primary text-xs w-4"></i> Client Reviews</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 8. Contact -->
+                    <a href="contact.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-primary text-xs w-4"></i> Contact Dispatch</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+                </div>
+
+                <!-- Dividers & Dashboards Section -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1 text-left">Client Portals</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="dashboard-user.html" class="flex items-center justify-center gap-2 px-3 py-2.5 border border-secondary dark:border-white/5 rounded-xl bg-secondary/5 dark:bg-neutral-950/20 text-xs font-bold text-dark dark:text-white hover:text-primary transition">
+                            <i class="fa-solid fa-user text-[10px]"></i> Client Hub
+                        </a>
+                        <a href="dashboard-admin.html" class="flex items-center justify-center gap-2 px-3 py-2.5 border border-secondary dark:border-white/5 rounded-xl bg-secondary/5 dark:bg-neutral-950/20 text-xs font-bold text-dark dark:text-white hover:text-primary transition">
+                            <i class="fa-solid fa-user-shield text-[10px]"></i> Admin Console
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Preferences (Appearance & Text Direction) -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2.5">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1 text-left">Preferences</p>
+                    
+                    <!-- Dark Mode Row -->
+                    <div class="flex justify-between items-center bg-secondary/10 dark:bg-white/5 p-3 rounded-xl border border-secondary dark:border-white/5">
+                        <span class="text-xs font-bold text-dark dark:text-white flex items-center gap-2"><i class="fa-solid fa-moon text-primary text-xs"></i> Dark Theme</span>
+                        <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm border border-secondary dark:border-white/10" title="Toggle Light/Dark Mode">
+                            <i class="fa-solid fa-moon dark:hidden text-xs"></i>
+                            <i class="fa-solid fa-sun hidden dark:block text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- LTR/RTL Row -->
+                    <div id="dirToggleRow" class="flex justify-between items-center bg-secondary/10 dark:bg-white/5 p-3 rounded-xl border border-secondary dark:border-white/5">
+                        <span class="text-xs font-bold text-dark dark:text-white flex items-center gap-2"><i class="fa-solid fa-left-right text-primary text-xs"></i> Page Direction</span>
+                        <button onclick="toggleDirection()" id="dirToggleBtnDrawer" class="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm border border-secondary dark:border-white/10 font-black text-[10px]" title="Toggle Text Direction">
+                            LTR
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Bottom Drawer Footer (Auth buttons & CTAs) -->
+            <div class="p-6 border-t border-secondary dark:border-white/10 bg-secondary/10 dark:bg-neutral-900/50 flex flex-col gap-3 shrink-0">
+                <!-- Auth actions -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="login.html" class="block w-full text-center bg-white dark:bg-neutral-800 hover:bg-secondary/40 text-dark dark:text-white py-2.5 rounded-xl font-bold transition text-xs border border-secondary dark:border-white/10">Login</a>
+                    <a href="register.html" class="block w-full text-center bg-primary hover:bg-dark text-white py-2.5 rounded-xl font-bold shadow hover:shadow-primary/20 transition text-xs">Register</a>
+                </div>
+                
+                <!-- Bottom CTAs: WhatsApp + Phone/Booking -->
+                <div class="flex gap-2">
+                    <a href="https://wa.me/18005557297" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold shadow transition text-xs">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Dispatch
+                    </a>
+                    <a href="booking.html" class="flex-1 flex items-center justify-center bg-dark dark:bg-primary text-white py-3 rounded-xl font-bold shadow hover:bg-primary dark:hover:bg-dark transition text-xs uppercase tracking-wider">
+                        Book Dispatch
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backdrop Overlay (Smooth Transition & Blur) -->
+        <div id="drawerBackdrop" class="fixed inset-0 bg-dark/20 dark:bg-black/60 backdrop-blur-sm z-40 hidden transition-all duration-500 opacity-0"></div>
+
+        <!-- Embedded Script for Navbar Controls -->
+        <script>
+            (function() {
+                document.addEventListener('DOMContentLoaded', () => {
+                    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                    const closeMenuBtn = document.getElementById('closeMenuBtn');
+                    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+                    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+                    if (mobileMenuBtn && closeMenuBtn && mobileMenuDrawer && drawerBackdrop) {
+                        const openDrawer = () => {
+                            mobileMenuDrawer.classList.add('open');
+                            mobileMenuDrawer.classList.remove('translate-y-full', 'md:translate-x-full');
+                            mobileMenuDrawer.classList.add('translate-y-0', 'md:translate-x-0');
+                            drawerBackdrop.classList.remove('hidden');
+                            mobileMenuBtn.classList.add('active');
+                            document.body.style.overflow = 'hidden';
+                            setTimeout(() => {
+                                drawerBackdrop.classList.remove('opacity-0');
+                                drawerBackdrop.classList.add('opacity-100');
+                            }, 10);
+                        };
+
+                        const closeDrawer = () => {
+                            mobileMenuDrawer.classList.remove('open');
+                            mobileMenuDrawer.classList.remove('translate-y-0', 'md:translate-x-0');
+                            mobileMenuDrawer.classList.add('translate-y-full', 'md:translate-x-full');
+                            drawerBackdrop.classList.remove('opacity-100');
+                            drawerBackdrop.classList.add('opacity-0');
+                            mobileMenuBtn.classList.remove('active');
+                            document.body.style.overflow = '';
+                            setTimeout(() => {
+                                drawerBackdrop.classList.add('hidden');
+                            }, 500);
+                        };
+
+                        // Clear existing simple handlers by cloning elements
+                        const newBtn = mobileMenuBtn.cloneNode(true);
+                        mobileMenuBtn.parentNode.replaceChild(newBtn, mobileMenuBtn);
+                        newBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            if (mobileMenuDrawer.classList.contains('open')) {
+                                closeDrawer();
+                            } else {
+                                openDrawer();
+                            }
+                        });
+
+                        const newCloseBtn = closeMenuBtn.cloneNode(true);
+                        closeMenuBtn.parentNode.replaceChild(newCloseBtn, closeMenuBtn);
+                        newCloseBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            closeDrawer();
+                        });
+
+                        const newBackdrop = drawerBackdrop.cloneNode(true);
+                        drawerBackdrop.parentNode.replaceChild(newBackdrop, drawerBackdrop);
+                        newBackdrop.addEventListener('click', closeDrawer);
+
+                        // Automatically close mobile menu on transition to desktop view
+                        window.addEventListener('resize', () => {
+                            if (window.innerWidth >= 1280) {
+                                if (mobileMenuDrawer.classList.contains('open')) {
+                                    closeDrawer();
+                                }
+                            }
+                        });
+                    }
+
+                    // Accordion mobile dropdown toggles
+                    const toggles = document.querySelectorAll('.mobile-dropdown-toggle');
+                    toggles.forEach(toggle => {
+                        toggle.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const targetId = toggle.getAttribute('data-target');
+                            const submenu = document.getElementById(targetId);
+                            const icon = toggle.querySelector('.fa-chevron-down');
+                            
+                            if (submenu) {
+                                const isOpen = !submenu.classList.contains('hidden');
+                                if (isOpen) {
+                                    submenu.classList.add('hidden');
+                                    if (icon) icon.classList.remove('rotate-180');
+                                } else {
+                                    submenu.classList.remove('hidden');
+                                    if (icon) icon.classList.add('rotate-180');
+                                }
+                            }
+                        });
+                    });
+
+                    // Update LTR/RTL toggle in Drawer on change
+                    const syncDirToggleLabels = () => {
+                        const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+                        const drawerToggle = document.getElementById('dirToggleBtnDrawer');
+                        if (drawerToggle) {
+                            drawerToggle.innerText = currentDir.toUpperCase();
+                        }
+                    };
+                    
+                    syncDirToggleLabels();
+                    
+                    const observer = new MutationObserver(syncDirToggleLabels);
+
+                    // Dynamic Active Menu Link Highlighting
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+                    
+                    // 1. Highlight standard horizontal nav links
+                    const desktopLinks = document.querySelectorAll('nav a');
+                    desktopLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        if (href === currentPath) {
+                            if (link.closest('.absolute')) {
+                                // This is inside a dropdown (Home or Dashboard)
+                                link.classList.remove('text-dark', 'dark:text-white');
+                                link.classList.add('text-primary', 'font-bold');
+                                
+                                // Also highlight the parent trigger button of the dropdown
+                                const parentGroup = link.closest('.group');
+                                if (parentGroup) {
+                                    const triggerBtn = parentGroup.querySelector('button');
+                                    if (triggerBtn) {
+                                        triggerBtn.classList.remove('text-dark', 'dark:text-white');
+                                        triggerBtn.classList.add('text-primary', 'font-bold');
+                                    }
+                                }
+                            } else {
+                                // Standard top-level horizontal link
+                                link.classList.remove('text-dark', 'dark:text-white', 'hover:text-primary');
+                                link.classList.add('text-primary', 'font-bold');
+                            }
+                        }
+                    });
+
+                    // 2. Highlight mobile drawer vertical links
+                    const drawerLinks = document.querySelectorAll('#mobileMenuDrawer a');
+                    drawerLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        if (href === currentPath) {
+                            if (link.closest('#drawer-home-menu')) {
+                                // Inside a drawer dropdown (like Home sub-channels)
+                                link.classList.remove('text-dark/80', 'dark:text-white/80');
+                                link.classList.add('text-primary', 'font-bold');
+                                
+                                // Highlight the accordion trigger
+                                const accordionContainer = link.closest('.border');
+                                if (accordionContainer) {
+                                    const toggle = accordionContainer.querySelector('.mobile-dropdown-toggle');
+                                    if (toggle) {
+                                        toggle.classList.remove('text-dark', 'dark:text-white');
+                                        toggle.classList.add('text-primary');
+                                        
+                                        // Auto-expand the accordion in mobile drawer
+                                        const subMenu = document.getElementById(toggle.getAttribute('data-target'));
+                                        if (subMenu) subMenu.classList.remove('hidden');
+                                        const icon = toggle.querySelector('.fa-chevron-down');
+                                        if (icon) icon.classList.add('rotate-180');
+                                    }
+                                }
+                            } else {
+                                // Standard top-level drawer link
+                                if (!link.classList.contains('w-full') && !link.classList.contains('flex-1') && !link.href.includes('wa.me')) {
+                                    if (link.closest('.grid-cols-2')) {
+                                        // This is a dashboard link inside the 2-column grid
+                                        link.classList.remove('bg-secondary/5', 'dark:bg-neutral-950/20', 'text-dark', 'dark:text-white');
+                                        link.classList.add('border-primary/30', 'bg-primary/10', 'dark:bg-primary/5', 'text-primary');
+                                    } else {
+                                        // Standard top-level drawer link
+                                        link.className = "flex justify-between items-center px-4 py-3 border border-primary/30 rounded-2xl bg-primary/10 dark:bg-primary/5 text-sm font-bold text-primary hover:border-primary/30 transition";
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+                });
+            })();
+        </script>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- SECTION 1: Asymmetrical Split-Screen Collage & Inverted Framing Hero -->
+    <header class="relative pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden bg-gradient-to-br from-bg via-secondary/20 to-bg dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950">
+        <!-- Background Glowing Shapes -->
+        <div class="absolute top-10 left-10 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-accent/25 rounded-full blur-[90px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 md:px-8 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Side: Overlapping Asymmetrical Collage -->
+                <div class="lg:col-span-6 relative h-[450px] md:h-[550px] flex items-center justify-center order-2 lg:order-1">
+                    <!-- Retro Textured Frame Backdrop -->
+                    <div class="absolute w-[290px] h-[290px] md:w-[390px] md:h-[390px] bg-secondary/50 dark:bg-neutral-800/40 rounded-[3rem] rotate-6 -z-10 border border-primary/20"></div>
+                    
+                    <!-- Collage Image 1: Main Portrait Frame -->
+                    <div class="absolute top-4 left-6 w-[200px] h-[280px] md:w-[280px] md:h-[380px] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white dark:border-neutral-800 rotate-[-8deg] group hover:rotate-0 transition-transform duration-500 z-20">
+                        <img src="images/about_img_1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Groomed Happy Dog">
+                    </div>
+                    
+                    <!-- Collage Image 2: Overlay Landscape Card -->
+                    <div class="absolute bottom-6 right-6 w-[180px] h-[140px] md:w-[240px] md:h-[180px] rounded-[1.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-neutral-800 rotate-[6deg] group hover:rotate-0 transition-transform duration-500 z-30">
+                        <img src="images/about_img_2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Dog Bathing">
+                    </div>
+
+                    <!-- Collage Image 3: Small Accent Circle -->
+                    <div class="absolute top-8 right-12 w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-xl border-4 border-white dark:border-neutral-800 -rotate-12 group hover:rotate-0 transition-transform duration-500 z-10 hidden sm:block">
+                        <img src="images/about_img_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Special Treat">
+                    </div>
+                    
+
+
+                    <!-- Paw shaped floating SVG decorative elements -->
+                    <i class="fa-solid fa-paw absolute top-0 right-1/4 text-primary/10 text-6xl animate-bounce"></i>
+                    <i class="fa-solid fa-paw absolute bottom-12 left-1/4 text-accent/20 text-7xl animate-pulse"></i>
+                </div>
+
+                <!-- Right Side: Editorial Text Content -->
+                <div class="lg:col-span-6 flex flex-col items-start text-left order-1 lg:order-2 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/15 border border-primary/20 text-primary font-bold text-xs uppercase tracking-widest">
+                        <i class="fa-solid fa-sparkles text-xs animate-spin-slow" style="animation-duration: 6s;"></i> Our Luxury Philosophy
+                    </span>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-dark dark:text-white leading-[1.1] tracking-tight">
+                        Elevating Canine Styling Into <br />
+                        <span class="italic text-primary font-medium relative inline-block">An Art Form<span class="absolute bottom-1 left-0 w-full h-[6px] bg-secondary/50 -z-10 rounded"></span></span>
+                    </h1>
+                    
+                    <p class="text-xs md:text-sm text-dark/80 dark:text-neutral-300 leading-relaxed max-w-xl font-semibold font-nunito">
+                        At PawSpa, we believe pet styling is more than a standard haircut—it's a fundamental pillar of canine health, mental comfort, and family happiness. We pioneered a state-of-the-art, cage-free mobile salon experience that replaces stressful kennel visits with luxury custom therapies delivered right to your safe driveway coordinate.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 py-2 border-y border-secondary/50 dark:border-white/10 w-full max-w-xl">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary shadow-sm bg-neutral-200 shrink-0">
+                            <img src="images/about_img_4.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-serif italic text-dark dark:text-white text-sm font-bold">Emma Stone & James Carter</p>
+                            <p class="text-[9px] text-primary font-bold uppercase tracking-wider">Founding Stylists & Pet Welfare Advocates</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 pt-2">
+                        <a href="#journey" class="inline-flex items-center gap-2 bg-primary hover:bg-dark text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs shadow-lg hover:shadow-primary/30 transform hover:-translate-y-0.5 transition duration-300">
+                            Discover Our Journey <i class="fa-solid fa-arrow-down-long text-xs animate-bounce"></i>
+                        </a>
+                        <a href="booking.html" class="inline-flex items-center gap-2 bg-white dark:bg-neutral-800 border border-secondary dark:border-white/10 hover:border-primary text-dark dark:text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs shadow-sm transform hover:-translate-y-0.5 transition duration-300">
+                            Schedule Spa Session
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Curved Section Divider Bottom -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[50px] md:h-[80px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z" fill="currentColor" class="text-white dark:text-neutral-950"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- SECTION 2: Our Journey Timeline -->
+    <section id="journey" class="relative py-24 bg-white dark:bg-neutral-950 overflow-hidden">
+        <!-- Paw Pattern Subdued Overlay -->
+        <div class="absolute inset-0 opacity-[0.02] dark:opacity-[0.01] pointer-events-none bg-repeat" style="background-image: url('data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27 width=%2748%27 height=%2748%27><path fill=%27%23D4A373%27 d=%27M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM318.1 92.9c14.3-42.9 52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5s-46.9-53.9-32.6-96.8zM411.6 198.6c18.9-32.4 54-47.3 78.5-33.3s27.2 51.8 8.3 84.1s-54 47.3-78.5 33.3s-27.2-51.8-8.3-84.1z%27/></svg>');"></div>
+        
+        <div class="absolute top-1/2 left-0 w-96 h-96 bg-secondary/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+            <div class="text-center mb-16 md:mb-24">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent/20 text-dark dark:text-accent font-bold text-xs uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Timeline
+                </span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-dark dark:text-white mb-4">Our Journey of Devotion</h2>
+                <p class="text-xs md:text-sm text-dark/70 dark:text-neutral-400 font-semibold max-w-xl mx-auto leading-relaxed">
+                    How we grew from a single customized eco-van in Beverly Hills to a premium coordinate-linked mobile fleet.
+                </p>
+            </div>
+
+            <!-- Timeline Main Container (Desktop: Zig Zag Horizontal, Mobile: Vertical Swipeable Timeline) -->
+            <div class="relative w-full overflow-x-auto xl:overflow-visible pb-10">
+                <!-- Connector Line Desktop (Hidden on mobile) -->
+                <div class="hidden xl:block absolute top-[148px] left-[5%] right-[5%] h-[4px] bg-gradient-to-r from-primary via-accent to-primary rounded-full z-0"></div>
+
+                <!-- Desktop Timeline: horizontal grid -->
+                <div class="hidden xl:grid xl:grid-cols-5 gap-10 xl:px-0">
+                    
+                    <!-- Timeline Card 1 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-800 border-4 border-primary shadow-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-6 relative z-10 mt-28">
+                            <span class="text-xs font-bold">01</span>
+                        </div>
+                        <span class="absolute top-[88px] text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase tracking-wider">2016</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_5.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">Brand Founded</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Emma and James founded PawSpa in a garage with one vision: cage-free comfort.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Card 2 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group">
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center mb-6">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_6.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">First Mobile Van</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Launched our customized luxury Mercedes Benz Sprinter complete with heated water.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-850 border-4 border-accent shadow-lg flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 relative z-10">
+                            <span class="text-xs font-bold">02</span>
+                        </div>
+                        <span class="absolute top-[222px] text-[10px] font-bold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full uppercase tracking-wider">2018</span>
+                    </div>
+
+                    <!-- Timeline Card 3 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-800 border-4 border-primary shadow-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-6 relative z-10 mt-28">
+                            <span class="text-xs font-bold">03</span>
+                        </div>
+                        <span class="absolute top-[88px] text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase tracking-wider">2020</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_7.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">1,000+ Happy Pets</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Crossed the milestone of 1,000 unique local coordinate clients with five-star reviews.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Card 4 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group">
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center mb-6">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_8.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">Luxury Expansion</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Integrated custom heated ozone hydro-therapy baths and citrus oil coat care.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-850 border-4 border-accent shadow-lg flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 relative z-10">
+                            <span class="text-xs font-bold">04</span>
+                        </div>
+                        <span class="absolute top-[222px] text-[10px] font-bold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full uppercase tracking-wider">2022</span>
+                    </div>
+
+                    <!-- Timeline Card 5 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-800 border-4 border-primary shadow-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-6 relative z-10 mt-28">
+                            <span class="text-xs font-bold">05</span>
+                        </div>
+                        <span class="absolute top-[88px] text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase tracking-wider">2026</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_9.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">Club Launch</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Released smart priority subscription plans and automatic en-route scheduling.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Timeline: vertical stack with separator lines -->
+                <div class="flex xl:hidden flex-col gap-0 px-4">
+                    
+                    <!-- Mobile Card 1 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group py-8">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-800 border-4 border-primary shadow-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-5 relative z-10">
+                            <span class="text-xs font-bold">01</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase tracking-wider mb-4">2016</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_5.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">Brand Founded</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Emma and James founded PawSpa in a garage with one vision: cage-free comfort.</p>
+                        </div>
+                    </div>
+
+                    <!-- Separator between 1 & 2 -->
+                    <div class="flex items-center gap-4 py-2">
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+                        <span class="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-[8px]"><i class="fa-solid fa-paw"></i></span>
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+                    </div>
+
+                    <!-- Mobile Card 2 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group py-8">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-850 border-4 border-accent shadow-lg flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 mb-5 relative z-10">
+                            <span class="text-xs font-bold">02</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full uppercase tracking-wider mb-4">2018</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_6.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">First Mobile Van</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Launched our customized luxury Mercedes Benz Sprinter complete with heated water.</p>
+                        </div>
+                    </div>
+
+                    <!-- Separator between 2 & 3 -->
+                    <div class="flex items-center gap-4 py-2">
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                        <span class="w-6 h-6 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-[8px]"><i class="fa-solid fa-paw"></i></span>
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                    </div>
+
+                    <!-- Mobile Card 3 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group py-8">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-800 border-4 border-primary shadow-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-5 relative z-10">
+                            <span class="text-xs font-bold">03</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase tracking-wider mb-4">2020</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_7.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">1,000+ Happy Pets</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Crossed the milestone of 1,000 unique local coordinate clients with five-star reviews.</p>
+                        </div>
+                    </div>
+
+                    <!-- Separator between 3 & 4 -->
+                    <div class="flex items-center gap-4 py-2">
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+                        <span class="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-[8px]"><i class="fa-solid fa-paw"></i></span>
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+                    </div>
+
+                    <!-- Mobile Card 4 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group py-8">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-850 border-4 border-accent shadow-lg flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 mb-5 relative z-10">
+                            <span class="text-xs font-bold">04</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full uppercase tracking-wider mb-4">2022</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_8.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">Luxury Expansion</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Integrated custom heated ozone hydro-therapy baths and citrus oil coat care.</p>
+                        </div>
+                    </div>
+
+                    <!-- Separator between 4 & 5 -->
+                    <div class="flex items-center gap-4 py-2">
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                        <span class="w-6 h-6 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-[8px]"><i class="fa-solid fa-paw"></i></span>
+                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+                    </div>
+
+                    <!-- Mobile Card 5 -->
+                    <div class="flex flex-col items-center text-center relative z-10 group py-8">
+                        <div class="w-10 h-10 rounded-full bg-white dark:bg-neutral-800 border-4 border-primary shadow-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-5 relative z-10">
+                            <span class="text-xs font-bold">05</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase tracking-wider mb-4">2026</span>
+                        <div class="bg-bg/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl p-5 shadow-md group-hover:shadow-xl transition-all duration-300 w-full flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden mb-4 shadow border border-secondary">
+                                <img src="images/about_img_9.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-2">Club Launch</h3>
+                            <p class="text-[11px] text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">Released smart priority subscription plans and automatic en-route scheduling.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Founder & Team Showcase -->
+    <section class="relative py-24 bg-bg/40 dark:bg-neutral-900/40 overflow-hidden">
+        <!-- Abstract Shapes -->
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[80px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Side: Editorial Founder Portrait -->
+                <div class="lg:col-span-5 relative flex justify-center lg:justify-start">
+                    <!-- Frame Background -->
+                    <div class="absolute inset-0 bg-primary/10 rounded-[3rem] rotate-6 transform translate-x-4 translate-y-4 -z-10"></div>
+                    
+                    <!-- Portrait Image -->
+                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-neutral-800 w-[290px] md:w-[360px] h-[400px] md:h-[480px]">
+                        <img src="images/about_img_10.jpg" class="w-full h-full object-cover" alt="Founder Portrait">
+                    </div>
+                    
+
+                </div>
+
+                <!-- Right Side: Team Information & Cards -->
+                <div class="lg:col-span-7 flex flex-col text-left">
+                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary/50 text-dark dark:text-primary font-bold text-xs uppercase tracking-widest mb-4 w-fit">
+                        <i class="fa-solid fa-users"></i> Our Care Team
+                    </span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-dark dark:text-white mb-6">Meet The Grooming Experts</h2>
+                    <p class="text-xs md:text-sm text-dark/70 dark:text-neutral-300 font-semibold leading-relaxed mb-8 max-w-xl">
+                        Our crew consists of pet-CPR certified stylers, certified animal behaviorists, and dermatological coat specialists who make sure every treatment feels like an elite luxury experience.
+                    </p>
+
+                    <!-- Team Member Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Groomer Card 1 -->
+                        <div class="glass-card rounded-2xl p-5 border border-secondary/50 dark:border-white/10 shadow-lg hover:-translate-y-1 transition duration-300 flex items-center gap-4 group">
+                            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 border-primary/50 shadow bg-neutral-200">
+                                <img src="images/about_img_11.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-base text-dark dark:text-white">Marcus Vance</h4>
+                                <p class="text-[10px] text-primary font-bold uppercase tracking-wider mb-2">Master Stylist & Hygiene Lead</p>
+                                <div class="flex gap-2 text-xs text-dark/50 dark:text-white/50">
+                                    <span>9+ Yrs Exp</span>
+                                    <span>•</span>
+                                    <div class="flex gap-1.5 text-primary">
+                                        <a href="#"><i class="fa-brands fa-instagram hover:text-dark dark:hover:text-white"></i></a>
+                                        <a href="#"><i class="fa-brands fa-facebook-f hover:text-dark dark:hover:text-white"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Groomer Card 2 -->
+                        <div class="glass-card rounded-2xl p-5 border border-secondary/50 dark:border-white/10 shadow-lg hover:-translate-y-1 transition duration-300 flex items-center gap-4 group">
+                            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 border-accent/50 shadow bg-neutral-200">
+                                <img src="images/about_img_12.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-base text-dark dark:text-white">Sophia Lin</h4>
+                                <p class="text-[10px] text-accent font-bold uppercase tracking-wider mb-2">Behavior Specialist</p>
+                                <div class="flex gap-2 text-xs text-dark/50 dark:text-white/50">
+                                    <span>7+ Yrs Exp</span>
+                                    <span>•</span>
+                                    <div class="flex gap-1.5 text-accent">
+                                        <a href="#"><i class="fa-brands fa-instagram hover:text-dark dark:hover:text-white"></i></a>
+                                        <a href="#"><i class="fa-brands fa-facebook-f hover:text-dark dark:hover:text-white"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom: Achievements Statistics Row -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-10 border-t border-secondary dark:border-white/10 text-center">
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-primary mb-1">15,000+</h3>
+                    <p class="text-[10px] font-bold text-dark/60 dark:text-white/60 uppercase tracking-widest">Happy Grooms Completed</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-accent mb-1">100%</h3>
+                    <p class="text-[10px] font-bold text-dark/60 dark:text-white/60 uppercase tracking-widest">Cage-Free Environment</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-primary mb-1">4.9/5</h3>
+                    <p class="text-[10px] font-bold text-dark/60 dark:text-white/60 uppercase tracking-widest">Average Google Rating</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-accent mb-1">5-Star</h3>
+                    <p class="text-[10px] font-bold text-dark/60 dark:text-white/60 uppercase tracking-widest">Eco-smart Fleet Comfort</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: Our Values & Philosophy -->
+    <section class="relative py-24 bg-white dark:bg-neutral-950 overflow-hidden">
+        <!-- Abstract Curved Shapes and Particles -->
+        <div class="absolute top-0 left-0 w-full h-[60px] bg-bg/40 dark:bg-neutral-900/40 pointer-events-none rounded-b-[40%]"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-primary/5 rounded-full blur-[90px] pointer-events-none animate-pulse"></div>
+
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+            <div class="text-center mb-16 md:mb-20">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-gem"></i> Core Standards
+                </span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-dark dark:text-white mb-4">Our Values & Philosophy</h2>
+                <p class="text-xs md:text-sm text-dark/70 dark:text-neutral-400 font-semibold max-w-xl mx-auto leading-relaxed">
+                    We combine safety, botanical science, and emotional comfort to elevate every single coordinate styling session.
+                </p>
+            </div>
+
+            <!-- Philosophy Grid: 3 columns on desktop, 2 on tablet, 1 on mobile -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Compassionate Care -->
+                <div class="glass-card rounded-[2rem] p-8 border border-secondary dark:border-white/10 shadow-lg hover:shadow-primary/20 hover:-translate-y-1.5 transition-all duration-300 group flex flex-col items-start relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 text-primary/5 group-hover:text-primary/10 transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-8xl"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-hand-holding-heart text-lg animate-pulse"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-dark dark:text-white mb-3">Compassionate Care</h3>
+                    <p class="text-xs text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">
+                        We prioritize behavioral wellness over speed. We never rush or force a treatment, guaranteeing a patient, gentle pacing that respects your dog’s emotional state.
+                    </p>
+                </div>
+
+                <!-- Card 2: Stress-Free Grooming -->
+                <div class="glass-card rounded-[2rem] p-8 border border-secondary dark:border-white/10 shadow-lg hover:shadow-accent/20 hover:-translate-y-1.5 transition-all duration-300 group flex flex-col items-start relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 text-accent/5 group-hover:text-accent/10 transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-8xl"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-smile-beam text-lg"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-dark dark:text-white mb-3">Stress-Free Grooming</h3>
+                    <p class="text-xs text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">
+                        With our 100% cage-free environment, soothing pet-specific music, and cozy, well-lit spaces, we entirely remove salon kennel anxiety and standard loud barking.
+                    </p>
+                </div>
+
+                <!-- Card 3: Premium Hygiene -->
+                <div class="glass-card rounded-[2rem] p-8 border border-secondary dark:border-white/10 shadow-lg hover:shadow-primary/20 hover:-translate-y-1.5 transition-all duration-300 group flex flex-col items-start relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 text-primary/5 group-hover:text-primary/10 transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-8xl"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-hand-sparkles text-lg"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-dark dark:text-white mb-3">Premium Hygiene</h3>
+                    <p class="text-xs text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">
+                        Hospital-grade hot steam sterilization occurs inside our Mercedes van after every pet session. Our coordinates are guaranteed to be pristine and sanitized.
+                    </p>
+                </div>
+
+                <!-- Card 4: Personalized Attention -->
+                <div class="glass-card rounded-[2rem] p-8 border border-secondary dark:border-white/10 shadow-lg hover:shadow-accent/20 hover:-translate-y-1.5 transition-all duration-300 group flex flex-col items-start relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 text-accent/5 group-hover:text-accent/10 transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-8xl"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-circle-user text-lg"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-dark dark:text-white mb-3">Personalized Attention</h3>
+                    <p class="text-xs text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">
+                        No distractions. Your best friend receives the undivided, one-on-one attention of our master groomer for the entire duration of their driveway coordinate stay.
+                    </p>
+                </div>
+
+                <!-- Card 5: Safe Pet Products -->
+                <div class="glass-card rounded-[2rem] p-8 border border-secondary dark:border-white/10 shadow-lg hover:shadow-primary/20 hover:-translate-y-1.5 transition-all duration-300 group flex flex-col items-start relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 text-primary/5 group-hover:text-primary/10 transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-8xl"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-dark dark:text-white mb-3">Safe Pet Products</h3>
+                    <p class="text-xs text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">
+                        We exclusive utilize organic, biodegradable, paraben-free shampoos and natural protective herbal conditioners, keeping the skin pH perfectly balanced.
+                    </p>
+                </div>
+
+                <!-- Card 6: Luxury Experience -->
+                <div class="glass-card rounded-[2rem] p-8 border border-secondary dark:border-white/10 shadow-lg hover:shadow-accent/20 hover:-translate-y-1.5 transition-all duration-300 group flex flex-col items-start relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 text-accent/5 group-hover:text-accent/10 transition-colors duration-300">
+                        <i class="fa-solid fa-paw text-8xl"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-crown text-lg"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-dark dark:text-white mb-3">Luxury Experience</h3>
+                    <p class="text-xs text-dark/70 dark:text-neutral-400 font-semibold leading-relaxed">
+                        Heated ozone hydro-massage tubs, specialized warm-air fluff drying, relaxing lavender aromatherapy, and custom premium styling matching breed needs.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Inside Our Mobile Spa Experience -->
+    <section class="relative py-24 bg-gradient-to-b from-neutral-900 to-neutral-950 text-white overflow-hidden">
+        <!-- Spotlight Glow Effects -->
+        <div class="absolute top-1/4 left-1/4 w-80 h-80 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-secondary font-bold text-xs uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-van-shuttle"></i> High-End Fleet
+                </span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-4">Inside Our Mobile Spa Experience</h2>
+                <p class="text-xs md:text-sm text-white/70 font-medium max-w-xl mx-auto leading-relaxed">
+                    Hover or click the glowing hotspot pins on the van to explore our self-powered spa interior features.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Luxury Van with Hotspot Markers -->
+                <div class="lg:col-span-7 relative flex justify-center items-center">
+                    <!-- Base Mercedes Van Image -->
+                    <div class="relative rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl w-full max-w-2xl bg-neutral-800">
+                        <img src="images/about_img_13.jpg" class="w-full h-80 md:h-[450px] object-cover opacity-85 hover:scale-102 transition duration-700" alt="Mercedes Sprinter Mobile Grooming Van">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    </div>
+
+                    <!-- Glowing Hotspot 1: Sanitized Equipment -->
+                    <button onclick="activateHotspot(1)" class="absolute top-[35%] left-[25%] group flex items-center justify-center z-20">
+                        <span class="absolute inline-flex h-8 w-8 rounded-full bg-primary/60 animate-ping"></span>
+                        <span class="relative inline-flex rounded-full h-5 w-5 bg-primary items-center justify-center text-white text-[9px] font-bold border border-white">1</span>
+                        <span class="absolute left-7 bg-black/85 backdrop-blur-md text-[10px] text-white py-1 px-2.5 rounded-lg border border-white/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-xl">Sanitization Hotspot</span>
+                    </button>
+
+                    <!-- Glowing Hotspot 2: Climate-Controlled Van -->
+                    <button onclick="activateHotspot(2)" class="absolute top-[25%] left-[65%] group flex items-center justify-center z-20">
+                        <span class="absolute inline-flex h-8 w-8 rounded-full bg-accent/60 animate-ping"></span>
+                        <span class="relative inline-flex rounded-full h-5 w-5 bg-accent items-center justify-center text-white text-[9px] font-bold border border-white">2</span>
+                        <span class="absolute left-7 bg-black/85 backdrop-blur-md text-[10px] text-white py-1 px-2.5 rounded-lg border border-white/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-xl">Comfort AC/Heater</span>
+                    </button>
+
+                    <!-- Glowing Hotspot 3: Luxury Bathing Area -->
+                    <button onclick="activateHotspot(3)" class="absolute top-[60%] left-[50%] group flex items-center justify-center z-20">
+                        <span class="absolute inline-flex h-8 w-8 rounded-full bg-primary/60 animate-ping"></span>
+                        <span class="relative inline-flex rounded-full h-5 w-5 bg-primary items-center justify-center text-white text-[9px] font-bold border border-white">3</span>
+                        <span class="absolute left-7 bg-black/85 backdrop-blur-md text-[10px] text-white py-1 px-2.5 rounded-lg border border-white/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-xl">Ozone Bath Area</span>
+                    </button>
+
+                    <!-- Glowing Hotspot 4: Organic Grooming Products -->
+                    <button onclick="activateHotspot(4)" class="absolute top-[48%] left-[80%] group flex items-center justify-center z-20">
+                        <span class="absolute inline-flex h-8 w-8 rounded-full bg-accent/60 animate-ping"></span>
+                        <span class="relative inline-flex rounded-full h-5 w-5 bg-accent items-center justify-center text-white text-[9px] font-bold border border-white">4</span>
+                        <span class="absolute left-7 bg-black/85 backdrop-blur-md text-[10px] text-white py-1 px-2.5 rounded-lg border border-white/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-xl">Herbal Oil Bar</span>
+                    </button>
+                </div>
+
+                <!-- Right: Information Cards matching hotspots -->
+                <div class="lg:col-span-5 flex flex-col gap-4 text-left">
+                    
+                    <!-- Card 1: Sanitized Equipment -->
+                    <div id="hotspot-card-1" onclick="activateHotspot(1)" class="hotspot-card p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/40 transition-all duration-300 cursor-pointer flex gap-4 items-start active-hotspot">
+                        <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary shrink-0">
+                            <i class="fa-solid fa-pump-medical"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-base text-secondary">1. Sanitized Equipment</h4>
+                            <p class="text-xs text-white/70 leading-relaxed font-medium mt-1">
+                                Hospital-grade hot-air UV chambers sterilize every single comb, shear, and towel between coordinate runs. Safe, disease-free styling assured.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Climate-Controlled Van -->
+                    <div id="hotspot-card-2" onclick="activateHotspot(2)" class="hotspot-card p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-accent/40 transition-all duration-300 cursor-pointer flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center text-accent shrink-0">
+                            <i class="fa-solid fa-snowflake"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-base text-secondary">2. Climate-Controlled Interior</h4>
+                            <p class="text-xs text-white/70 leading-relaxed font-medium mt-1">
+                                Complete insulation keeping a standard 72°F environment regardless of outdoor temperature. Cozy pet comfort, warm towels, and soothing air-fluff dryers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Luxury Bathing Area -->
+                    <div id="hotspot-card-3" onclick="activateHotspot(3)" class="hotspot-card p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/40 transition-all duration-300 cursor-pointer flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary shrink-0">
+                            <i class="fa-solid fa-bath"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-base text-secondary">3. Heated Ozone Bath Tub</h4>
+                            <p class="text-xs text-white/70 leading-relaxed font-medium mt-1">
+                                Generates micro-bubbles that deep-clean pores, soothe skin irritation, and sanitize coordinates without skin moisture loss.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Organic Grooming Products -->
+                    <div id="hotspot-card-4" onclick="activateHotspot(4)" class="hotspot-card p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-accent/40 transition-all duration-300 cursor-pointer flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center text-accent shrink-0">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-base text-secondary">4. Botanical Shampoo Bar</h4>
+                            <p class="text-xs text-white/70 leading-relaxed font-medium mt-1">
+                                Formulated with natural lavender, protective citrus, and colloidal oatmeal shampoo varieties targeted to individual breed skin requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Bottom: Small Slider & trust badge -->
+            <div class="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Mini visual reel -->
+                <div class="flex gap-4 overflow-x-auto pb-2 w-full md:w-auto">
+                    <div class="w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10 shadow-lg">
+                        <img src="images/about_img_14.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10 shadow-lg">
+                        <img src="images/about_img_15.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10 shadow-lg">
+                        <img src="images/about_img_16.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Certification Badge -->
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 py-2.5 px-5 rounded-2xl shadow-xl shrink-0">
+                    <div class="text-secondary"><i class="fa-solid fa-award text-2xl animate-pulse"></i></div>
+                    <div>
+                        <p class="text-[9px] text-white/50 uppercase tracking-widest font-bold">Mercedes Eco-Fleet</p>
+                        <p class="text-xs font-bold text-white">100% Smart Hybrid Self-Powered</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6: Trust, Achievements & CTA -->
+    <section class="relative py-24 bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('images/about_img_17.jpg');">
+        <!-- Abstract glowing light elements -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[160px] pointer-events-none animate-pulse"></div>
+
+        <div class="container mx-auto px-4 md:px-8 max-w-5xl relative z-10 text-center">
+            
+            <!-- Heading & Title -->
+            <div class="max-w-2xl mx-auto mb-16">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-secondary font-bold text-xs uppercase tracking-widest mb-4">
+                    <i class="fa-solid fa-shield-halved text-xs"></i> 100% Certified Safety
+                </span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-6 leading-tight">
+                    Trusted By Thousands Of Happy Pet Owners
+                </h2>
+                <p class="text-xs md:text-sm text-white/80 font-medium leading-relaxed">
+                    We hold ourselves to hospital-grade standards of grooming hygiene, behavioral patient-centered styling, and eco-smart hybrid driveway transit.
+                </p>
+            </div>
+
+            <!-- Floating Achievement Cards Grid: 2 columns on mobile, 4 on desktop -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20 text-white">
+                
+                <!-- Award 1 -->
+                <div class="bg-black/45 dark:bg-neutral-900/60 rounded-2xl p-6 border border-white/15 text-center shadow-2xl backdrop-blur-xl hover:scale-105 transition-all duration-300">
+                    <div class="text-secondary mb-3 text-3xl"><i class="fa-solid fa-trophy"></i></div>
+                    <h4 class="font-serif font-bold text-base mb-1 text-white">Best Mobile Spa</h4>
+                    <p class="text-[10px] text-white/60 font-bold uppercase tracking-wider">Beverly Hills 2024</p>
+                </div>
+
+                <!-- Award 2 -->
+                <div class="bg-black/45 dark:bg-neutral-900/60 rounded-2xl p-6 border border-white/15 text-center shadow-2xl backdrop-blur-xl hover:scale-105 transition-all duration-300">
+                    <div class="text-accent mb-3 text-3xl"><i class="fa-solid fa-ribbon"></i></div>
+                    <h4 class="font-serif font-bold text-base mb-1 text-white">NDGAA Certified</h4>
+                    <p class="text-[10px] text-white/60 font-bold uppercase tracking-wider">National Groomers Ass.</p>
+                </div>
+
+                <!-- Award 3 -->
+                <div class="bg-black/45 dark:bg-neutral-900/60 rounded-2xl p-6 border border-white/15 text-center shadow-2xl backdrop-blur-xl hover:scale-105 transition-all duration-300">
+                    <div class="text-secondary mb-3 text-3xl"><i class="fa-solid fa-leaf"></i></div>
+                    <h4 class="font-serif font-bold text-base mb-1 text-white">Eco-Green Van</h4>
+                    <p class="text-[10px] text-white/60 font-bold uppercase tracking-wider">100% Self-Powered</p>
+                </div>
+
+                <!-- Award 4 -->
+                <div class="bg-black/45 dark:bg-neutral-900/60 rounded-2xl p-6 border border-white/15 text-center shadow-2xl backdrop-blur-xl hover:scale-105 transition-all duration-300">
+                    <div class="text-accent mb-3 text-3xl"><i class="fa-solid fa-star"></i></div>
+                    <h4 class="font-serif font-bold text-base mb-1 text-white">5.0 Star Rated</h4>
+                    <p class="text-[10px] text-white/60 font-bold uppercase tracking-wider">1,500+ Local Reviews</p>
+                </div>
+
+            </div>
+
+            <!-- Booking and Team CTA Banner -->
+            <div class="bg-black/45 dark:bg-neutral-900/60 rounded-[2.5rem] p-10 md:p-14 border border-white/10 relative overflow-hidden shadow-2xl max-w-4xl mx-auto">
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-secondary font-bold text-xs uppercase tracking-widest mb-4">
+                        <i class="fa-solid fa-van-shuttle"></i> Driveway Dispatch
+                    </span>
+                    <h3 class="text-2xl md:text-4xl font-serif font-bold text-white mb-4 leading-snug">
+                        Give Your Dog The Cozy Care They Deserve
+                    </h3>
+                    <p class="text-white/80 mb-8 font-medium text-xs md:text-sm">
+                        Select your preferred coordinates and book an elite, cage-free mobile grooming session with our master stylers.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="booking.html" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-white hover:text-dark text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs shadow-lg hover:shadow-primary/30 transform hover:-translate-y-0.5 transition duration-300">
+                            Book Appointment <i class="fa-solid fa-calendar-check text-xs"></i>
+                        </a>
+                        <a href="contact.html" class="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white hover:bg-white/10 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs transform hover:-translate-y-0.5 transition duration-300">
+                            Contact Our Team <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Global Slate-Green Footer -->
+    <footer class="bg-dark text-white pt-16 pb-10 border-t border-white/10 font-poppins relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12 text-center md:text-left">
+                <!-- 1. Company Info -->
+                <div class="lg:col-span-2 flex flex-col items-center md:items-start">
+                    <a href="index.html" class="flex items-center gap-2.5 mb-4 justify-center md:justify-start group shrink-0">
+                        <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                            <i class="fa-solid fa-paw text-base"></i>
+                            <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                        </div>
+                        <span class="font-serif font-bold text-2xl tracking-wide text-white">PawSpa</span>
+                    </a>
+                    <p class="text-white/70 mb-5 text-xs sm:text-sm leading-relaxed font-semibold max-w-sm">The premium luxury mobile pet spa bringing the 5-star cage-free salon experience directly to your driveway coordinates.</p>
+                    <!-- Social Media Icons -->
+                    <div class="flex space-x-3 justify-center md:justify-start">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Facebook"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Twitter"><i class="fa-brands fa-twitter text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Quick Links -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Quick Links</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-semibold">
+                        <li><a href="index.html" class="hover:text-primary transition-all duration-300">Home</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-all duration-300">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Spa Services</a></li>
+                        <li><a href="packages.html" class="hover:text-primary transition-all duration-300">Grooming Packages</a></li>
+                        <li><a href="booking.html" class="hover:text-primary transition-all duration-300">Book Driveway</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Spa Care -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Spa Care</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-semibold">
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Precision Cuts</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Ozone Baths</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Dermal Wellness</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Nail & Paw Care</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Spa Extras</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Contact & Newsletter -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Contact Dispatch</h4>
+                    <p class="text-xs sm:text-sm text-white/70 mb-2 font-semibold"><i class="fa-solid fa-phone mr-1.5 text-primary"></i> (800) 555-PAWS</p>
+                    <p class="text-xs sm:text-sm text-white/70 mb-5 font-semibold"><i class="fa-solid fa-envelope mr-1.5 text-primary"></i> support@pawspa.com</p>
+                    
+                    <h4 class="font-bold mb-3 text-primary uppercase tracking-wider text-[10px]">Newsletter</h4>
+                    <div class="flex w-full max-w-xs justify-center md:justify-start">
+                        <input type="email" placeholder="Email Address" class="w-full bg-white/10 border-none rounded-l-xl px-3.5 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white/20 transition-all">
+                        <button class="bg-primary px-3.5 py-2 rounded-r-xl hover:bg-white hover:text-dark transition-all duration-300" title="Subscribe"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer Links -->
+            <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs text-white/50 font-medium text-center md:text-left">
+                <p>&copy; 2026 PawSpa Mobile Grooming. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Scripts -->
+    <script>
+        const toggleDarkMode = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        const toggleDirection = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('dir', newDir);
+            localStorage.setItem('dir', newDir);
+            updateDirToggleLabels();
+        };
+
+        const updateDirToggleLabels = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const btns = document.querySelectorAll('#dirToggleBtn, #dirToggleBtnDrawer');
+            btns.forEach(btn => {
+                btn.innerText = currentDir.toUpperCase();
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDirToggleLabels();
+        });
+    </script>
+</body>
+</html>

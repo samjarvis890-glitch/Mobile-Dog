@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpa | Premium Operations Admin Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <!-- Global Favicon System -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const direction = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', direction);
+        })();
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A373',
+                        secondary: '#FAEDCD',
+                        accent: '#CCD5AE',
+                        bg: '#FEFAE0',
+                        dark: '#4E5244'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(250, 237, 205, 0.5);
+        }
+        .dark .glass-card {
+            background: rgba(30, 30, 30, 0.7) !important;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark body {
+            background-color: #121212 !important;
+            color: #f8fafc !important;
+        }
+        .dark nav {
+            background-color: rgba(18, 18, 18, 0.9) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark footer {
+            background-color: #0d0d0d !important;
+        }
+        .dark .text-dark {
+            color: #f8fafc !important;
+        }
+        .dark .text-dark\/70 {
+            color: #cbd5e1 !important;
+        }
+        .dark .text-dark\/60 {
+            color: #94a3b8 !important;
+        }
+        .dark .text-dark\/50 {
+            color: #64748b !important;
+        }
+        .dark .bg-white {
+            background-color: #1e1e1e !important;
+            color: #f8fafc !important;
+        }
+        .dark .bg-bg {
+            background-color: #121212 !important;
+        }
+        .dark .bg-bg\/40 {
+            background-color: rgba(30, 30, 30, 0.4) !important;
+        }
+        .dark .bg-secondary\/30 {
+            background-color: rgba(212, 163, 115, 0.1) !important;
+        }
+        .dark .border-secondary {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .dark select, .dark input, .dark textarea {
+            background-color: #1a1a1a !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+        [dir="rtl"] .ml-auto {
+            margin-right: auto;
+            margin-left: unset;
+        }
+        [dir="rtl"] .mr-auto {
+            margin-left: auto;
+            margin-right: unset;
+        }
+        [dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-x-reverse: 1;
+        }
+        [dir="rtl"] .pl-2 {
+            padding-right: 0.5rem;
+            padding-left: 0;
+            border-right-width: 1px;
+            border-left-width: 0px;
+        }
+        [dir="rtl"] .text-left {
+            text-align: right !important;
+        }
+        [dir="rtl"] .lg\:text-left {
+            text-align: right !important;
+        }
+        [dir="rtl"] .translate-x-full {
+            transform: translateX(-100%) !important;
+        }
+        
+        /* Custom Premium Dashboard Styles */
+        @keyframes float-paw {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-15px) rotate(12deg) scale(1.05); }
+        }
+        .animate-float-paw {
+            animation: float-paw 6s ease-in-out infinite;
+        }
+        
+        .premium-glow {
+            box-shadow: 0 10px 30px -10px rgba(214, 163, 115, 0.3);
+        }
+        .premium-glow:hover {
+            box-shadow: 0 20px 40px -10px rgba(214, 163, 115, 0.5);
+            transform: translateY(-4px);
+        }
+        
+        /* Gradient Mesh backgrounds */
+        .gradient-mesh-1 {
+            background: radial-gradient(circle at 10% 20%, rgba(212, 163, 115, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(204, 213, 174, 0.15) 0%, transparent 55%);
+        }
+        .dark .gradient-mesh-1 {
+            background: radial-gradient(circle at 10% 20%, rgba(212, 163, 115, 0.06) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 80%, rgba(38, 38, 38, 0.4) 0%, transparent 65%);
+        }
+        
+        /* Glowing neon borders for active elements */
+        .neon-border-gold {
+            position: relative;
+        }
+        .neon-border-gold::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(90deg, #D4A373, #FAEDCD, #CCD5AE);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .neon-border-gold:hover::after {
+            opacity: 1;
+        }
+        
+        /* Hide scrollbars but keep functionality */
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Bell shake animation */
+        @keyframes bell-shake {
+            0%, 100% { transform: rotate(0); }
+            15% { transform: rotate(10deg); }
+            30% { transform: rotate(-10deg); }
+            45% { transform: rotate(6deg); }
+            60% { transform: rotate(-6deg); }
+            75% { transform: rotate(3deg); }
+            90% { transform: rotate(-3deg); }
+        }
+    
+        /* Premium Hamburger Animation styles */
+        #mobileMenuBtn.active .hamburger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Global Style Enhancements for High Visibility & Contrast (Light/Dark Modes) */
+        
+        /* Font visibility and readability enhancements */
+        body, p, span, a, label, input, select, textarea, h1, h2, h3, h4, h5, h6 {
+            text-shadow: 0 0 1px rgba(0, 0, 0, 0.01);
+        }
+        
+        /* Make text distinct and visible in dark mode */
+        
+        /* Light Mode solid high-contrast text shades (resolves low-opacity visibility issues on warm cream background) */
+        .text-dark\/95 { color: #4E5244 !important; }
+        .text-dark\/90 { color: #4E5244 !important; }
+        .text-dark\/85 { color: #535749 !important; }
+        .text-dark\/80 { color: #5c6052 !important; }
+        .text-dark\/75 { color: #5c6052 !important; }
+        .text-dark\/70 { color: #5c6052 !important; }
+        .text-dark\/60 { color: #696d5e !important; }
+        .text-dark\/50 { color: #696d5e !important; }
+        .text-dark\/40 { color: #707465 !important; }
+        .text-dark\/30 { color: #767a6b !important; }
+        .text-dark\/20 { color: #767a6b !important; }
+
+        /* Dark Mode solid high-contrast text shades */
+        .dark .text-dark { color: #f8fafc !important; }
+        .dark .text-dark\/95 { color: rgba(248, 250, 252, 0.95) !important; }
+        .dark .text-dark\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+        .dark .text-dark\/85 { color: rgba(248, 250, 252, 0.85) !important; }
+        .dark .text-dark\/80 { color: #f1f5f9 !important; }
+        .dark .text-dark\/75 { color: #f1f5f9 !important; }
+        .dark .text-dark\/70 { color: #e2e8f0 !important; }
+        .dark .text-dark\/60 { color: #cbd5e1 !important; }
+        .dark .text-dark\/50 { color: #cbd5e1 !important; }
+        .dark .text-dark\/40 { color: #94a3b8 !important; }
+        .dark .text-dark\/30 { color: #94a3b8 !important; }
+        .dark .text-dark\/20 { color: #78889b !important; }
+        
+        /* High Contrast White Text Opacities on Dark Backgrounds */
+        .text-white\/95 { color: rgba(255, 255, 255, 0.95) !important; }
+        .text-white\/90 { color: rgba(255, 255, 255, 0.9) !important; }
+        .text-white\/85 { color: rgba(255, 255, 255, 0.85) !important; }
+        .text-white\/80 { color: #f1f5f9 !important; }
+        .text-white\/75 { color: #f1f5f9 !important; }
+        .text-white\/70 { color: #e2e8f0 !important; }
+        .text-white\/60 { color: #cbd5e1 !important; }
+        .text-white\/50 { color: #cbd5e1 !important; }
+        .text-white\/40 { color: #94a3b8 !important; }
+        .text-white\/30 { color: #94a3b8 !important; }
+        .text-white\/20 { color: #78889b !important; }
+        
+        /* Border visibility in dark mode */
+        .dark .border-secondary,
+        .dark .border-secondary\/80,
+        .dark .border-secondary\/60,
+        .dark .border-secondary\/40,
+        .dark .border-secondary\/20,
+        .dark .border-primary\/20,
+        .dark .border-white\/20,
+        .dark .border-white\/50,
+        .dark .border-white\/10,
+        .dark .border-secondary\/40,
+        .dark .border-neutral-800 {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Make section borders/separators visible in dark mode */
+        .dark hr,
+        .dark .border-t,
+        .dark .border-b,
+        .dark .border-l,
+        .dark .border-r,
+        .dark .border {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Ensure specific section element borders are visible in dark mode */
+        .dark section {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Premium Golden-tinted Glowing Shadows in Dark Mode */
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow, .dark .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(212, 163, 115, 0.22), 0 2px 4px -2px rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(212, 163, 115, 0.28), 0 4px 6px -4px rgba(212, 163, 115, 0.2) !important;
+        }
+        .dark .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(212, 163, 115, 0.35), 0 8px 10px -6px rgba(212, 163, 115, 0.25) !important;
+        }
+        .dark .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(212, 163, 115, 0.4) !important;
+        }
+        
+        /* Standard body/bg/inputs in dark mode */
+        .dark body {
+            background-color: #12130f !important; /* Premium dark background */
+            color: #f8fafc !important;
+        }
+        .dark select, .dark input, .dark textarea {
+            background-color: #1e1e1e !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+</style>
+</head>
+<body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
+
+    <div class="min-h-screen flex bg-bg dark:bg-neutral-950 transition-colors duration-300">
+        <!-- Left Sidebar Panel -->
+        <aside id="dashboardSidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-neutral-900 border-r border-secondary/80 dark:border-white/10 flex flex-col justify-between py-6 px-4 transition-transform duration-300 -translate-x-full md:translate-x-0 h-screen overflow-y-auto scrollbar-none">
+            <div class="space-y-8">
+                <!-- Logo Header -->
+                <div class="flex items-center justify-between pb-4 border-b border-secondary/40 dark:border-white/10">
+                    <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <!-- Left Corner Logo -->
+            <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                    <i class="fa-solid fa-paw text-base"></i>
+                    <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                </div>
+                <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+            </a>
+                    <button onclick="toggleSidebar()" class="md:hidden text-dark dark:text-white hover:text-primary transition-all">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- User Briefing -->
+                <div class="flex items-center gap-3 bg-secondary/30 dark:bg-neutral-800/40 p-3 rounded-2xl border border-secondary dark:border-white/5">
+                    <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="text-left">
+                        <h5 class="text-xs font-bold text-dark dark:text-white">Admin Console</h5>
+                        <p class="text-[9px] text-[#D4A373] font-black uppercase tracking-wider">Super Administrator</p>
+                    </div>
+                </div>
+
+                <!-- Section 1: Dashboard Navigation -->
+                <div class="space-y-2">
+                    <p class="text-[10px] text-dark/40 dark:text-white/40 font-bold uppercase tracking-wider text-left pl-2">Operations Control</p>
+                    <nav class="space-y-1" id="adminSidebarMenu">
+                        <button onclick="switchAdminTab('dispatch', 'Fleet Telemetry Map')" id="tabBtn-dispatch" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 bg-primary text-white shadow-md shrink-0 font-poppins">
+                            <i class="fa-solid fa-route text-sm"></i> <span>Fleet Telemetry Map</span>
+                        </button>
+                        <button onclick="switchAdminTab('calendar', 'Scheduling Calendar')" id="tabBtn-calendar" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-calendar-days text-sm"></i> <span>Scheduling Calendar</span>
+                        </button>
+                        <button onclick="switchAdminTab('revenue', 'Revenue Analytics')" id="tabBtn-revenue" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-chart-line text-sm"></i> <span>Revenue Analytics</span>
+                        </button>
+                        <button onclick="switchAdminTab('diagnostics', 'System Diagnostics')" id="tabBtn-diagnostics" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-terminal text-sm"></i> <span>System Diagnostics</span>
+                        </button>
+                        <button onclick="switchAdminTab('maintenance', 'Sprinter Maintenance')" id="tabBtn-maintenance" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-screwdriver-wrench text-sm"></i> <span>Sprinter Maintenance</span>
+                        </button>
+                        <button onclick="switchAdminTab('solar', 'Solar Grid Optimizer')" id="tabBtn-solar" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-solar-panel text-sm"></i> <span>Solar Optimization</span>
+                        </button>
+                        <button onclick="switchAdminTab('density', 'Hotspot Heatmaps')" id="tabBtn-density" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-map-location-dot text-sm"></i> <span>Hotspot Density</span>
+                        </button>
+                        <button onclick="switchAdminTab('actions', 'Operations Control')" id="tabBtn-actions" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins">
+                            <i class="fa-solid fa-square-check text-sm"></i> <span>Executive Audit</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="space-y-4 pt-4 border-t border-secondary/40 dark:border-white/10 font-sans">
+                <!-- Theme Toggle & Direction Row -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="toggleDarkMode()" class="py-2.5 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center gap-1.5 text-xs text-dark dark:text-white font-bold shadow-sm" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block"></i> Theme
+                    </button>
+                    <button onclick="toggleDirection()" id="dirToggleBtn" class="py-2.5 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm font-black text-xs" title="Toggle Page Direction">
+                        LTR
+                    </button>
+                </div>
+                <a href="dashboard-user.html" class="w-full px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-800 font-poppins">
+                    <i class="fa-solid fa-circle-user text-sm text-primary"></i> <span>Client Portal Console</span>
+                </a>
+                <a href="login.html" class="w-full px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 font-poppins">
+                    <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i> <span>Log Out Session</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Overlay backdrop for mobile -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-dark/20 dark:bg-black/50 backdrop-blur-sm z-40 hidden md:hidden transition-opacity duration-300 opacity-0" onclick="toggleSidebar()"></div>
+
+        <!-- Main Workspace Content Container -->
+        <main class="flex-grow md:ml-72 min-h-screen flex flex-col justify-between overflow-x-hidden bg-[#FEFAE0] dark:bg-neutral-950 font-poppins">
+            <!-- Dashboard Sub-Header (for mobile menu button + active indicator) -->
+            <header class="h-20 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border-b border-secondary/60 dark:border-white/10 px-6 flex justify-between items-center sticky top-0 z-30 shadow-sm">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="md:hidden w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center text-dark dark:text-white">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                    <h2 class="text-sm font-bold text-dark/70 dark:text-white/70 font-poppins">
+                        <span>Admin Cockpit</span> / <span id="currentActiveTabName" class="text-primary">Fleet Telemetry Map</span>
+                    </h2>
+                </div>
+                
+                <!-- Quick actions (3 nav icons and 1 notification icon only) -->
+                <div class="flex items-center gap-2 relative">
+                    <!-- Home Icon Link -->
+                    <a href="index.html" class="w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm" title="Return to Landing Page">
+                        <i class="fa-solid fa-house-chimney text-sm"></i>
+                    </a>
+
+                    <!-- Theme Toggle Icon Button -->
+                    <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-sm"></i>
+                    </button>
+
+                    <!-- Notification Icon with Active Badge -->
+                    <div class="relative">
+                        <button onclick="toggleNotificationDropdown(event)" class="w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm relative" id="notificationBellBtn" title="Notifications">
+                            <i class="fa-solid fa-bell text-sm animate-[bell-shake_1.5s_infinite]"></i>
+                            <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-red-500 border border-white dark:border-neutral-900 animate-pulse" id="bellBadge"></span>
+                        </button>
+
+                        <!-- Premium Glassmorphic Notification Dropdown (Admin Dashboard) -->
+                        <div id="notificationDropdown" class="absolute right-0 mt-3 w-80 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl shadow-2xl p-4 hidden z-50 transition-all duration-300 transform scale-95 origin-top-right">
+                            <div class="flex justify-between items-center pb-2 border-b border-secondary/40 dark:border-white/5 mb-3">
+                                <h4 class="font-bold text-xs text-dark dark:text-white uppercase tracking-wider">Telemetry Alerts</h4>
+                                <span class="bg-primary/10 text-primary text-[8px] font-black px-2 py-0.5 rounded-full uppercase">3 Active</span>
+                            </div>
+                            <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                                <!-- Alert 1 -->
+                                <div class="flex gap-3 p-2 rounded-xl hover:bg-secondary/20 dark:hover:bg-neutral-800 transition text-left cursor-pointer" onclick="alert('Superuser Alert: Rig #04 auxiliary battery is low!')">
+                                    <div class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/20 text-red-500 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-battery-quarter text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-[11px] font-bold text-dark dark:text-white">Rig #04 Battery Critically Low</h5>
+                                        <p class="text-[9px] text-dark/60 dark:text-white/40">Battery capacity dropped to 12% at West Hollywood block.</p>
+                                    </div>
+                                </div>
+                                <!-- Alert 2 -->
+                                <div class="flex gap-3 p-2 rounded-xl hover:bg-secondary/20 dark:hover:bg-neutral-800 transition text-left cursor-pointer" onclick="alert('New luxury dog grooming booking submitted!')">
+                                    <div class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-van-shuttle text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-[11px] font-bold text-dark dark:text-white">New Driveway Dispatch Booking</h5>
+                                        <p class="text-[9px] text-dark/60 dark:text-white/40">Sarah Jenkins submitted a VIP Full Styling for May 25.</p>
+                                    </div>
+                                </div>
+                                <!-- Alert 3 -->
+                                <div class="flex gap-3 p-2 rounded-xl hover:bg-secondary/20 dark:hover:bg-neutral-800 transition text-left cursor-pointer" onclick="alert('Grid power efficiency is fully optimized!')">
+                                    <div class="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-950/20 text-green-500 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-cloud-bolt text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-[11px] font-bold text-dark dark:text-white">Ozone Solar Synchronized</h5>
+                                        <p class="text-[9px] text-dark/60 dark:text-white/40">Driveway Sprinter solar grid optimization achieved 98.4% balance yield.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Log Out Icon -->
+                    <a href="login.html" class="w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm" title="Log Out Session">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-sm text-red-500/80 dark:text-red-400"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dynamic Panels Container -->
+            <div class="p-4 md:p-8 max-w-7xl mx-auto w-full flex-grow">
+
+                <!-- TAB CONTENT 1: Fleet Dispatch & GPS Telemetry (DEFAULT) -->
+                <div id="contentPanel-dispatch" class="admin-panel space-y-8">
+                    
+                    <!-- Integrated Admin Hero Cockpit Metrics Row -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full font-poppins shrink-0">
+                        <div class="bg-white/60 dark:bg-neutral-900/60 backdrop-blur-lg p-5 rounded-3xl shadow-sm border border-secondary/50 dark:border-white/10 text-center">
+                            <i class="fa-solid fa-van-shuttle text-primary text-xl mb-1"></i>
+                            <h5 class="text-[10px] text-dark/50 dark:text-white/50 uppercase font-black">Active Rigs</h5>
+                            <p class="text-xl font-bold text-dark dark:text-white mt-1">3 <span class="text-xs text-dark/40 dark:text-white/40">/ 4</span></p>
+                        </div>
+                        <div class="bg-white/60 dark:bg-neutral-900/60 backdrop-blur-lg p-5 rounded-3xl shadow-sm border border-secondary/50 dark:border-white/10 text-center">
+                            <i class="fa-solid fa-calendar-check text-primary text-xl mb-1"></i>
+                            <h5 class="text-[10px] text-dark/50 dark:text-white/50 uppercase font-black">Today's Jobs</h5>
+                            <p id="todayJobsCount" class="text-xl font-bold text-dark dark:text-white mt-1">8 Slots</p>
+                        </div>
+                        <div class="bg-white/60 dark:bg-neutral-900/60 backdrop-blur-lg p-5 rounded-3xl shadow-sm border border-secondary/50 dark:border-white/10 text-center">
+                            <i class="fa-solid fa-cloud-bolt text-primary text-xl mb-1"></i>
+                            <h5 class="text-[10px] text-dark/50 dark:text-white/50 uppercase font-black">Solar Offset</h5>
+                            <p id="solarOffsetPct" class="text-xl font-bold text-dark dark:text-white mt-1">98.4%</p>
+                        </div>
+                        <div class="bg-white/60 dark:bg-neutral-900/60 backdrop-blur-lg p-5 rounded-3xl shadow-sm border border-secondary/50 dark:border-white/10 text-center">
+                            <i class="fa-solid fa-dollar-sign text-primary text-xl mb-1"></i>
+                            <h5 class="text-[10px] text-dark/50 dark:text-white/50 uppercase font-black">Net Yield</h5>
+                            <p class="text-xl font-bold text-dark dark:text-white mt-1">$1,420</p>
+                        </div>
+                    </div>
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                                <div>
+                                    <span class="text-primary font-bold text-xs uppercase tracking-widest block mb-1">Live Coordinate Feeds</span>
+                                    <h3 class="font-serif font-bold text-2xl text-dark dark:text-white">Active Sprinter Driveway Tracking</h3>
+                                </div>
+                                <div class="flex gap-2 font-poppins text-[10px]">
+                                    <button onclick="simulateGPSPing()" class="bg-primary hover:bg-dark text-white px-4 py-2 rounded-xl font-bold transition shadow-sm">Force GPS Ping</button>
+                                    <button onclick="triggerTrafficReroute()" class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 text-dark dark:text-white px-4 py-2 rounded-xl font-bold transition hover:bg-secondary/20">Check Congestion</button>
+                                </div>
+                            </div>
+
+                            <!-- Interactive SVG GPS Telemetry Map -->
+                            <div class="grid lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 relative">
+                                    <div class="w-full h-[360px] md:h-[400px] rounded-3xl overflow-hidden border border-secondary dark:border-white/10 bg-neutral-950 shadow-inner relative">
+                                        <!-- SVG Simulated LA Map -->
+                                        <svg viewBox="0 0 800 480" class="w-full h-full object-cover">
+                                            <!-- Map Gridlines -->
+                                            <defs>
+                                                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                                                </pattern>
+                                            </defs>
+                                            <rect width="100%" height="100%" fill="url(#grid)" />
+                                            
+                                            <!-- Land features / Stylized zones -->
+                                            <path d="M 0,120 Q 200,100 400,200 T 800,180" fill="none" stroke="rgba(212,163,115,0.08)" stroke-width="80" stroke-linecap="round" />
+                                            <path d="M 200,480 Q 350,300 500,480" fill="none" stroke="rgba(204,213,174,0.06)" stroke-width="120" stroke-linecap="round" />
+
+                                            <!-- Stylized Major Grid Roads -->
+                                            <path d="M 50,0 Q 150,240 50,480" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4" stroke-dasharray="8 8" />
+                                            <path id="wilshireRoad" d="M 0,240 L 800,240" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6" />
+                                            <path id="sunsetRoad" d="M 0,100 Q 400,140 800,80" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6" />
+                                            <path id="rodeoRoad" d="M 400,0 L 400,480" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5" />
+                                            <path d="M 650,0 Q 550,240 700,480" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4" stroke-dasharray="8 8" />
+
+                                            <!-- Road Labels -->
+                                            <text x="80" y="230" fill="rgba(255,255,255,0.4)" font-family="Poppins" font-size="10" font-weight="bold" letter-spacing="1">WILSHIRE BLVD</text>
+                                            <text x="80" y="115" fill="rgba(255,255,255,0.4)" font-family="Poppins" font-size="10" font-weight="bold" letter-spacing="1">SUNSET CORRIDOR</text>
+                                            <text x="415" y="380" fill="rgba(255,255,255,0.4)" font-family="Poppins" font-size="10" font-weight="bold" letter-spacing="1" transform="rotate(90, 415, 380)">RODEO DRIVE</text>
+                                            <text x="630" y="440" fill="rgba(255,255,255,0.25)" font-family="Poppins" font-size="9" font-weight="bold">SANTA MONICA GRID</text>
+                                            <text x="50" y="40" fill="rgba(255,255,255,0.25)" font-family="Poppins" font-size="9" font-weight="bold">BEL-AIR OUTPOST</text>
+
+                                            <!-- Dynamic Sprinter 1 Route Line (Wilshire Active Job) -->
+                                            <path id="sprinter1Route" d="M 100,240 L 320,240" fill="none" stroke="#D4A373" stroke-width="3" stroke-dasharray="6 4" class="animate-[dash_10s_linear_infinite]" />
+                                            <!-- Dynamic Sprinter 3 Route Line (Sunset Active Job) -->
+                                            <path id="sprinter3Route" d="M 680,95 Q 600,105 520,113" fill="none" stroke="#CCD5AE" stroke-width="3" stroke-dasharray="6 4" />
+
+                                            <!-- Active Hotspots GPS Markers -->
+                                            <!-- Hotspot A (Wilshire) -->
+                                            <circle cx="320" cy="240" r="12" fill="rgba(212,163,115,0.2)" class="animate-ping" />
+                                            <circle cx="320" cy="240" r="5" fill="#D4A373" />
+                                            <!-- Hotspot B (Sunset) -->
+                                            <circle cx="520" cy="113" r="12" fill="rgba(204,213,174,0.2)" class="animate-ping" />
+                                            <circle cx="520" cy="113" r="5" fill="#CCD5AE" />
+                                            
+                                            <!-- Sprinter 1 (Beverly Hills) Icon Pin -->
+                                            <g transform="translate(320, 240) translate(-12, -32)" class="cursor-pointer" onclick="selectMapRig(1)">
+                                                <path d="M12 0 C5.37 0 0 5.37 0 12 C0 21 12 32 12 32 C12 32 24 21 24 12 C24 5.37 18.63 0 12 0 Z" fill="#D4A373" filter="drop-shadow(0px 3px 5px rgba(0,0,0,0.5))" />
+                                                <circle cx="12" cy="12" r="5" fill="#ffffff" />
+                                                <!-- Small rig text -->
+                                                <rect x="-4" y="-12" width="32" height="11" rx="3" fill="#1e1e1e" stroke="#D4A373" stroke-width="0.5" />
+                                                <text x="12" y="-4" fill="#ffffff" font-family="Poppins" font-size="7" font-weight="black" text-anchor="middle">RIG 1</text>
+                                            </g>
+
+                                            <!-- Sprinter 2 (Yard Standby) Icon Pin -->
+                                            <g transform="translate(180, 360) translate(-12, -32)" class="cursor-pointer" onclick="selectMapRig(2)">
+                                                <path d="M12 0 C5.37 0 0 5.37 0 12 C0 21 12 32 12 32 C12 32 24 21 24 12 C24 5.37 18.63 0 12 0 Z" fill="#6B705C" filter="drop-shadow(0px 3px 5px rgba(0,0,0,0.5))" />
+                                                <circle cx="12" cy="12" r="5" fill="#ffffff" />
+                                                <rect x="-4" y="-12" width="32" height="11" rx="3" fill="#1e1e1e" stroke="#6B705C" stroke-width="0.5" />
+                                                <text x="12" y="-4" fill="#ffffff" font-family="Poppins" font-size="7" font-weight="black" text-anchor="middle">YARD</text>
+                                            </g>
+
+                                            <!-- Sprinter 3 (Sunset Active) Icon Pin -->
+                                            <g transform="translate(520, 113) translate(-12, -32)" class="cursor-pointer" onclick="selectMapRig(3)">
+                                                <path d="M12 0 C5.37 0 0 5.37 0 12 C0 21 12 32 12 32 C12 32 24 21 24 12 C24 5.37 18.63 0 12 0 Z" fill="#CCD5AE" filter="drop-shadow(0px 3px 5px rgba(0,0,0,0.5))" />
+                                                <circle cx="12" cy="12" r="5" fill="#1e1e1e" />
+                                                <rect x="-4" y="-12" width="32" height="11" rx="3" fill="#1e1e1e" stroke="#CCD5AE" stroke-width="0.5" />
+                                                <text x="12" y="-4" fill="#ffffff" font-family="Poppins" font-size="7" font-weight="black" text-anchor="middle">RIG 3</text>
+                                            </g>
+                                        </svg>
+                                        
+                                        <!-- Map overlay floating legend -->
+                                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur border border-white/10 px-4 py-3 rounded-2xl flex justify-between items-center text-[10px] text-white/90 font-poppins">
+                                            <div class="flex gap-4">
+                                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary block"></span> Sprinter 1 (Active)</span>
+                                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-dark block"></span> Sprinter 2 (Standby)</span>
+                                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accent block"></span> Sprinter 3 (En-Route)</span>
+                                            </div>
+                                            <div class="hidden sm:block text-white/40 uppercase font-black tracking-wider">Beverly Hills Grid Map</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Right Telemetry Details Widget -->
+                                <div class="font-poppins flex flex-col justify-between">
+                                    <div class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 rounded-3xl p-5 shadow-sm space-y-4">
+                                        <div class="flex items-center gap-3 pb-3 border-b border-secondary/60 dark:border-white/10">
+                                            <div id="rigAvatarBg" class="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center text-lg"><i class="fa-solid fa-van-shuttle"></i></div>
+                                            <div>
+                                                <h4 id="rigNameText" class="font-bold text-sm text-dark dark:text-white">Sprinter 1</h4>
+                                                <span id="rigStatusBadge" class="text-[9px] bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase tracking-wider">Active</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="space-y-3 text-xs text-dark dark:text-white">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-dark/50 dark:text-white/50">Driver Stylist</span>
+                                                <span id="rigDriverText" class="font-bold">Marcus Thorne</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-dark/50 dark:text-white/50">Target Destination</span>
+                                                <span id="rigDestinationText" class="font-bold">90210 Wilshire Blvd</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-dark/50 dark:text-white/50">GPS Coordinates</span>
+                                                <span id="rigCoordinatesText" class="font-mono font-bold text-[10px]">34.0625 N, 118.4012 W</span>
+                                            </div>
+                                            
+                                            <!-- Telemetry progress items -->
+                                            <div class="space-y-1">
+                                                <div class="flex justify-between items-center text-[10px]">
+                                                    <span class="text-dark/50 dark:text-white/50">Freshwater Tank</span>
+                                                    <span id="rigWaterPct" class="font-bold">78%</span>
+                                                </div>
+                                                <div class="w-full bg-secondary/30 dark:bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                                    <div id="rigWaterBar" class="bg-primary h-full transition-all duration-500" style="width: 78%;"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="space-y-1">
+                                                <div class="flex justify-between items-center text-[10px]">
+                                                    <span class="text-dark/50 dark:text-white/50">Solar Array Yield</span>
+                                                    <span id="rigSolarWatts" class="font-bold">820 Watts</span>
+                                                </div>
+                                                <div class="w-full bg-secondary/30 dark:bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                                    <div id="rigSolarBar" class="bg-green-500 h-full transition-all duration-500" style="width: 85%;"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="space-y-1">
+                                                <div class="flex justify-between items-center text-[10px]">
+                                                    <span class="text-dark/50 dark:text-white/50">Lithium Auxiliary Battery</span>
+                                                    <span id="rigBatteryPct" class="font-bold">94%</span>
+                                                </div>
+                                                <div class="w-full bg-secondary/30 dark:bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                                    <div id="rigBatteryBar" class="bg-accent h-full transition-all duration-500" style="width: 94%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 flex flex-col gap-2 font-poppins text-xs">
+                                        <button onclick="pingRigDriver()" class="w-full bg-primary hover:bg-dark text-white py-3 rounded-xl font-bold transition flex items-center justify-center gap-2 shadow-sm">
+                                            <i class="fa-solid fa-message"></i> Ping Stylist
+                                        </button>
+                                        <button onclick="overrideReroute()" class="w-full border border-secondary dark:border-white/10 hover:bg-secondary/20 dark:hover:bg-neutral-800 text-dark dark:text-white py-3 rounded-xl font-bold transition flex items-center justify-center gap-2">
+                                            <i class="fa-solid fa-shuffle"></i> Manual Route Override
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 2: Interactive Scheduling Calendar -->
+                    <div id="contentPanel-calendar" class="admin-panel hidden space-y-8">
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                                <div>
+                                    <span class="text-primary font-bold text-xs uppercase tracking-widest block mb-1">Styling Slot Intake</span>
+                                    <h3 class="font-serif font-bold text-2xl text-dark dark:text-white">Grooming Intake Scheduling Calendar</h3>
+                                </div>
+                                <div class="font-poppins text-xs flex gap-2">
+                                    <a href="booking.html" class="bg-primary hover:bg-dark text-white px-4 py-2.5 rounded-xl font-bold transition shadow-sm flex items-center gap-1.5">
+                                        <i class="fa-solid fa-plus text-[10px]"></i> Book Grooming Override
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="grid lg:grid-cols-3 gap-8">
+                                <!-- May 2026 Interactive Calendar Grid -->
+                                <div class="lg:col-span-2 bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 rounded-3xl p-6 shadow-sm font-poppins">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <h4 class="font-bold text-base text-dark dark:text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-calendar-alt text-primary"></i> May 2026
+                                        </h4>
+                                        <div class="flex gap-2">
+                                            <button class="w-8 h-8 rounded-lg border border-secondary dark:border-white/10 hover:bg-secondary/30 flex items-center justify-center text-dark dark:text-white transition"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                                            <button class="w-8 h-8 rounded-lg border border-secondary dark:border-white/10 hover:bg-secondary/30 flex items-center justify-center text-dark dark:text-white transition"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-7 gap-1 text-center font-bold text-[10px] text-dark/40 dark:text-white/40 uppercase tracking-wider mb-2">
+                                        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-7 gap-2" id="calendarDaysGrid">
+                                        <!-- Empty padding cells for start of month Friday (Mon-Thu empty) -->
+                                        <div class="aspect-square bg-transparent"></div>
+                                        <div class="aspect-square bg-transparent"></div>
+                                        <div class="aspect-square bg-transparent"></div>
+                                        <div class="aspect-square bg-transparent"></div>
+                                        
+                                        <!-- Interactive Dates -->
+                                        <!-- 1 to 31 Days generated dynamically with Javascript -->
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Right Slot Details Panel -->
+                                <div class="font-poppins flex flex-col justify-between">
+                                    <div class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 rounded-3xl p-5 shadow-sm space-y-4 flex-grow">
+                                        <div class="flex justify-between items-center pb-3 border-b border-secondary/60 dark:border-white/10">
+                                            <h4 class="font-bold text-sm text-dark dark:text-white">Active Schedule</h4>
+                                            <span id="calendarSelectedDateLabel" class="text-[10px] text-primary font-bold bg-primary/10 px-3 py-1 rounded-full">May 25, 2026</span>
+                                        </div>
+                                        
+                                        <div class="space-y-4 max-h-[300px] overflow-y-auto pr-1 scrollbar-none" id="scheduleListContainer">
+                                            <!-- Dynamically filled on date select -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 3: Revenue Analytics & Priority Dashboard -->
+                    <div id="contentPanel-revenue" class="admin-panel hidden space-y-8">
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm font-poppins">
+                            <div class="flex justify-between items-center mb-6">
+                                <div>
+                                    <span class="text-primary font-bold text-xs uppercase tracking-widest block mb-1">Financial Intelligence</span>
+                                    <h3 class="font-serif font-bold text-2xl text-dark dark:text-white">Gross Revenue & Tiers Telemetry</h3>
+                                </div>
+                                <i class="fa-solid fa-dollar-sign text-2xl text-primary/30"></i>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <!-- Area chart gross revenues -->
+                                <div class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 rounded-3xl p-5 shadow-sm">
+                                    <h4 class="font-bold text-xs text-dark/70 dark:text-white/70 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-chart-area text-primary"></i> Gross Earnings vs Fleet Expenses
+                                    </h4>
+                                    <div id="revenueChartContainer"></div>
+                                </div>
+                                
+                                <!-- Radial chart package subscription yield -->
+                                <div class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 rounded-3xl p-5 shadow-sm">
+                                    <h4 class="font-bold text-xs text-dark/70 dark:text-white/70 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-chart-pie text-primary"></i> Membership Package Yield
+                                    </h4>
+                                    <div id="packagesChartContainer"></div>
+                                </div>
+                            </div>
+
+                            <!-- Priority Area Grid Yield Coordinates Settings -->
+                            <div class="mt-8 bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 rounded-3xl p-6 shadow-sm">
+                                <h4 class="font-serif font-bold text-lg text-dark dark:text-white mb-4">Zip Code Dispatch Revenue Multipliers</h4>
+                                <div class="overflow-x-auto scrollbar-none">
+                                    <table class="w-full text-left text-xs font-semibold text-dark dark:text-white min-w-[500px]">
+                                        <thead>
+                                            <tr class="border-b border-secondary/60 dark:border-white/10 text-dark/50 dark:text-white/50">
+                                                <th class="py-3 px-2">Zip Zone</th>
+                                                <th class="py-3 px-2">District Neighborhood</th>
+                                                <th class="py-3 px-2">Membership Density</th>
+                                                <th class="py-3 px-2">Avg Styling Yield</th>
+                                                <th class="py-3 px-2">Priority State</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-secondary/40 dark:divide-white/5">
+                                            <tr class="hover:bg-secondary/10 dark:hover:bg-neutral-800/40 transition">
+                                                <td class="py-3.5 px-2 font-mono">90210</td>
+                                                <td class="py-3.5 px-2">Beverly Hills Core A</td>
+                                                <td class="py-3.5 px-2"><span class="bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold">84% Gold / Plat</span></td>
+                                                <td class="py-3.5 px-2 font-bold text-primary">$182.50</td>
+                                                <td class="py-3.5 px-2"><span class="text-green-500 font-bold uppercase text-[9px] flex items-center gap-1"><i class="fa-solid fa-circle text-[6px]"></i> Max Priority</span></td>
+                                            </tr>
+                                            <tr class="hover:bg-secondary/10 dark:hover:bg-neutral-800/40 transition">
+                                                <td class="py-3.5 px-2 font-mono">90024</td>
+                                                <td class="py-3.5 px-2">Westwood Corridor B</td>
+                                                <td class="py-3.5 px-2"><span class="bg-dark/10 dark:bg-white/10 text-dark dark:text-white px-2.5 py-0.5 rounded-full font-bold">58% Gold</span></td>
+                                                <td class="py-3.5 px-2 font-bold text-primary">$148.00</td>
+                                                <td class="py-3.5 px-2"><span class="text-yellow-500 font-bold uppercase text-[9px] flex items-center gap-1"><i class="fa-solid fa-circle text-[6px]"></i> Standby Optim</span></td>
+                                            </tr>
+                                            <tr class="hover:bg-secondary/10 dark:hover:bg-neutral-800/40 transition">
+                                                <td class="py-3.5 px-2 font-mono">90212</td>
+                                                <td class="py-3.5 px-2">Rodeo Outpost A</td>
+                                                <td class="py-3.5 px-2"><span class="bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold">92% VIP Plat</span></td>
+                                                <td class="py-3.5 px-2 font-bold text-primary">$210.00</td>
+                                                <td class="py-3.5 px-2"><span class="text-green-500 font-bold uppercase text-[9px] flex items-center gap-1"><i class="fa-solid fa-circle text-[6px]"></i> Max Priority</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 4: System Operations & Telemetry Console -->
+                    <div id="contentPanel-diagnostics" class="admin-panel hidden space-y-8">
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm">
+                            <div class="mb-6 text-left">
+                                <span class="text-primary font-bold text-xs uppercase tracking-widest block mb-1">System Monitoring</span>
+                                <h3 class="font-serif font-bold text-2xl text-dark dark:text-white">Operations Cloud & Diagnostics</h3>
+                                <p class="text-xs text-dark/70 dark:text-white/70 mt-1 font-semibold leading-relaxed">Real-time status tracking of APIs, server endpoints, and active dispatch logs.</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-8 font-poppins">
+                                <!-- Database health widgets -->
+                                <div class="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm">
+                                    <h3 class="font-serif font-bold text-base text-dark dark:text-white mb-4">Operations Cloud Handlers</h3>
+                                    <div class="space-y-4 text-xs font-semibold text-dark dark:text-white">
+                                        <div class="flex justify-between items-center py-2 border-b border-secondary/60 dark:border-white/10">
+                                            <span>GPS Route Coordinator API</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational</span>
+                                        </div>
+                                        <div class="flex justify-between items-center py-2 border-b border-secondary/60 dark:border-white/10">
+                                            <span>SMS Coordinate Pinger Server</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational</span>
+                                        </div>
+                                        <div class="flex justify-between items-center py-2 border-b border-secondary/60 dark:border-white/10">
+                                            <span>Fintech Ingest payment server</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational</span>
+                                        </div>
+                                        <div class="flex justify-between items-center py-2 border-b border-secondary/60 dark:border-white/10">
+                                            <span>Micro-grid load equalization balance</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational (99.4%)</span>
+                                        </div>
+                                        <div class="flex justify-between items-center py-2 border-b border-secondary/60 dark:border-white/10">
+                                            <span>WebSocket Telemetry Channel</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational</span>
+                                        </div>
+                                        <div class="flex justify-between items-center py-2 border-b border-secondary/60 dark:border-white/10">
+                                            <span>Reverse Geocoder Service</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational</span>
+                                        </div>
+                                        <div class="flex justify-between items-center py-2">
+                                            <span>Stripe API Webhook Listener</span>
+                                            <span class="bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase text-[9px]">Operational</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Live dispatch terminal logs simulator -->
+                                <div class="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between pb-3 border-b border-secondary/60 dark:border-white/10 mb-4">
+                                            <h4 class="font-serif font-bold text-sm text-dark dark:text-white">Live Route Terminal Logs</h4>
+                                            <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+                                        </div>
+                                        <div id="liveTerminalLogs" class="bg-neutral-950 p-4 rounded-2xl h-[210px] overflow-y-auto font-mono text-[9px] text-green-500 space-y-1.5 border border-white/5 scrollbar-none">
+                                            <p>[SYS INTRFACE]: Initializing operations terminal...</p>
+                                            <p>[GPS DISP]: GPS coordination server handshake established.</p>
+                                            <p>[RIG TELEM]: Sprinter 1 battery state reports 94%.</p>
+                                            <p>[ROUTE OPTIM]: Dilation deviation: Santa Monica corridor cleared.</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="clearTerminalLogs()" class="bg-primary hover:bg-dark transition text-white w-full py-3 rounded-xl font-bold text-xs mt-6 font-poppins shadow-sm">Reset Log Stream</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 5: Mercedes Sprinter Maintenance & Inspection Cockpit -->
+                    <div id="contentPanel-maintenance" class="admin-panel hidden space-y-8 font-poppins">
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm">
+                            <div class="mb-6 text-left">
+                                <span class="text-primary font-bold text-xs uppercase tracking-widest block mb-1">Fleet Integrity</span>
+                                <h3 class="font-serif font-bold text-2xl text-dark dark:text-white">Sprinter Rig Maintenance Protocols</h3>
+                                <p class="text-xs text-dark/70 dark:text-white/70 mt-1 font-semibold leading-relaxed">Real-time inspections of auxiliary systems inside our self-contained mobile styling rooms.</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <!-- Sprinter 1 Card -->
+                                <div class="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm space-y-4">
+                                    <div class="flex justify-between items-start">
+                                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-van-shuttle"></i></div>
+                                        <span class="text-[9px] bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase">Pristine</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-dark dark:text-white">Sprinter Rig #01</h4>
+                                        <p class="text-[10px] text-dark/40 dark:text-white/40">Beverly Hills Grid • active</p>
+                                    </div>
+                                    <div class="space-y-2 text-[10px] font-semibold text-dark dark:text-white">
+                                        <div class="flex justify-between"><span>UV filter health</span><span class="font-bold">96%</span></div>
+                                        <div class="flex justify-between"><span>Sanitizer fluid</span><span class="font-bold">88%</span></div>
+                                    </div>
+                                    <button onclick="triggerVanMaintenance('Rig 1')" class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary text-[10px] font-black uppercase py-2.5 rounded-xl transition">Run UV Sanitizer</button>
+                                </div>
+                                
+                                <!-- Sprinter 2 Card -->
+                                <div class="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm space-y-4">
+                                    <div class="flex justify-between items-start">
+                                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-van-shuttle"></i></div>
+                                        <span class="text-[9px] bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase">Standby</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-dark dark:text-white">Sprinter Rig #02</h4>
+                                        <p class="text-[10px] text-dark/40 dark:text-white/40">Central Yard • standby</p>
+                                    </div>
+                                    <div class="space-y-2 text-[10px] font-semibold text-dark dark:text-white">
+                                        <div class="flex justify-between"><span>UV filter health</span><span class="font-bold">100%</span></div>
+                                        <div class="flex justify-between"><span>Sanitizer fluid</span><span class="font-bold">100%</span></div>
+                                    </div>
+                                    <button onclick="triggerVanMaintenance('Rig 2')" class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary text-[10px] font-black uppercase py-2.5 rounded-xl transition">Run UV Sanitizer</button>
+                                </div>
+
+                                <!-- Sprinter 3 Card -->
+                                <div class="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm space-y-4">
+                                    <div class="flex justify-between items-start">
+                                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-van-shuttle"></i></div>
+                                        <span class="text-[9px] bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase">Pristine</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-dark dark:text-white">Sprinter Rig #03</h4>
+                                        <p class="text-[10px] text-dark/40 dark:text-white/40">Sunset Corridor • active</p>
+                                    </div>
+                                    <div class="space-y-2 text-[10px] font-semibold text-dark dark:text-white">
+                                        <div class="flex justify-between"><span>UV filter health</span><span class="font-bold">92%</span></div>
+                                        <div class="flex justify-between"><span>Sanitizer fluid</span><span class="font-bold">76%</span></div>
+                                    </div>
+                                    <button onclick="triggerVanMaintenance('Rig 3')" class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary text-[10px] font-black uppercase py-2.5 rounded-xl transition">Run UV Sanitizer</button>
+                                </div>
+
+                                <!-- Sprinter 4 Card -->
+                                <div class="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-secondary dark:border-white/10 shadow-sm space-y-4">
+                                    <div class="flex justify-between items-start">
+                                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                                        <span class="text-[9px] bg-red-100 dark:bg-red-900/30 text-red-600 px-2 py-0.5 rounded font-black uppercase">Shop</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-dark dark:text-white">Sprinter Rig #04</h4>
+                                        <p class="text-[10px] text-dark/40 dark:text-white/40">Maintenance • offline</p>
+                                    </div>
+                                    <div class="space-y-2 text-[10px] font-semibold text-dark dark:text-white">
+                                        <div class="flex justify-between"><span>UV filter health</span><span class="font-bold">40%</span></div>
+                                        <div class="flex justify-between"><span>Sanitizer fluid</span><span class="font-bold">12%</span></div>
+                                    </div>
+                                    <button onclick="triggerVanMaintenance('Rig 4')" class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary text-[10px] font-black uppercase py-2.5 rounded-xl transition">Run UV Sanitizer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 6: Green Solar Micro-grid Simulator -->
+                    <div id="contentPanel-solar" class="admin-panel hidden space-y-8 font-poppins">
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm">
+                            <div class="grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 text-primary font-bold text-xs uppercase tracking-widest bg-secondary/30 dark:bg-neutral-800 px-3.5 py-1.5 rounded-full mb-4">
+                                        <i class="fa-solid fa-leaf"></i> Zero Grid Reliance
+                                    </span>
+                                    <h3 class="font-serif font-bold text-2xl text-dark dark:text-white mb-4">Solar Micro-grid Optimization Cockpit</h3>
+                                    <p class="text-xs text-dark/70 dark:text-white/70 leading-relaxed font-semibold mb-6">Mobile styling vans absorb peak solar energy during driveway slot intervals. Dispatchers optimize rig battery routing. Simulate real-time cloud patterns below to preview system equalization balances:</p>
+                                    
+                                    <!-- Weather Simulator Buttons -->
+                                    <div class="grid grid-cols-3 gap-3 mb-6">
+                                        <button onclick="simulateSolarWeather('sunny')" class="bg-primary text-white border border-primary text-[10px] font-bold py-3 rounded-xl shadow-sm transition hover:scale-[1.02]">Sunny Sky</button>
+                                        <button onclick="simulateSolarWeather('cloudy')" class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 text-dark dark:text-white text-[10px] font-bold py-3 rounded-xl hover:bg-secondary/10 transition hover:scale-[1.02]">Cloudy Haze</button>
+                                        <button onclick="simulateSolarWeather('stormy')" class="bg-white dark:bg-neutral-900 border border-secondary dark:border-white/10 text-dark dark:text-white text-[10px] font-bold py-3 rounded-xl hover:bg-secondary/10 transition hover:scale-[1.02]">Stormy Overcast</button>
+                                    </div>
+
+                                    <!-- Telemetry Yield Readout -->
+                                    <div class="grid grid-cols-2 gap-4 text-center font-bold text-xs text-dark dark:text-white">
+                                        <div class="bg-white dark:bg-neutral-900 p-4 rounded-2xl border border-secondary dark:border-white/10">
+                                            <p id="telemSolarInput" class="text-primary text-lg font-serif">4,200 Watts</p>
+                                            <p class="text-[10px] text-dark/50 dark:text-white/50 mt-1">Simulated Grid Input</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-neutral-900 p-4 rounded-2xl border border-secondary dark:border-white/10">
+                                            <p id="telemEqualizationState" class="text-primary text-lg font-serif">Equalized (100%)</p>
+                                            <p class="text-[10px] text-dark/50 dark:text-white/50 mt-1">Solar Equalization</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="relative group">
+                                    <div class="absolute -inset-1.5 bg-gradient-to-r from-primary to-accent rounded-[2.6rem] blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
+                                    <img src="images/dashboard-admin_img_1.jpg" class="relative rounded-[2.5rem] shadow-lg border border-secondary dark:border-white/10 object-cover h-72 w-full transform group-hover:scale-[1.01] transition duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 7: Regional Density Coordinate Hotspots Grid -->
+                    <div id="contentPanel-density" class="admin-panel hidden space-y-8 font-poppins">
+                        <div class="bg-bg/20 dark:bg-neutral-800 p-6 md:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm">
+                            <div class="grid md:grid-cols-2 gap-8 items-center">
+                                <div class="order-2 md:order-1 relative group">
+                                    <div class="absolute -inset-1.5 bg-gradient-to-r from-primary to-accent rounded-[2.6rem] blur opacity-20 group-hover:opacity-35 transition duration-500"></div>
+                                    <img src="images/dashboard-admin_img_2.jpg" class="relative rounded-[2.5rem] shadow-lg border border-secondary dark:border-white/10 object-cover h-72 w-full transform group-hover:scale-[1.01] transition duration-500">
+                                </div>
+                                <div class="order-1 md:order-2">
+                                    <span class="text-primary font-bold text-xs uppercase tracking-widest block mb-1">Regional Logistics</span>
+                                    <h3 class="font-serif font-bold text-2xl text-dark dark:text-white mb-4">Beverly Hills Coordinate Density Yield</h3>
+                                    <p class="text-xs text-dark/70 dark:text-white/70 leading-relaxed font-semibold mb-6">Our priority operational dispatch targets Wilshire, Rodeo, and Sunset Blvd coordinate slots in uniform blocks to maximize solar absorption yields and eliminate mileage deviation.</p>
+                                    <div class="grid grid-cols-2 gap-4 text-center font-bold text-xs text-dark dark:text-white">
+                                        <div class="bg-white dark:bg-neutral-900 p-4 rounded-2xl border border-secondary dark:border-white/10"><p class="text-primary text-lg font-serif">4.8 Mi</p><p class="text-[10px] text-dark/50 dark:text-white/50 font-bold">Saved per trip</p></div>
+                                        <div class="bg-white dark:bg-neutral-900 p-4 rounded-2xl border border-secondary dark:border-white/10"><p class="text-primary text-lg font-serif">90210</p><p class="text-[10px] text-dark/50 dark:text-white/50 font-bold">Optimal Hub</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT 8: Operations Control -->
+                    <div id="contentPanel-actions" class="admin-panel hidden space-y-8 font-poppins">
+                        <div class="bg-dark text-white text-center rounded-[2.5rem] border border-white/5 shadow-xl p-8 sm:p-12 relative overflow-hidden min-h-[320px] flex flex-col justify-center items-center">
+                            <div class="absolute inset-0 opacity-15 pointer-events-none bg-cover bg-center" style="background-image: url('images/dashboard-admin_img_3.jpg');"></div>
+                            <div class="relative z-10 space-y-4 max-w-xl mx-auto">
+                                <span class="text-secondary font-bold text-xs uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full border border-white/5 inline-block">Executive Sandbox</span>
+                                <h3 class="text-2xl sm:text-3xl font-serif font-bold text-secondary leading-tight">Ready to Audit Client Booking and Membership Experiences?</h3>
+                                <p class="text-white/70 font-semibold leading-relaxed text-xs max-w-md mx-auto">Verify that booking intakes route correctly to schedules and club plan parameters correspond with active VIP levels.</p>
+                                <div class="flex flex-col sm:flex-row justify-center gap-3 pt-4">
+                                    <a href="booking.html" class="bg-primary hover:bg-white hover:text-dark text-white px-6 py-3.5 rounded-xl font-bold uppercase tracking-wider text-[10px] shadow-lg transition duration-300">Test Booking Scheduler</a>
+                                    <a href="membership.html" class="border border-white/20 hover:bg-white/10 text-white px-6 py-3.5 rounded-xl font-bold uppercase tracking-wider text-[10px] transition duration-300">Verify VIP Membership Tiers</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </main>
+    </div>
+
+    <!-- Premium Admin Dashboard Scripts -->
+    <script>
+        // Toggle Mobile Sidebar
+        const toggleSidebar = () => {
+            const sidebar = document.getElementById('dashboardSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar && overlay) {
+                const isHidden = sidebar.classList.contains('-translate-x-full');
+                if (isHidden) {
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                    overlay.classList.remove('hidden');
+                    // Trigger reflow for transition
+                    overlay.offsetHeight;
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                } else {
+                    sidebar.classList.remove('translate-x-0');
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.remove('opacity-100');
+                    overlay.classList.add('opacity-0');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                    }, 300);
+                }
+            }
+        };
+
+        // Switch active admin tab panel
+        const switchAdminTab = (panelId, title) => {
+            // Hide all admin panels
+            const panels = document.querySelectorAll('.admin-panel');
+            panels.forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            
+            // Show target panel
+            const targetPanel = document.getElementById(`contentPanel-${panelId}`);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+            
+            // Switch active link highlighting
+            const buttons = document.querySelectorAll('#adminSidebarMenu button');
+            buttons.forEach(btn => {
+                btn.className = 'w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 text-dark/70 dark:text-white/70 hover:bg-secondary/40 dark:hover:bg-neutral-700 shrink-0 font-poppins';
+            });
+            
+            const activeBtn = document.getElementById(`tabBtn-${panelId}`);
+            if (activeBtn) {
+                activeBtn.className = 'w-full text-left px-4 py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2.5 bg-primary text-white shadow-md shrink-0 font-poppins';
+            }
+            
+            // Update active header label
+            const activeLabel = document.getElementById('currentActiveTabName');
+            if (activeLabel) {
+                activeLabel.innerText = title;
+            }
+            
+            // On mobile, close sidebar automatically after navigation
+            const sidebar = document.getElementById('dashboardSidebar');
+            if (sidebar && sidebar.classList.contains('translate-x-0')) {
+                toggleSidebar();
+            }
+        };
+
+        // Notification Toggle
+        const toggleNotificationDropdown = (event) => {
+            event.stopPropagation();
+            const dropdown = document.getElementById('notificationDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('hidden');
+            }
+        };
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('notificationDropdown');
+            const bellBtn = document.getElementById('notificationBellBtn');
+            if (dropdown && !dropdown.classList.contains('hidden') && !dropdown.contains(e.target) && !bellBtn.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // GPS simulator
+        const simulateGPSPing = () => {
+            showToast('GPS Telemetry Dynamic', 'Dispatched GPS ping packet to all active Sprinters in Beverly Hills. Coordinates updated.', 'fa-route');
+            
+            // Briefly ping the map pins
+            const markers = document.querySelectorAll('circle.animate-ping');
+            markers.forEach(m => {
+                m.setAttribute('r', '24');
+                setTimeout(() => {
+                    m.setAttribute('r', '12');
+                }, 1000);
+            });
+        };
+
+        // Check Traffic Congestion
+        const triggerTrafficReroute = () => {
+            showToast('Congestion Report', 'Rodeo corridor is congested. Santa Monica arterial is clear. Alternate routing computed.', 'fa-shuffle');
+        };
+
+        // Select Map Rig
+        const rigData = {
+            1: {
+                name: 'Sprinter Rig 1',
+                driver: 'Marcus Thorne',
+                destination: '90210 Wilshire Blvd',
+                coords: '34.0625 N, 118.4012 W',
+                water: 78,
+                solar: 820,
+                battery: 94,
+                status: 'Active',
+                color: 'bg-primary'
+            },
+            2: {
+                name: 'Sprinter Yard Rig 2',
+                driver: 'Stand-by Stylist',
+                destination: 'Central Yard Outpost',
+                coords: '34.0736 N, 118.4124 W',
+                water: 100,
+                solar: 0,
+                battery: 100,
+                status: 'Standby',
+                color: 'bg-dark'
+            },
+            3: {
+                name: 'Sprinter Rig 3',
+                driver: 'Elena Rostova',
+                destination: 'Sunset Corridor Block',
+                coords: '34.0847 N, 118.4235 W',
+                water: 62,
+                solar: 940,
+                battery: 88,
+                status: 'Active',
+                color: 'bg-accent'
+            }
+        };
+
+        const selectMapRig = (rigId) => {
+            const data = rigData[rigId];
+            if (!data) return;
+            
+            document.getElementById('rigNameText').innerText = data.name;
+            
+            const badge = document.getElementById('rigStatusBadge');
+            badge.innerText = data.status;
+            if (data.status === 'Active') {
+                badge.className = 'text-[9px] bg-green-100 dark:bg-green-900/30 text-green-600 px-2 py-0.5 rounded font-black uppercase tracking-wider';
+            } else {
+                badge.className = 'text-[9px] bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 px-2 py-0.5 rounded font-black uppercase tracking-wider';
+            }
+            
+            document.getElementById('rigDriverText').innerText = data.driver;
+            document.getElementById('rigDestinationText').innerText = data.destination;
+            document.getElementById('rigCoordinatesText').innerText = data.coords;
+            
+            document.getElementById('rigWaterPct').innerText = `${data.water}%`;
+            document.getElementById('rigWaterBar').style.width = `${data.water}%`;
+            
+            document.getElementById('rigSolarWatts').innerText = `${data.solar} Watts`;
+            document.getElementById('rigSolarBar').style.width = `${Math.min(100, data.solar/10)}%`;
+            
+            document.getElementById('rigBatteryPct').innerText = `${data.battery}%`;
+            document.getElementById('rigBatteryBar').style.width = `${data.battery}%`;
+            
+            showToast('Rig Selected', `${data.name} active telemetry loaded!`, 'fa-van-shuttle');
+        };
+
+        // Ping Stylist
+        const pingRigDriver = () => {
+            const name = document.getElementById('rigNameText').innerText;
+            const driver = document.getElementById('rigDriverText').innerText;
+            showToast('Stylist Pinged', `Sent SMS dispatch ping to ${driver} on ${name}.`, 'fa-message');
+        };
+
+        // Manual Route Override
+        const overrideReroute = () => {
+            showToast('Route Overridden', 'Activating manual telemetry block overrides. GPS route locked.', 'fa-hand');
+        };
+
+        // Simulate Solar Weather
+        const simulateSolarWeather = (weather) => {
+            const wattsLabel = document.getElementById('telemSolarInput');
+            const stateLabel = document.getElementById('telemEqualizationState');
+            const offsetLabel = document.getElementById('solarOffsetPct');
+            
+            if (weather === 'sunny') {
+                wattsLabel.innerText = '4,200 Watts';
+                stateLabel.innerText = 'Equalized (100%)';
+                offsetLabel.innerText = '98.4%';
+                showToast('Sunny Forecast', 'Solar yield optimized! Rigs generating max wattage offsets.', 'fa-sun');
+            } else if (weather === 'cloudy') {
+                wattsLabel.innerText = '1,800 Watts';
+                stateLabel.innerText = 'Mild Draw (45%)';
+                offsetLabel.innerText = '48.2%';
+                showToast('Cloudy Haze', 'Atmospheric cloud draw. Rigs drawing 45% auxiliary backup.', 'fa-cloud');
+            } else if (weather === 'stormy') {
+                wattsLabel.innerText = '450 Watts';
+                stateLabel.innerText = 'Grid Load Draw (12%)';
+                offsetLabel.innerText = '12.5%';
+                showToast('Stormy Sky', 'Severe overcast. Auxiliary lithium batteries supporting operations.', 'fa-cloud-bolt');
+            }
+        };
+
+        // Trigger UV Sanitizer
+        const triggerVanMaintenance = (rig) => {
+            showToast('Sanitizer Cycle Active', `Dispatched clean UV cycle packets inside ${rig}. Auxiliary systems sterilized.`, 'fa-circle-check');
+        };
+
+        // Live Console Terminal Log Simulator
+        let consoleInterval;
+        const initialLogs = [
+            '[SYS INTRFACE]: Initializing operations terminal...',
+            '[GPS DISP]: GPS coordination server handshake established.',
+            '[RIG TELEM]: Sprinter 1 battery state reports 94%.',
+            '[ROUTE OPTIM]: Dilation deviation: Santa Monica corridor cleared.'
+        ];
+
+        const startLiveTerminalLogs = () => {
+            const terminal = document.getElementById('liveTerminalLogs');
+            if (!terminal) return;
+            
+            terminal.innerHTML = '';
+            initialLogs.forEach(log => {
+                const p = document.createElement('p');
+                p.innerText = log;
+                terminal.appendChild(p);
+            });
+            
+            const randomLogs = [
+                '[SYS INTRFACE]: Pinging active coordinates inside 90210...',
+                '[ROUTE DISP]: Sprinter 3 en-route Sunset Blvd. Traffic clear.',
+                '[SOLAR]: Yard standby Rig 2 yields peak lithium balance.',
+                '[GPS DISP]: Sprinter 1 telemetry checked: Wilshire block reached.',
+                '[SYS INTRFACE]: Sanitizer cycle inside Rig 1 complete.',
+                '[BATTERY]: Rig 3 reports aux lithium state at 88%.',
+                '[SYS INTRFACE]: Dispatch sync completed. Yield indexes solid.'
+            ];
+            
+            clearInterval(consoleInterval);
+            consoleInterval = setInterval(() => {
+                const log = randomLogs[Math.floor(Math.random() * randomLogs.length)];
+                const p = document.createElement('p');
+                p.innerText = log;
+                terminal.appendChild(p);
+                terminal.scrollTop = terminal.scrollHeight;
+                
+                // Limit to 20 lines
+                while (terminal.childElementCount > 20) {
+                    terminal.removeChild(terminal.firstElementChild);
+                }
+            }, 3000);
+        };
+
+        const clearTerminalLogs = () => {
+            startLiveTerminalLogs();
+            showToast('Logs Reset', 'Telemetry terminal stream restarted.', 'fa-terminal');
+        };
+
+        // Toast Helper
+        const showToast = (title, message, iconClass = 'fa-paw', isError = false) => {
+            const container = document.body;
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 right-6 z-55 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border ${isError ? 'border-red-500/30' : 'border-primary/30'} p-4 rounded-2xl shadow-2xl flex items-center gap-3.5 max-w-sm transition-all duration-500 transform translate-y-20 opacity-0 font-poppins`;
+            
+            toast.innerHTML = `
+                <div class="w-10 h-10 rounded-xl ${isError ? 'bg-red-100 dark:bg-red-950/20 text-red-500' : 'bg-primary/10 text-primary'} flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid ${iconClass}"></i>
+                </div>
+                <div class="text-left">
+                    <h5 class="text-xs font-bold text-dark dark:text-white">${title}</h5>
+                    <p class="text-[10px] text-dark/70 dark:text-white/60 mt-0.5 leading-relaxed font-semibold">${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 10);
+            
+            // Remove after duration
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 4000);
+        };
+
+        // Interactive Calendar Date Generator for May 2026
+        const initCalendar = () => {
+            const daysGrid = document.getElementById('calendarDaysGrid');
+            if (!daysGrid) return;
+            
+            // Start Friday -> so 4 empty blocks (Mon-Thu empty)
+            daysGrid.innerHTML = '';
+            for (let i = 0; i < 4; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'aspect-square bg-transparent';
+                daysGrid.appendChild(emptyCell);
+            }
+            
+            // Active bookings in May
+            const bookingDates = {
+                5: [
+                    { time: '9:00 AM', client: 'Michael Vance', pet: 'Max', service: 'Essential Bath & Brush', rig: 'Rig #01' },
+                    { time: '11:30 AM', client: 'Sophia Loren', pet: 'Princess', service: 'Luxury Paw Spa + Styling', rig: 'Rig #02' }
+                ],
+                12: [
+                    { time: '2:30 PM', client: 'Sarah Jenkins', pet: 'Teddy', service: 'Ozone De-shedding', rig: 'Rig #01' },
+                    { time: '4:00 PM', client: 'David Miller', pet: 'Rocky', service: 'Flea & Tick Treatment', rig: 'Rig #04' }
+                ],
+                18: [
+                    { time: '10:15 AM', client: 'Olivia Wilde', pet: 'Coco', service: 'Dermal Hydration Treatment', rig: 'Rig #03' }
+                ],
+                25: [
+                    { time: '10:00 AM', client: 'Sarah Jenkins', pet: 'Teddy', service: 'Premium Pamper Bath', rig: 'Rig #01' },
+                    { time: '11:45 AM', client: 'Mark Thompson', pet: 'Leo', service: 'Dermal Wellness Spa', rig: 'Rig #02' },
+                    { time: '1:15 PM', client: 'James Finch', pet: 'Bella', service: 'Botanical Oral + Cut', rig: 'Rig #03' },
+                    { time: '3:30 PM', client: 'Clara Evans', pet: 'Coco', service: 'Lavender Clay Mud Bath', rig: 'Rig #04' },
+                    { time: '5:00 PM', client: 'Emily Reynolds', pet: 'Oliver', service: 'Signature Styling & De-Shed', rig: 'Rig #02' }
+                ],
+                28: [
+                    { time: '11:30 AM', client: 'Clara Oswald', pet: 'Rusty', service: 'Full Groom Styling', rig: 'Rig #01' },
+                    { time: '2:00 PM', client: 'Robert Downey', pet: 'Jarvis', service: 'Teeth Cleaning Specialty', rig: 'Rig #02' }
+                ]
+            };
+            
+            for (let day = 1; day <= 31; day++) {
+                const dateBtn = document.createElement('button');
+                const hasBooking = bookingDates[day];
+                
+                dateBtn.className = `aspect-square rounded-xl text-[11px] font-black transition flex flex-col items-center justify-center relative hover:bg-secondary/40 text-dark dark:text-white ${day === 25 ? 'bg-primary text-white shadow-sm ring-2 ring-primary/30' : ''}`;
+                
+                dateBtn.innerHTML = `
+                    <span>${day}</span>
+                    ${hasBooking ? `<span class="absolute bottom-1.5 w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>` : ''}
+                `;
+                
+                dateBtn.onclick = () => {
+                    // Update active calendar selected date label
+                    document.getElementById('calendarSelectedDateLabel').innerText = `May ${day}, 2026`;
+                    
+                    // Clear previous selection ring
+                    const buttons = daysGrid.querySelectorAll('button');
+                    buttons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-white', 'shadow-sm', 'ring-2', 'ring-primary/30');
+                        btn.classList.add('text-dark', 'dark:text-white');
+                    });
+                    
+                    // Add ring to clicked date
+                    dateBtn.classList.add('bg-primary', 'text-white', 'shadow-sm', 'ring-2', 'ring-primary/30');
+                    dateBtn.classList.remove('text-dark', 'dark:text-white');
+                    
+                    // Load slots into details container
+                    loadDateSchedule(day, hasBooking);
+                };
+                
+                daysGrid.appendChild(dateBtn);
+            }
+            
+            // Initially load May 25 slots
+            loadDateSchedule(25, bookingDates[25]);
+        };
+
+        const loadDateSchedule = (day, bookings) => {
+            const container = document.getElementById('scheduleListContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            if (!bookings || bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="py-12 text-center text-dark/40 dark:text-white/40">
+                        <i class="fa-solid fa-calendar-xmark text-3xl mb-2.5"></i>
+                        <p class="text-[10px] font-bold uppercase tracking-wider">No Active Grooming Dispatches</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            bookings.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = 'p-3 bg-secondary/20 dark:bg-neutral-800/40 rounded-2xl border border-secondary dark:border-white/5 space-y-2 text-left hover:scale-[1.01] transition duration-200';
+                
+                slotEl.innerHTML = `
+                    <div class="flex justify-between items-center text-[10px]">
+                        <span class="font-bold text-primary">${slot.time}</span>
+                        <span class="bg-primary/10 text-primary px-2 py-0.5 rounded font-black uppercase text-[8px]">${slot.rig}</span>
+                    </div>
+                    <div>
+                        <h5 class="text-xs font-bold text-dark dark:text-white">${slot.pet} (${slot.client})</h5>
+                        <p class="text-[9px] text-dark/60 dark:text-white/40 leading-tight mt-0.5 font-semibold">${slot.service}</p>
+                    </div>
+                `;
+                container.appendChild(slotEl);
+            });
+        };
+
+        // Charts initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initCalendar();
+            startLiveTerminalLogs();
+            
+            // 1. Gross Earnings vs Fleet Expenses Area Chart
+            const revenueOptions = {
+                chart: {
+                    type: 'area',
+                    height: 240,
+                    toolbar: { show: false },
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [
+                    {
+                        name: 'Gross Earnings',
+                        data: [8200, 9400, 11200, 14800, 15600]
+                    },
+                    {
+                        name: 'Rig Operational Cost',
+                        data: [2100, 2400, 2800, 3100, 3400]
+                    }
+                ],
+                colors: ['#D4A373', '#6B705C'],
+                stroke: {
+                    curve: 'smooth',
+                    width: 2.5
+                },
+                dataLabels: { enabled: false },
+                xaxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+                    labels: { style: { colors: '#94a3b8', fontSize: '9px', fontWeight: 600 } }
+                },
+                yaxis: {
+                    labels: {
+                        style: { colors: '#94a3b8', fontSize: '9px', fontWeight: 600 },
+                        formatter: v => '$' + v
+                    }
+                },
+                grid: {
+                    borderColor: 'rgba(214, 163, 115, 0.08)',
+                    strokeDashArray: 3
+                },
+                tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+            };
+            
+            const revenueContainer = document.querySelector('#revenueChartContainer');
+            if (revenueContainer) {
+                const revenueChart = new ApexCharts(revenueContainer, revenueOptions);
+                revenueChart.render();
+            }
+            
+            // 2. Membership Package Yield Donut Chart
+            const packagesOptions = {
+                chart: {
+                    type: 'donut',
+                    height: 240,
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [45, 30, 25],
+                labels: ['Gold Paw VIP', 'Platinum Luxury', 'Silver Essential'],
+                colors: ['#D4A373', '#FAEDCD', '#CCD5AE'],
+                dataLabels: { enabled: false },
+                legend: {
+                    position: 'bottom',
+                    labels: { colors: '#94a3b8' },
+                    fontSize: '10px',
+                    fontWeight: 600
+                },
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            size: '70%',
+                            labels: {
+                                show: true,
+                                name: { show: true, color: '#94a3b8', fontSize: '9px', fontWeight: 600 },
+                                value: { show: true, color: '#D4A373', fontSize: '16px', fontWeight: 900 },
+                                total: { show: true, label: 'VIP Ratio', color: '#94a3b8', fontSize: '9px', fontWeight: 600 }
+                            }
+                        }
+                    }
+                },
+                tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+            };
+            
+            const packagesContainer = document.querySelector('#packagesChartContainer');
+            if (packagesContainer) {
+                const packagesChart = new ApexCharts(packagesContainer, packagesOptions);
+                packagesChart.render();
+            }
+        });
+    </script>
+
+    <!-- Universal Scripts -->
+    <script>
+        const toggleDarkMode = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        const toggleDirection = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('dir', newDir);
+            localStorage.setItem('dir', newDir);
+            updateDirToggleLabels();
+        };
+
+        const updateDirToggleLabels = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const btns = document.querySelectorAll('#dirToggleBtn, #dirToggleBtnDrawer');
+            btns.forEach(btn => {
+                btn.innerText = currentDir.toUpperCase();
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDirToggleLabels();
+        });
+    </script>
+</body>
+</html>

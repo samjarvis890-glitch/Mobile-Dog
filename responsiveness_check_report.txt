@@ -1,0 +1,33 @@
+=== RESPONSIVENESS AND INTEGRITY CHECK REPORT ===
+
+[404.html] - Clean and responsive!
+
+[about.html] - Clean and responsive!
+
+[blog.html] - Clean and responsive!
+
+[booking.html] - Clean and responsive!
+
+[contact.html] - Clean and responsive!
+
+[dashboard-admin.html] - Clean and responsive!
+
+[dashboard-user.html] - Clean and responsive!
+
+[forgot-password.html] - Clean and responsive!
+
+[gallery.html] - Clean and responsive!
+
+[home2.html] - Clean and responsive!
+
+[index.html] - Clean and responsive!
+
+[login.html] - Clean and responsive!
+
+[packages.html] - Clean and responsive!
+
+[register.html] - Clean and responsive!
+
+[services.html] - Clean and responsive!
+
+[testimonials.html] - Clean and responsive!

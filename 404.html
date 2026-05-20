@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpa | 404 Coordinates Lost</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght=0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global Favicon System -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const direction = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', direction);
+        })();
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A373',
+                        secondary: '#FAEDCD',
+                        accent: '#CCD5AE',
+                        bg: '#FEFAE0',
+                        dark: '#4E5244'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-card {
+            background: rgba(20, 20, 20, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark body {
+            background-color: #0c0d0a !important;
+            color: #f8fafc !important;
+        }
+        [dir="rtl"] .ml-auto {
+            margin-right: auto;
+            margin-left: unset;
+        }
+        [dir="rtl"] .mr-auto {
+            margin-left: auto;
+            margin-right: unset;
+        }
+        [dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-x-reverse: 1;
+        }
+        [dir="rtl"] .pl-2 {
+            padding-right: 0.5rem;
+            padding-left: 0;
+            border-right-width: 1px;
+            border-left-width: 0px;
+        }
+        [dir="rtl"] .text-left {
+            text-align: right !important;
+        }
+        [dir="rtl"] .md\:text-left {
+            text-align: right !important;
+        }
+        [dir="rtl"] .justify-start {
+            justify-content: flex-start !important;
+        }
+        [dir="rtl"] .md\:justify-start {
+            justify-content: flex-start !important;
+        }
+
+        /* Font visibility and readability enhancements */
+        body, p, span, a, label, input, select, textarea, h1, h2, h3, h4, h5, h6 {
+            text-shadow: 0 0 1px rgba(0, 0, 0, 0.01);
+        }
+        
+        /* Make text distinct and visible in dark mode */
+        
+        /* Light Mode solid high-contrast text shades (resolves low-opacity visibility issues on warm cream background) */
+        .text-dark\/95 { color: #4E5244 !important; }
+        .text-dark\/90 { color: #4E5244 !important; }
+        .text-dark\/85 { color: #535749 !important; }
+        .text-dark\/80 { color: #5c6052 !important; }
+        .text-dark\/75 { color: #5c6052 !important; }
+        .text-dark\/70 { color: #5c6052 !important; }
+        .text-dark\/60 { color: #696d5e !important; }
+        .text-dark\/50 { color: #696d5e !important; }
+        .text-dark\/40 { color: #707465 !important; }
+        .text-dark\/30 { color: #767a6b !important; }
+        .text-dark\/20 { color: #767a6b !important; }
+
+        /* Dark Mode solid high-contrast text shades */
+        .dark .text-dark { color: #f8fafc !important; }
+        .dark .text-dark\/95 { color: rgba(248, 250, 252, 0.95) !important; }
+        .dark .text-dark\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+        .dark .text-dark\/85 { color: rgba(248, 250, 252, 0.85) !important; }
+        .dark .text-dark\/80 { color: #f1f5f9 !important; }
+        .dark .text-dark\/75 { color: #f1f5f9 !important; }
+        .dark .text-dark\/70 { color: #e2e8f0 !important; }
+        .dark .text-dark\/60 { color: #cbd5e1 !important; }
+        .dark .text-dark\/50 { color: #cbd5e1 !important; }
+        .dark .text-dark\/40 { color: #94a3b8 !important; }
+        .dark .text-dark\/30 { color: #94a3b8 !important; }
+        .dark .text-dark\/20 { color: #78889b !important; }
+        
+        /* High Contrast White Text Opacities on Dark Backgrounds */
+        .text-white\/95 { color: rgba(255, 255, 255, 0.95) !important; }
+        .text-white\/90 { color: rgba(255, 255, 255, 0.9) !important; }
+        .text-white\/85 { color: rgba(255, 255, 255, 0.85) !important; }
+        .text-white\/80 { color: #f1f5f9 !important; }
+        .text-white\/75 { color: #f1f5f9 !important; }
+        .text-white\/70 { color: #e2e8f0 !important; }
+        .text-white\/60 { color: #cbd5e1 !important; }
+        .text-white\/50 { color: #cbd5e1 !important; }
+        .text-white\/40 { color: #94a3b8 !important; }
+        .text-white\/30 { color: #94a3b8 !important; }
+        .text-white\/20 { color: #78889b !important; }
+        
+        /* Border visibility in dark mode */
+        .dark .border-secondary,
+        .dark .border-white\/10 {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Premium Golden-tinted Glowing Shadows in Dark Mode */
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(212, 163, 115, 0.28), 0 4px 6px -4px rgba(212, 163, 115, 0.2) !important;
+        }
+        
+        /* Standard body/bg in dark mode */
+        .dark body {
+            background-color: #12130f !important;
+            color: #f8fafc !important;
+        }
+    </style>
+</head>
+<body class="bg-bg text-dark dark:bg-neutral-950 dark:text-white antialiased min-h-screen flex flex-col justify-between overflow-x-hidden font-sans transition-colors duration-300 relative">
+
+    <!-- Interactive Glowing Background Orbs -->
+    <div class="absolute top-1/4 left-[10%] w-96 h-96 bg-primary/10 rounded-full filter blur-3xl pointer-events-none animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-[10%] w-96 h-96 bg-accent/15 rounded-full filter blur-3xl pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
+
+    <!-- Main Container -->
+    <div class="flex-grow flex items-center justify-center px-4 py-12 sm:py-24 relative z-10">
+        <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            
+            <!-- Left Column: Visual/Illustration -->
+            <div class="flex flex-col items-center justify-center relative group">
+                <!-- Floating GPS Radar Effect behind the image -->
+                <div class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-primary/20 dark:border-white/10 animate-ping pointer-events-none duration-1000"></div>
+                <div class="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-primary/30 dark:border-white/25 animate-pulse pointer-events-none"></div>
+                
+                <!-- Main Image -->
+                <div class="relative z-10 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2">
+                    <img src="images/lost_dog_404.png" alt="Lost Poodle 404" class="w-72 h-72 sm:w-96 sm:h-96 object-contain drop-shadow-[0_20px_50px_rgba(212,163,115,0.3)] dark:drop-shadow-[0_20px_50px_rgba(212,163,115,0.15)] rounded-[2.5rem]">
+                </div>
+                
+                <!-- Coordinates Badge -->
+                <div class="mt-4 px-4 py-2 rounded-full glass-card border border-primary/30 text-xs font-semibold text-primary flex items-center gap-1.5 shadow-sm font-mono animate-bounce">
+                    <i class="fa-solid fa-circle-notch text-[10px] animate-spin"></i> GPS: ERROR_COORDS_UNKNOWN
+                </div>
+            </div>
+
+            <!-- Right Column: Content & Actions -->
+            <div class="text-center md:text-left space-y-6 sm:space-y-8">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 text-primary text-[11px] font-bold uppercase tracking-widest font-poppins">
+                        <i class="fa-solid fa-van-shuttle animate-bounce"></i> Off the Grid
+                    </div>
+                    
+                    <!-- Large Creative 404 Text -->
+                    <h1 class="text-6xl sm:text-7xl font-extrabold font-serif tracking-tight text-dark dark:text-white flex items-center justify-center md:justify-start gap-3">
+                        404 <span class="text-primary text-3xl sm:text-4xl font-sans font-semibold border-l-2 border-primary/30 pl-3">Lost Route</span>
+                    </h1>
+                    
+                    <h2 class="text-xl sm:text-2xl font-bold text-dark/85 dark:text-white/90 font-poppins">
+                        Your pup wandered off the map!
+                    </h2>
+                    
+                    <p class="text-xs sm:text-sm text-dark/60 dark:text-white/60 leading-relaxed font-nunito font-semibold max-w-md mx-auto md:mx-0">
+                        We coordinates-tracked every corner, but this page isn't in our service database. Even our luxury mobile grooming units can't locate this specific route directory. Let's redirect you back to active zones!
+                    </p>
+                </div>
+
+                <!-- Interactive Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start font-poppins">
+                    <a href="index.html" class="flex items-center justify-center gap-2 px-6 py-4 bg-primary hover:bg-dark dark:hover:bg-white dark:hover:text-dark text-white rounded-2xl font-bold uppercase tracking-wider text-xs shadow-lg hover:shadow-primary/25 transition-all duration-300 transform hover:scale-[1.02]">
+                        <i class="fa-solid fa-house-chimney text-sm"></i> Return Home
+                    </a>
+                    <a href="booking.html" class="flex items-center justify-center gap-2 px-6 py-4 bg-dark dark:bg-neutral-800 hover:bg-primary text-white rounded-2xl font-bold uppercase tracking-wider text-xs shadow-md transition-all duration-300 transform hover:scale-[1.02]">
+                        <i class="fa-solid fa-calendar-check text-sm"></i> Book Appointment
+                    </a>
+                </div>
+
+                <!-- Helper Quick Links -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1">Alternative Active Destinations</p>
+                    <div class="flex flex-wrap gap-2 justify-center md:justify-start text-xs font-semibold text-dark/70 dark:text-white/70">
+                        <a href="services.html" class="hover:text-primary transition bg-secondary/20 dark:bg-white/5 border border-secondary dark:border-white/10 px-3 py-1.5 rounded-xl">Spa Care</a>
+                        <a href="packages.html" class="hover:text-primary transition bg-secondary/20 dark:bg-white/5 border border-secondary dark:border-white/10 px-3 py-1.5 rounded-xl">Packages</a>
+                        <a href="gallery.html" class="hover:text-primary transition bg-secondary/20 dark:bg-white/5 border border-secondary dark:border-white/10 px-3 py-1.5 rounded-xl">Pet Gallery</a>
+                        <a href="contact.html" class="hover:text-primary transition bg-secondary/20 dark:bg-white/5 border border-secondary dark:border-white/10 px-3 py-1.5 rounded-xl">Contact Dispatch</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Minimal Floating Preferences Controls (Discreetly at Bottom Corner) -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-2 glass-card p-2 rounded-2xl border border-white/50 dark:border-white/10 shadow-lg">
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm" title="Toggle Dark/Light Mode">
+            <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+            <i class="fa-solid fa-sun hidden dark:block text-sm"></i>
+        </button>
+        <!-- LTR/RTL Toggle -->
+        <button onclick="toggleDirection()" id="dirToggleBtn" class="w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm font-black text-[11px]" title="Toggle Page Direction">
+            LTR
+        </button>
+    </div>
+
+    <!-- Universal Scripts -->
+    <script>
+        const toggleDarkMode = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        const toggleDirection = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('dir', newDir);
+            localStorage.setItem('dir', newDir);
+            updateDirToggleLabels();
+        };
+
+        const updateDirToggleLabels = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const btns = document.querySelectorAll('#dirToggleBtn');
+            btns.forEach(btn => {
+                btn.innerText = currentDir.toUpperCase();
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDirToggleLabels();
+        });
+    </script>
+</body>
+</html>

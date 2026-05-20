@@ -1,0 +1,8 @@
+WARNING: Cache entry deserialization failed, entry ignored
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting Pillow
+  Downloading pillow-12.2.0-cp314-cp314-win_amd64.whl.metadata (9.0 kB)
+Downloading pillow-12.2.0-cp314-cp314-win_amd64.whl (7.2 MB)
+   ---------------------------------------- 7.2/7.2 MB 8.1 MB/s  0:00:01
+Installing collected packages: Pillow
+Successfully installed Pillow-12.2.0

@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpa | Luxury Pet Care Contact Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet JS Map Styles for Premium Coordinates Integration -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Global Favicon System -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            const direction = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.setAttribute('dir', direction);
+        })();
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A373',
+                        secondary: '#FAEDCD',
+                        accent: '#CCD5AE',
+                        bg: '#FEFAE0',
+                        dark: '#4E5244'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Immersive glassmorphism and luxury animations */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 163, 115, 0.25);
+        }
+        .dark .glass-card {
+            background: rgba(28, 28, 28, 0.75) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark body {
+            background-color: #0c0d0a !important;
+            color: #f8fafc !important;
+        }
+        .dark nav {
+            background-color: rgba(18, 18, 18, 0.85) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark footer {
+            background-color: #080806 !important;
+        }
+        
+        /* Floating particles and pulsing animations */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.08); }
+        }
+        @keyframes border-wave {
+            0% { border-color: rgba(212, 163, 115, 0.3); }
+            50% { border-color: rgba(212, 163, 115, 0.9); }
+            100% { border-color: rgba(212, 163, 115, 0.3); }
+        }
+        .animate-float {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+        .animate-glow {
+            animation: glow-pulse 4s ease-in-out infinite;
+        }
+        .pulse-border {
+            animation: border-wave 2s infinite;
+        }
+
+        /* Leaflet custom map color adaptation for luxury vibe */
+        .leaflet-container {
+            background: #f4efe6;
+            outline: none;
+            border-radius: 1.5rem;
+        }
+        .dark .leaflet-container {
+            background: #181816;
+        }
+        .leaflet-tile {
+            filter: sepia(35%) hue-rotate(15deg) contrast(95%) saturate(85%);
+        }
+        .dark .leaflet-tile {
+            filter: invert(100%) hue-rotate(180deg) brightness(85%) contrast(90%);
+        }
+        
+        [dir="rtl"] .ml-auto {
+            margin-right: auto;
+            margin-left: unset;
+        }
+        [dir="rtl"] .mr-auto {
+            margin-left: auto;
+            margin-right: unset;
+        }
+    
+        /* Premium Hamburger Animation styles */
+        #mobileMenuBtn.active .hamburger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        #mobileMenuBtn.active .hamburger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Global Style Enhancements for High Visibility & Contrast (Light/Dark Modes) */
+        
+        /* Font visibility and readability enhancements */
+        body, p, span, a, label, input, select, textarea, h1, h2, h3, h4, h5, h6 {
+            text-shadow: 0 0 1px rgba(0, 0, 0, 0.01);
+        }
+        
+        /* Make text distinct and visible in dark mode */
+        
+        /* Light Mode solid high-contrast text shades (resolves low-opacity visibility issues on warm cream background) */
+        .text-dark\/95 { color: #4E5244 !important; }
+        .text-dark\/90 { color: #4E5244 !important; }
+        .text-dark\/85 { color: #535749 !important; }
+        .text-dark\/80 { color: #5c6052 !important; }
+        .text-dark\/75 { color: #5c6052 !important; }
+        .text-dark\/70 { color: #5c6052 !important; }
+        .text-dark\/60 { color: #696d5e !important; }
+        .text-dark\/50 { color: #696d5e !important; }
+        .text-dark\/40 { color: #707465 !important; }
+        .text-dark\/30 { color: #767a6b !important; }
+        .text-dark\/20 { color: #767a6b !important; }
+
+        /* Dark Mode solid high-contrast text shades */
+        .dark .text-dark { color: #f8fafc !important; }
+        .dark .text-dark\/95 { color: rgba(248, 250, 252, 0.95) !important; }
+        .dark .text-dark\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+        .dark .text-dark\/85 { color: rgba(248, 250, 252, 0.85) !important; }
+        .dark .text-dark\/80 { color: #f1f5f9 !important; }
+        .dark .text-dark\/75 { color: #f1f5f9 !important; }
+        .dark .text-dark\/70 { color: #e2e8f0 !important; }
+        .dark .text-dark\/60 { color: #cbd5e1 !important; }
+        .dark .text-dark\/50 { color: #cbd5e1 !important; }
+        .dark .text-dark\/40 { color: #94a3b8 !important; }
+        .dark .text-dark\/30 { color: #94a3b8 !important; }
+        .dark .text-dark\/20 { color: #78889b !important; }
+        
+        /* High Contrast White Text Opacities on Dark Backgrounds */
+        .text-white\/95 { color: rgba(255, 255, 255, 0.95) !important; }
+        .text-white\/90 { color: rgba(255, 255, 255, 0.9) !important; }
+        .text-white\/85 { color: rgba(255, 255, 255, 0.85) !important; }
+        .text-white\/80 { color: #f1f5f9 !important; }
+        .text-white\/75 { color: #f1f5f9 !important; }
+        .text-white\/70 { color: #e2e8f0 !important; }
+        .text-white\/60 { color: #cbd5e1 !important; }
+        .text-white\/50 { color: #cbd5e1 !important; }
+        .text-white\/40 { color: #94a3b8 !important; }
+        .text-white\/30 { color: #94a3b8 !important; }
+        .text-white\/20 { color: #78889b !important; }
+        
+        /* Border visibility in dark mode */
+        .dark .border-secondary,
+        .dark .border-secondary\/80,
+        .dark .border-secondary\/60,
+        .dark .border-secondary\/40,
+        .dark .border-secondary\/20,
+        .dark .border-primary\/20,
+        .dark .border-white\/20,
+        .dark .border-white\/50,
+        .dark .border-white\/10,
+        .dark .border-secondary\/40,
+        .dark .border-neutral-800 {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Make section borders/separators visible in dark mode */
+        .dark hr,
+        .dark .border-t,
+        .dark .border-b,
+        .dark .border-l,
+        .dark .border-r,
+        .dark .border {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Ensure specific section element borders are visible in dark mode */
+        .dark section {
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Premium Golden-tinted Glowing Shadows in Dark Mode */
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow, .dark .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(212, 163, 115, 0.22), 0 2px 4px -2px rgba(212, 163, 115, 0.15) !important;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(212, 163, 115, 0.28), 0 4px 6px -4px rgba(212, 163, 115, 0.2) !important;
+        }
+        .dark .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(212, 163, 115, 0.35), 0 8px 10px -6px rgba(212, 163, 115, 0.25) !important;
+        }
+        .dark .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(212, 163, 115, 0.4) !important;
+        }
+        
+        /* Standard body/bg/inputs in dark mode */
+        .dark body {
+            background-color: #12130f !important; /* Premium dark background */
+            color: #f8fafc !important;
+        }
+        .dark select, .dark input, .dark textarea {
+            background-color: #1e1e1e !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+</style>
+</head>
+<body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
+
+        <!-- Global Sticky Glassmorphism Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border-b border-secondary/80 dark:border-white/10 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 h-20 flex justify-between items-center">
+            
+            <!-- Left Side Logo -->
+            <div class="flex items-center gap-3 shrink-0">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                        <i class="fa-solid fa-paw text-base"></i>
+                        <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+                </a>
+            </div>
+
+            <!-- Center Menus (Desktop - Limited & Interconnected) -->
+            <div class="hidden xl:flex space-x-5 xl:space-x-6 text-xs xl:text-xs 2xl:text-sm font-semibold items-center">
+                <!-- Home Dropdown -->
+                <div class="relative group py-4">
+                    <button class="hover:text-primary transition text-dark dark:text-white flex items-center gap-1">
+                        Home <i class="fa-solid fa-chevron-down text-[9px] mt-0.5"></i>
+                    </button>
+                    <div class="absolute left-0 top-full w-40 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-secondary dark:border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden z-50">
+                        <a href="index.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Home 1 (Classic)</a>
+                        <a href="home2.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Home 2 (Creative)</a>
+                    </div>
+                </div>
+
+                <a href="about.html" class="hover:text-primary transition text-dark dark:text-white">About</a>
+                <a href="services.html" class="hover:text-primary transition text-dark dark:text-white">Services</a>
+                <a href="packages.html" class="hover:text-primary transition text-dark dark:text-white">Packages</a>
+                <a href="gallery.html" class="hover:text-primary transition text-dark dark:text-white">Gallery</a>
+                <a href="blog.html" class="hover:text-primary transition text-dark dark:text-white">Blog</a>
+                <a href="testimonials.html" class="hover:text-primary transition text-dark dark:text-white">Reviews</a>
+                <a href="contact.html" class="hover:text-primary transition text-dark dark:text-white">Contact</a>
+
+                <!-- Dashboard Dropdown -->
+                <div class="relative group py-4">
+                    <button class="hover:text-primary transition text-dark dark:text-white flex items-center gap-1">
+                        Dashboard <i class="fa-solid fa-chevron-down text-[9px] mt-0.5"></i>
+                    </button>
+                    <div class="absolute left-0 top-full w-44 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-secondary dark:border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden z-50">
+                        <a href="dashboard-user.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">User Dashboard</a>
+                        <a href="dashboard-admin.html" class="px-4 py-2.5 text-xs hover:bg-secondary/40 dark:hover:bg-neutral-700 hover:text-primary transition text-dark dark:text-white font-sans">Admin Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Dark Mode Button (Desktop Only) -->
+                <button onclick="toggleDarkMode()" class="hidden xl:flex w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition items-center justify-center text-dark dark:text-white shadow-sm" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-sm"></i>
+                </button>
+
+                <!-- Premium Animated Hamburger Button -->
+                <button id="mobileMenuBtn" class="xl:hidden w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition-all duration-300 flex flex-col items-center justify-center gap-1.5 text-dark dark:text-white shadow-sm hover:shadow-md hover:shadow-primary/25 group hover:scale-105 active:scale-95" title="Open Menu">
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                    <span class="w-5 h-0.5 bg-current rounded transition-all duration-300 origin-center hamburger-line"></span>
+                </button>
+
+                <!-- LTR/RTL Button (Desktop) -->
+                <button onclick="toggleDirection()" id="dirToggleBtn" class="hidden xl:flex w-10 h-10 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition items-center justify-center text-dark dark:text-white shadow-sm font-black text-[11px]" title="Toggle Page Direction">
+                    LTR
+                </button>
+
+                <!-- Visible Desktop Login & Register Buttons -->
+                <div class="hidden xl:flex items-center gap-2">
+                    <a href="login.html" class="bg-secondary/40 hover:bg-primary/20 dark:bg-white/10 dark:hover:bg-white/20 text-dark dark:text-white px-4 py-2 rounded-xl text-xs font-bold transition">Login</a>
+                    <a href="register.html" class="bg-primary hover:bg-dark text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile & Tablet Off-Canvas Drawer Menu (contains all 8 sections + preferences + auth + WhatsApp CTA) -->
+        <div id="mobileMenuDrawer" class="fixed z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-2xl shadow-2xl transition-all duration-500 ease-in-out border-primary/20 dark:border-white/10 flex flex-col font-sans bottom-0 left-0 w-full h-[92vh] rounded-t-[2.5rem] translate-y-full border-t md:inset-y-0 md:right-0 md:left-auto md:w-[80%] md:max-w-[440px] md:h-full md:rounded-l-[2.5rem] md:rounded-tr-none md:translate-x-full md:translate-y-0 md:border-l md:border-t-0">
+            <!-- Header -->
+            <div class="h-20 px-6 border-b border-primary/20 dark:border-white/10 flex justify-between items-center bg-secondary/10 dark:bg-neutral-900/50 shrink-0">
+                <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                        <i class="fa-solid fa-paw text-base"></i>
+                        <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-dark dark:text-white tracking-wide">PawSpa</span>
+                </a>
+                <button id="closeMenuBtn" class="w-9 h-9 rounded-xl bg-secondary/30 dark:bg-white/10 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white" title="Close Menu">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Drawer Body -->
+            <div class="flex-grow py-6 px-6 overflow-y-auto space-y-4 scrollbar-none">
+                <!-- Premium Welcome Glass Card -->
+                <div class="p-4 rounded-2xl bg-primary/10 dark:bg-white/5 border border-primary/20 dark:border-white/10 space-y-1 mb-4 text-left">
+                    <h4 class="font-serif font-bold text-sm text-dark dark:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-primary animate-pulse"></i> Cage-Free Luxury Grooming
+                    </h4>
+                    <p class="text-[10px] text-dark/70 dark:text-white/60 leading-relaxed font-semibold">Five-star mobile salon experience delivered right to your driveway coordinates.</p>
+                </div>
+
+                <!-- Vertical Links Grid (Touch-friendly Buttons) -->
+                <div class="space-y-2.5">
+                    <!-- 1. Home (Accordion) -->
+                    <div class="border border-secondary dark:border-white/5 rounded-2xl overflow-hidden bg-secondary/10 dark:bg-neutral-900/20">
+                        <button class="mobile-dropdown-toggle w-full flex justify-between items-center px-4 py-3 text-sm font-bold text-dark dark:text-white hover:text-primary transition" data-target="drawer-home-menu">
+                            <span class="flex items-center gap-2.5"><i class="fa-solid fa-house text-primary text-xs w-4"></i> Home Channels</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition duration-200"></i>
+                        </button>
+                        <div id="drawer-home-menu" class="hidden px-4 pb-3 pt-1 space-y-2 text-left">
+                            <a href="index.html" class="block text-xs font-semibold text-dark/80 dark:text-white/80 hover:text-primary transition py-1.5 border-l-2 border-primary/20 pl-3">Home 1 (Classic)</a>
+                            <a href="home2.html" class="block text-xs font-semibold text-dark/80 dark:text-white/80 hover:text-primary transition py-1.5 border-l-2 border-primary/20 pl-3">Home 2 (Creative)</a>
+                        </div>
+                    </div>
+
+                    <!-- 2. About -->
+                    <a href="about.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-info text-primary text-xs w-4"></i> About Our Story</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 3. Services -->
+                    <a href="services.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-spa text-primary text-xs w-4"></i> Spa Care Services</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 4. Packages -->
+                    <a href="packages.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-box-open text-primary text-xs w-4"></i> Grooming Packages</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 5. Gallery -->
+                    <a href="gallery.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-images text-primary text-xs w-4"></i> Pet Gallery</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 6. Blog -->
+                    <a href="blog.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-blog text-primary text-xs w-4"></i> Grooming Blog</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 7. Testimonials -->
+                    <a href="testimonials.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-comments text-primary text-xs w-4"></i> Client Reviews</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+
+                    <!-- 8. Contact -->
+                    <a href="contact.html" class="flex justify-between items-center px-4 py-3 border border-secondary dark:border-white/5 rounded-2xl bg-secondary/10 dark:bg-neutral-900/20 text-sm font-bold text-dark dark:text-white hover:text-primary hover:border-primary/30 transition">
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-primary text-xs w-4"></i> Contact Dispatch</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] opacity-30"></i>
+                    </a>
+                </div>
+
+                <!-- Dividers & Dashboards Section -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1 text-left">Client Portals</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="dashboard-user.html" class="flex items-center justify-center gap-2 px-3 py-2.5 border border-secondary dark:border-white/5 rounded-xl bg-secondary/5 dark:bg-neutral-950/20 text-xs font-bold text-dark dark:text-white hover:text-primary transition">
+                            <i class="fa-solid fa-user text-[10px]"></i> Client Hub
+                        </a>
+                        <a href="dashboard-admin.html" class="flex items-center justify-center gap-2 px-3 py-2.5 border border-secondary dark:border-white/5 rounded-xl bg-secondary/5 dark:bg-neutral-950/20 text-xs font-bold text-dark dark:text-white hover:text-primary transition">
+                            <i class="fa-solid fa-user-shield text-[10px]"></i> Admin Console
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Preferences (Appearance & Text Direction) -->
+                <div class="pt-4 border-t border-secondary dark:border-white/10 space-y-2.5">
+                    <p class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase tracking-widest pl-1 text-left">Preferences</p>
+                    
+                    <!-- Dark Mode Row -->
+                    <div class="flex justify-between items-center bg-secondary/10 dark:bg-white/5 p-3 rounded-xl border border-secondary dark:border-white/5">
+                        <span class="text-xs font-bold text-dark dark:text-white flex items-center gap-2"><i class="fa-solid fa-moon text-primary text-xs"></i> Dark Theme</span>
+                        <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm border border-secondary dark:border-white/10" title="Toggle Light/Dark Mode">
+                            <i class="fa-solid fa-moon dark:hidden text-xs"></i>
+                            <i class="fa-solid fa-sun hidden dark:block text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- LTR/RTL Row -->
+                    <div id="dirToggleRow" class="flex justify-between items-center bg-secondary/10 dark:bg-white/5 p-3 rounded-xl border border-secondary dark:border-white/5">
+                        <span class="text-xs font-bold text-dark dark:text-white flex items-center gap-2"><i class="fa-solid fa-left-right text-primary text-xs"></i> Page Direction</span>
+                        <button onclick="toggleDirection()" id="dirToggleBtnDrawer" class="w-9 h-9 rounded-lg bg-white dark:bg-neutral-800 hover:bg-primary/20 dark:hover:bg-white/20 transition flex items-center justify-center text-dark dark:text-white shadow-sm border border-secondary dark:border-white/10 font-black text-[10px]" title="Toggle Text Direction">
+                            LTR
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Bottom Drawer Footer (Auth buttons & CTAs) -->
+            <div class="p-6 border-t border-secondary dark:border-white/10 bg-secondary/10 dark:bg-neutral-900/50 flex flex-col gap-3 shrink-0">
+                <!-- Auth actions -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="login.html" class="block w-full text-center bg-white dark:bg-neutral-800 hover:bg-secondary/40 text-dark dark:text-white py-2.5 rounded-xl font-bold transition text-xs border border-secondary dark:border-white/10">Login</a>
+                    <a href="register.html" class="block w-full text-center bg-primary hover:bg-dark text-white py-2.5 rounded-xl font-bold shadow hover:shadow-primary/20 transition text-xs">Register</a>
+                </div>
+                
+                <!-- Bottom CTAs: WhatsApp + Phone/Booking -->
+                <div class="flex gap-2">
+                    <a href="https://wa.me/18005557297" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold shadow transition text-xs">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Dispatch
+                    </a>
+                    <a href="booking.html" class="flex-1 flex items-center justify-center bg-dark dark:bg-primary text-white py-3 rounded-xl font-bold shadow hover:bg-primary dark:hover:bg-dark transition text-xs uppercase tracking-wider">
+                        Book Dispatch
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backdrop Overlay (Smooth Transition & Blur) -->
+        <div id="drawerBackdrop" class="fixed inset-0 bg-dark/20 dark:bg-black/60 backdrop-blur-sm z-40 hidden transition-all duration-500 opacity-0"></div>
+
+        <!-- Embedded Script for Navbar Controls -->
+        <script>
+            (function() {
+                document.addEventListener('DOMContentLoaded', () => {
+                    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                    const closeMenuBtn = document.getElementById('closeMenuBtn');
+                    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+                    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+                    if (mobileMenuBtn && closeMenuBtn && mobileMenuDrawer && drawerBackdrop) {
+                        const openDrawer = () => {
+                            mobileMenuDrawer.classList.add('open');
+                            mobileMenuDrawer.classList.remove('translate-y-full', 'md:translate-x-full');
+                            mobileMenuDrawer.classList.add('translate-y-0', 'md:translate-x-0');
+                            drawerBackdrop.classList.remove('hidden');
+                            mobileMenuBtn.classList.add('active');
+                            document.body.style.overflow = 'hidden';
+                            setTimeout(() => {
+                                drawerBackdrop.classList.remove('opacity-0');
+                                drawerBackdrop.classList.add('opacity-100');
+                            }, 10);
+                        };
+
+                        const closeDrawer = () => {
+                            mobileMenuDrawer.classList.remove('open');
+                            mobileMenuDrawer.classList.remove('translate-y-0', 'md:translate-x-0');
+                            mobileMenuDrawer.classList.add('translate-y-full', 'md:translate-x-full');
+                            drawerBackdrop.classList.remove('opacity-100');
+                            drawerBackdrop.classList.add('opacity-0');
+                            mobileMenuBtn.classList.remove('active');
+                            document.body.style.overflow = '';
+                            setTimeout(() => {
+                                drawerBackdrop.classList.add('hidden');
+                            }, 500);
+                        };
+
+                        // Clear existing simple handlers by cloning elements
+                        const newBtn = mobileMenuBtn.cloneNode(true);
+                        mobileMenuBtn.parentNode.replaceChild(newBtn, mobileMenuBtn);
+                        newBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            if (mobileMenuDrawer.classList.contains('open')) {
+                                closeDrawer();
+                            } else {
+                                openDrawer();
+                            }
+                        });
+
+                        const newCloseBtn = closeMenuBtn.cloneNode(true);
+                        closeMenuBtn.parentNode.replaceChild(newCloseBtn, closeMenuBtn);
+                        newCloseBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            closeDrawer();
+                        });
+
+                        const newBackdrop = drawerBackdrop.cloneNode(true);
+                        drawerBackdrop.parentNode.replaceChild(newBackdrop, drawerBackdrop);
+                        newBackdrop.addEventListener('click', closeDrawer);
+
+                        // Automatically close mobile menu on transition to desktop view
+                        window.addEventListener('resize', () => {
+                            if (window.innerWidth >= 1280) {
+                                if (mobileMenuDrawer.classList.contains('open')) {
+                                    closeDrawer();
+                                }
+                            }
+                        });
+                    }
+
+                    // Accordion mobile dropdown toggles
+                    const toggles = document.querySelectorAll('.mobile-dropdown-toggle');
+                    toggles.forEach(toggle => {
+                        toggle.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const targetId = toggle.getAttribute('data-target');
+                            const submenu = document.getElementById(targetId);
+                            const icon = toggle.querySelector('.fa-chevron-down');
+                            
+                            if (submenu) {
+                                const isOpen = !submenu.classList.contains('hidden');
+                                if (isOpen) {
+                                    submenu.classList.add('hidden');
+                                    if (icon) icon.classList.remove('rotate-180');
+                                } else {
+                                    submenu.classList.remove('hidden');
+                                    if (icon) icon.classList.add('rotate-180');
+                                }
+                            }
+                        });
+                    });
+
+                    // Update LTR/RTL toggle in Drawer on change
+                    const syncDirToggleLabels = () => {
+                        const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+                        const drawerToggle = document.getElementById('dirToggleBtnDrawer');
+                        if (drawerToggle) {
+                            drawerToggle.innerText = currentDir.toUpperCase();
+                        }
+                    };
+                    
+                    syncDirToggleLabels();
+                    
+                    const observer = new MutationObserver(syncDirToggleLabels);
+
+                    // Dynamic Active Menu Link Highlighting
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+                    
+                    // 1. Highlight standard horizontal nav links
+                    const desktopLinks = document.querySelectorAll('nav a');
+                    desktopLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        if (href === currentPath) {
+                            if (link.closest('.absolute')) {
+                                // This is inside a dropdown (Home or Dashboard)
+                                link.classList.remove('text-dark', 'dark:text-white');
+                                link.classList.add('text-primary', 'font-bold');
+                                
+                                // Also highlight the parent trigger button of the dropdown
+                                const parentGroup = link.closest('.group');
+                                if (parentGroup) {
+                                    const triggerBtn = parentGroup.querySelector('button');
+                                    if (triggerBtn) {
+                                        triggerBtn.classList.remove('text-dark', 'dark:text-white');
+                                        triggerBtn.classList.add('text-primary', 'font-bold');
+                                    }
+                                }
+                            } else {
+                                // Standard top-level horizontal link
+                                link.classList.remove('text-dark', 'dark:text-white', 'hover:text-primary');
+                                link.classList.add('text-primary', 'font-bold');
+                            }
+                        }
+                    });
+
+                    // 2. Highlight mobile drawer vertical links
+                    const drawerLinks = document.querySelectorAll('#mobileMenuDrawer a');
+                    drawerLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        if (href === currentPath) {
+                            if (link.closest('#drawer-home-menu')) {
+                                // Inside a drawer dropdown (like Home sub-channels)
+                                link.classList.remove('text-dark/80', 'dark:text-white/80');
+                                link.classList.add('text-primary', 'font-bold');
+                                
+                                // Highlight the accordion trigger
+                                const accordionContainer = link.closest('.border');
+                                if (accordionContainer) {
+                                    const toggle = accordionContainer.querySelector('.mobile-dropdown-toggle');
+                                    if (toggle) {
+                                        toggle.classList.remove('text-dark', 'dark:text-white');
+                                        toggle.classList.add('text-primary');
+                                        
+                                        // Auto-expand the accordion in mobile drawer
+                                        const subMenu = document.getElementById(toggle.getAttribute('data-target'));
+                                        if (subMenu) subMenu.classList.remove('hidden');
+                                        const icon = toggle.querySelector('.fa-chevron-down');
+                                        if (icon) icon.classList.add('rotate-180');
+                                    }
+                                }
+                            } else {
+                                // Standard top-level drawer link
+                                if (!link.classList.contains('w-full') && !link.classList.contains('flex-1') && !link.href.includes('wa.me')) {
+                                    if (link.closest('.grid-cols-2')) {
+                                        // This is a dashboard link inside the 2-column grid
+                                        link.classList.remove('bg-secondary/5', 'dark:bg-neutral-950/20', 'text-dark', 'dark:text-white');
+                                        link.classList.add('border-primary/30', 'bg-primary/10', 'dark:bg-primary/5', 'text-primary');
+                                    } else {
+                                        // Standard top-level drawer link
+                                        link.className = "flex justify-between items-center px-4 py-3 border border-primary/30 rounded-2xl bg-primary/10 dark:bg-primary/5 text-sm font-bold text-primary hover:border-primary/30 transition";
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+                });
+            })();
+        </script>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- SECTION 1 - INTERACTIVE SPLIT CITY HUB MAP/DISPATCH HERO -->
+    <section class="relative pt-16 pb-24 lg:pt-24 lg:pb-36 overflow-hidden bg-gradient-to-br from-bg via-secondary/20 to-bg dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950 font-poppins">
+        <!-- Soft spotlights and decorative shapes -->
+        <div class="absolute top-10 left-10 w-96 h-96 bg-primary/10 rounded-full filter blur-[100px] pointer-events-none animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-accent/15 rounded-full filter blur-[90px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Side: Copy and Dispatch Live Status -->
+                <div class="lg:col-span-6 space-y-6 text-left">
+                    <span class="inline-flex items-center gap-2 bg-primary/15 border border-primary/20 text-primary dark:text-[#D4A373] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest font-poppins">
+                        <i class="fa-solid fa-signal text-[10px] animate-pulse"></i> Dispatch Center Live
+                    </span>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-dark dark:text-white leading-[1.12] tracking-tight font-poppins">
+                        Connect With Our <br />
+                        <span class="text-primary italic font-medium relative inline-block">Spa Rigs Dispatch<span class="absolute bottom-1.5 left-0 w-full h-[6px] bg-secondary/50 -z-10 rounded"></span></span>
+                    </h1>
+                    
+                    <p class="text-xs sm:text-sm text-dark/70 dark:text-neutral-350 leading-relaxed max-w-2xl font-nunito font-semibold">
+                        Have questions about our self-powered Sprinter vans, botanical treatments, or specific service coordinates? Reach out today &mdash; our mobile dispatch concierge is standing by to schedule premium pampering directly to your driveway.
+                    </p>
+
+                    <!-- Dispatch Fleet Status Banner -->
+                    <div class="inline-flex items-center gap-3 bg-emerald-500/10 dark:bg-emerald-500/5 border border-emerald-500/20 px-4 py-3 rounded-2xl w-full max-w-lg">
+                        <span class="w-3 h-3 bg-emerald-500 rounded-full animate-ping shrink-0"></span>
+                        <p class="text-[11px] sm:text-xs font-semibold text-emerald-600 dark:text-emerald-400 text-left leading-normal font-nunito">
+                            <strong>Fleet Update:</strong> All mobile Mercedes Sprinter rigs are active and operational today in Southern California. Same-day emergency booking available.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Dispatch Coordinator Card -->
+                    <div class="glass-card p-4 rounded-2xl border border-secondary dark:border-white/10 shadow-sm flex items-center gap-4 max-w-md">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden border border-primary/20 shrink-0">
+                            <img src="images/contact_img_1.jpg" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="text-left font-nunito">
+                            <h4 class="text-xs font-extrabold text-dark dark:text-white font-poppins">Clara Evans <span class="text-[9px] text-primary font-black uppercase ml-1">• Lead Dispatcher</span></h4>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <div class="flex gap-0.5 text-amber-500 text-[8px]">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[9px] text-dark/50 dark:text-white/40 font-bold">99.4% Rating</span>
+                            </div>
+                            <p class="text-[10px] text-dark/70 dark:text-white/60 mt-1 leading-snug">"Managing 4 active Sprinter units in West LA. Ask me anything in live chat!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Real-Time Dispatch Terminal logging console -->
+                <div class="lg:col-span-6 relative mt-8 lg:mt-0 font-poppins">
+                    <!-- Terminal-style glassmorphism container -->
+                    <div class="w-full max-w-lg mx-auto bg-neutral-900 border border-white/10 rounded-[2rem] shadow-2xl relative overflow-hidden text-left">
+                        <!-- Top Window Bar controls -->
+                        <div class="px-5 py-3.5 bg-neutral-950 border-b border-white/5 flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500 opacity-80"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 opacity-80"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500 opacity-80"></span>
+                                <span class="text-[10px] font-mono text-white/40 font-bold ml-2">pawspa-telemetry-console</span>
+                            </div>
+                            <span class="text-[9px] font-mono text-primary font-bold uppercase tracking-wider">LIVE REEDOUT</span>
+                        </div>
+
+                        <!-- Monospaced Terminal Output Area -->
+                        <div class="p-6 font-mono text-[11px] leading-relaxed text-emerald-400 space-y-3 min-h-[220px] bg-neutral-900/90 select-none">
+                            <div class="flex gap-2 text-white/40">
+                                <span>[12:41:10]</span>
+                                <span class="text-white font-semibold">RIG #01:</span>
+                                <span>Arrived at Malibu Beach coordinate for Bella's Spa bath.</span>
+                            </div>
+                            <div class="flex gap-2 text-white/40">
+                                <span>[12:35:42]</span>
+                                <span class="text-white font-semibold">RIG #02:</span>
+                                <span>Commencing Oatmeal mud wash for Teddy (Golden Retriever).</span>
+                            </div>
+                            <div class="flex gap-2 text-white/40">
+                                <span>[12:20:15]</span>
+                                <span class="text-white font-semibold">RIG #03:</span>
+                                <span>Finished precision cut for Oliver. Returning to Santa Monica.</span>
+                            </div>
+                            <div class="flex gap-2 text-white/40">
+                                <span>[12:05:01]</span>
+                                <span class="text-white font-semibold">HQ:</span>
+                                <span>Received booking intake coordinates for West Hollywood (Melrose).</span>
+                            </div>
+                            <div class="flex gap-2 text-primary font-extrabold animate-pulse">
+                                <span>[&gt;&gt;&gt;&gt;&gt;&gt;&gt;]</span>
+                                <span>FLEET GPS BEACON TELEMETRY: OPTIMAL CONDUIT</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom GPS Console Status Board -->
+                        <div class="px-6 py-4 bg-neutral-950 border-t border-white/5 flex justify-between items-center text-left font-mono text-[10px] font-bold text-white/50">
+                            <div>
+                                <span class="block text-primary uppercase text-[8px] font-black">Active Vans</span>
+                                <span class="text-[11px] text-white">4 / 4 Rigs Online</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-primary uppercase text-[8px] font-black">Dispatch Hub</span>
+                                <span class="text-[11px] text-white">Beverly Hills Base</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Curved abstract wave bottom transition -->
+        <div class="absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
+            <svg viewBox="0 0 1440 120" fill="none" class="w-full h-auto translate-y-[2px]" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,96L80,85.3C160,75,320,53,480,58.7C640,64,800,96,960,96C1120,96,1280,64,1360,48L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="currentColor" class="text-white dark:text-neutral-900"></path>
+            </svg>
+        </div>
+</section>
+
+<!-- SECTION 2 - INTERACTIVE CONTACT CARDS -->
+    <section class="relative py-24 bg-white dark:bg-neutral-900 overflow-hidden font-poppins">
+        <!-- Floating decorative elements -->
+        <div class="absolute top-10 left-1/3 w-80 h-80 bg-secondary/20 rounded-full filter blur-[80px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-accent/20 rounded-full filter blur-[90px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <!-- Top Heading Section -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-secondary/40 dark:bg-neutral-800 px-3.5 py-1.5 rounded-full inline-block">Direct Portals</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-dark dark:text-white tracking-tight">Dedicated Dispatch Hotlines</h2>
+                <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-nunito font-semibold leading-relaxed">
+                    Select your preferred connection portal to reach our local Mercedes Sprinter dispatch fleet, reservation deck, or grooming specialists immediately.
+                </p>
+            </div>
+
+            <!-- Bento Grid Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-nunito">
+                <!-- 1. Phone Support -->
+                <div class="glass-card hover:bg-white dark:hover:bg-neutral-800 p-8 rounded-[2rem] border border-secondary dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div class="space-y-4 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-extrabold text-base text-dark dark:text-white">Direct Phone Support</h3>
+                            <p class="text-[11px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-1">Concierge Line</p>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 font-medium">Talk directly to our operations team regarding booking schedule modifications.</p>
+                        <p class="text-sm font-bold text-dark dark:text-white mt-3">(800) 555-PAWS</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-secondary/40 dark:border-white/5 pt-4">
+                        <span class="text-[10px] font-bold text-dark/40 dark:text-white/40">Available 7AM - 9PM</span>
+                        <a href="tel:8005557297" class="px-4 py-2 bg-primary/10 group-hover:bg-primary text-primary group-hover:text-white rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-colors">Direct Dial</a>
+                    </div>
+                </div>
+
+                <!-- 2. WhatsApp Assistance -->
+                <div class="glass-card hover:bg-white dark:hover:bg-neutral-800 p-8 rounded-[2rem] border border-secondary dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div class="space-y-4 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-green-500/10 text-green-500 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-extrabold text-base text-dark dark:text-white">WhatsApp Assistance</h3>
+                            <p class="text-[11px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-1">Text Coordinates</p>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 font-medium">Text photos of your pet, address details, or check live route coordinates.</p>
+                        <p class="text-sm font-bold text-dark dark:text-white mt-3">+1 (310) 555-0199</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-secondary/40 dark:border-white/5 pt-4">
+                        <span class="text-[10px] font-bold text-dark/40 dark:text-white/40">Instant reply slot</span>
+                        <a href="https://wa.me/13105550199" target="_blank" class="px-4 py-2 bg-green-500/10 group-hover:bg-green-500 text-green-500 group-hover:text-white rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-colors">WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- 3. Email Support -->
+                <div class="glass-card hover:bg-white dark:hover:bg-neutral-800 p-8 rounded-[2rem] border border-secondary dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div class="space-y-4 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-accent/20 text-dark dark:text-[#CCD5AE] flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-extrabold text-base text-dark dark:text-white">Email Support Desk</h3>
+                            <p class="text-[11px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-1">Written Inquiries</p>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 font-medium">Send detailed custom inquiries, corporate bookings, or special care records.</p>
+                        <p class="text-sm font-bold text-dark dark:text-white mt-3">support@pawspa.com</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-secondary/40 dark:border-white/5 pt-4">
+                        <span class="text-[10px] font-bold text-dark/40 dark:text-white/40">Under 1 hour reply</span>
+                        <a href="mailto:support@pawspa.com" class="px-4 py-2 bg-primary/10 group-hover:bg-primary text-primary group-hover:text-white rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-colors">Send Email</a>
+                    </div>
+                </div>
+
+                <!-- 4. Emergency Grooming Line -->
+                <div class="glass-card hover:bg-white dark:hover:bg-neutral-800 p-8 rounded-[2rem] border border-secondary dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between group md:col-span-1">
+                    <div class="space-y-4 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-extrabold text-base text-dark dark:text-white">Emergency Dispatch Line</h3>
+                            <p class="text-[11px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-1">Priority Booking</p>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 font-medium">Reserved exclusively for pets needing urgent flea bath therapy, mat removal, or same-day dispatches.</p>
+                        <p class="text-sm font-bold text-red-500 mt-3">(800) 555-EMER</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-secondary/40 dark:border-white/5 pt-4">
+                        <span class="text-[10px] font-bold text-red-500/60">24/7 Priority Desk</span>
+                        <a href="tel:8005553637" class="px-4 py-2 bg-red-500/10 group-hover:bg-red-500 text-red-500 group-hover:text-white rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-colors">Call Hotline</a>
+                    </div>
+                </div>
+
+                <!-- 5. Live Chat -->
+                <div class="glass-card hover:bg-white dark:hover:bg-neutral-800 p-8 rounded-[2rem] border border-secondary dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div class="space-y-4 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-comments text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-extrabold text-base text-dark dark:text-white">Live Concierge Chat</h3>
+                            <p class="text-[11px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-1">Instant Web Messaging</p>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 font-medium">Interactive live chat dashboard. Communicate directly with a dispatch agent in real time.</p>
+                        <p class="text-sm font-bold text-dark dark:text-white mt-3">Ready Online</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-secondary/40 dark:border-white/5 pt-4">
+                        <span class="text-[10px] font-bold text-green-500 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping"></span> Dispatch Live</span>
+                        <button onclick="toggleMockChat()" class="px-4 py-2 bg-blue-500/10 group-hover:bg-blue-500 text-blue-500 group-hover:text-white rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-colors">Start Chat</button>
+                    </div>
+                </div>
+
+                <!-- 6. Appointment Desk -->
+                <div class="glass-card hover:bg-white dark:hover:bg-neutral-800 p-8 rounded-[2rem] border border-secondary dark:border-white/10 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div class="space-y-4 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-van-shuttle text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-extrabold text-base text-dark dark:text-white">Driveway Booking Desk</h3>
+                            <p class="text-[11px] text-dark/50 dark:text-white/40 uppercase font-black tracking-widest mt-1">Automated Portal</p>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 font-medium">Access our premium visual calendar to reserve packages and check vehicle clearances.</p>
+                        <p class="text-sm font-bold text-dark dark:text-white mt-3">Secure Intake</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-secondary/40 dark:border-white/5 pt-4">
+                        <span class="text-[10px] font-bold text-dark/40 dark:text-white/40">Real-time scheduling</span>
+                        <a href="booking.html" class="px-4 py-2 bg-amber-500/10 group-hover:bg-amber-500 text-amber-500 group-hover:text-white rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-colors">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 — LUXURY CONTACT FORM EXPERIENCE -->
+    <section class="relative py-24 bg-gradient-to-br from-[#FEFAE0] via-[#FAEDCD]/30 to-[#FEFAE0] dark:from-neutral-950 dark:via-neutral-900 dark:to-[#121210] overflow-hidden font-poppins">
+        <!-- Spotlight blobs -->
+        <div class="absolute top-1/4 right-0 w-80 h-80 bg-primary/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-0 w-80 h-80 bg-accent/15 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Side text composition -->
+                <div class="lg:col-span-5 space-y-6 text-left font-nunito">
+                    <span class="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 text-dark dark:text-[#CCD5AE] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-spa text-xs"></i> Connect Locally
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-poppins text-dark dark:text-white leading-tight">
+                        Tell Us How We Can <br />
+                        <span class="text-primary">Help Your Pet</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-semibold leading-relaxed">
+                        Fill out our premium inquiry form to share details about your pet’s specific care requests, behavior patterns, and preferred driveway coordinates. Our dispatch coordinators will verify van availability and reach out with a curated care plan immediately.
+                    </p>
+
+                    <!-- Decorative quotes card -->
+                    <div class="glass-card p-6 rounded-2xl border border-secondary dark:border-white/10 shadow-lg text-left relative mt-6">
+                        <span class="absolute top-4 right-6 text-primary/15 text-5xl font-serif">“</span>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-full bg-accent/20 text-dark overflow-hidden shrink-0">
+                                <img src="images/contact_img_2.jpg" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Emily Reynolds</h4>
+                                <div class="flex gap-0.5 text-amber-500 text-[10px]">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-dark/70 dark:text-white/60 italic font-semibold leading-normal">
+                            "My Golden Retriever absolutely loved the Luxury Lavender Mud Bath. PawSpa’s coordinates tracking and custom scheduling support are flawless!"
+                        </p>
+                    </div>
+
+                    <!-- Small rating details -->
+                    <div class="flex items-center gap-4 pt-4">
+                        <div class="flex -space-x-2">
+                            <img src="images/contact_img_3.jpg" class="w-8 h-8 rounded-full border border-white dark:border-neutral-900 object-cover" />
+                            <img src="images/contact_img_4.jpg" class="w-8 h-8 rounded-full border border-white dark:border-neutral-900 object-cover" />
+                            <img src="images/contact_img_5.jpg" class="w-8 h-8 rounded-full border border-white dark:border-neutral-900 object-cover" />
+                        </div>
+                        <div class="text-[10px] text-dark/60 dark:text-white/40 uppercase tracking-widest font-black font-poppins text-left">
+                            Rated 5/5 by <span class="text-primary font-black">2,400+ clients</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Glassmorphism Form Card -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card p-8 sm:p-10 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-2xl relative overflow-hidden text-left font-nunito">
+                        <h3 class="font-poppins font-extrabold text-xl text-dark dark:text-white mb-6">Driveway Inquiry Intake</h3>
+                        
+                        <form onsubmit="handleInquirySubmit(event)" class="space-y-4 text-xs font-semibold text-dark dark:text-white">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="block pl-1 text-[11px] uppercase tracking-wider text-dark/60 dark:text-white/40">Full Name *</label>
+                                    <input type="text" id="form-name" required placeholder="Sarah Jenkins" class="w-full bg-white/70 dark:bg-neutral-900 border border-secondary dark:border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300 font-semibold" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block pl-1 text-[11px] uppercase tracking-wider text-dark/60 dark:text-white/40">Email Address *</label>
+                                    <input type="email" id="form-email" required placeholder="sarah@example.com" class="w-full bg-white/70 dark:bg-neutral-900 border border-secondary dark:border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300 font-semibold" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="block pl-1 text-[11px] uppercase tracking-wider text-dark/60 dark:text-white/40">Phone Number *</label>
+                                    <input type="tel" id="form-phone" required placeholder="(310) 555-0188" class="w-full bg-white/70 dark:bg-neutral-900 border border-secondary dark:border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300 font-semibold" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block pl-1 text-[11px] uppercase tracking-wider text-dark/60 dark:text-white/40">Pet Name *</label>
+                                    <input type="text" id="form-petname" required placeholder="Teddy" class="w-full bg-white/70 dark:bg-neutral-900 border border-secondary dark:border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300 font-semibold" />
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block pl-1 text-[11px] uppercase tracking-wider text-dark/60 dark:text-white/40">Preferred Grooming Spa Service *</label>
+                                <select id="form-service" required class="w-full bg-white/70 dark:bg-neutral-900 border border-secondary dark:border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300 font-semibold text-dark/80 dark:text-white/80">
+                                    <option value="Signature Pamper & Style">Signature Pamper & Style (Full Styling)</option>
+                                    <option value="Essential Hydrobath Spa">Essential Hydrobath Spa (Wash & Deshed)</option>
+                                    <option value="Lavish Mud Therapy">Lavish Mud Therapy (Skin Conditioning)</option>
+                                    <option value="Premium Claw & Paw Care">Premium Claw & Paw Care (Filing & Balms)</option>
+                                    <option value="Custom Luxury Package">Custom Multi-Pet Luxury Package</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block pl-1 text-[11px] uppercase tracking-wider text-dark/60 dark:text-white/40">Grooming Request Details & Address *</label>
+                                <textarea id="form-message" required placeholder="Tell us about Teddy's size, breed, sensitivity, and driveway parking clearances..." class="w-full h-28 bg-white/70 dark:bg-neutral-900 border border-secondary dark:border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-300 font-semibold resize-none"></textarea>
+                            </div>
+
+                            <!-- Consent checkbox -->
+                            <div class="flex items-start gap-2.5 pt-2">
+                                <input type="checkbox" required id="form-consent" class="mt-0.5 w-4 h-4 rounded border-secondary text-primary focus:ring-primary focus:ring-2" />
+                                <label for="form-consent" class="text-[10px] sm:text-xs text-dark/60 dark:text-white/40 leading-normal text-left font-medium">
+                                    I agree to the PawSpa Mobile Terms of Service & Privacy Policy and authorize dispatch pings to my provided contact coordinates.
+                                </label>
+                            </div>
+
+                            <!-- Form Action -->
+                            <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-secondary/40 dark:border-white/5">
+                                <div class="flex items-center gap-1.5 text-[10px] sm:text-xs text-dark/50 dark:text-white/40 uppercase tracking-widest font-black font-poppins">
+                                    <i class="fa-solid fa-clock-rotate-left text-primary text-sm animate-pulse"></i> Estimated Response: 12 minutes
+                                </div>
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-dark text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-lg hover:shadow-primary/20 transition-all duration-300 font-poppins">
+                                    Submit General Inquiry
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 — SERVICE AREA & LIVE MAP EXPERIENCE -->
+    <section class="relative py-24 bg-white dark:bg-neutral-950 overflow-hidden font-poppins">
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <!-- Top Header Content -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-secondary/40 dark:bg-neutral-800 px-3.5 py-1.5 rounded-full inline-block">Active Dispatch Map</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-dark dark:text-white tracking-tight">Active Mobile Spa Routes</h2>
+                <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-nunito font-semibold leading-relaxed">
+                    PawSpa’s state-of-the-art Mercedes Sprinter vans travel across premium residential coordinates every day. View our real-time boundaries.
+                </p>
+            </div>
+
+            <!-- Immersive Map Split Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch font-nunito">
+                <!-- Interactive Leaflet Map Container -->
+                <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border border-secondary dark:border-white/10 shadow-2xl min-h-[450px] lg:min-h-0 flex flex-col justify-between">
+                    <div id="leafletMap" class="absolute inset-0 z-10"></div>
+                    
+                    <!-- Top Float Live Indicators Overlay -->
+                    <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap justify-between items-center gap-2 pointer-events-none">
+                        <span class="bg-white/95 dark:bg-neutral-900/95 backdrop-blur px-3 py-1.5 rounded-xl border border-secondary dark:border-white/10 text-[10px] font-black uppercase tracking-wider text-dark dark:text-white flex items-center gap-1.5 shadow">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> Live Coordinates
+                        </span>
+                        <span class="bg-white/95 dark:bg-neutral-900/95 backdrop-blur px-3 py-1.5 rounded-xl border border-secondary dark:border-white/10 text-[10px] font-black uppercase tracking-wider text-dark dark:text-white flex items-center gap-1 shadow">
+                            Map Area: Beverly Hills, CA
+                        </span>
+                    </div>
+
+                    <!-- Bottom Right Map Control panel -->
+                    <div class="absolute bottom-4 left-4 right-4 z-20 bg-white/95 dark:bg-neutral-900/95 backdrop-blur p-4 rounded-2xl border border-secondary dark:border-white/10 shadow-lg text-left">
+                        <div class="flex justify-between items-center gap-4">
+                            <div>
+                                <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Concierge Dispatch Route Finder</h4>
+                                <p class="text-[10px] text-dark/60 dark:text-white/40">Select a zone in the sidebar to simulate travel time.</p>
+                            </div>
+                            <span class="bg-primary/20 text-primary text-[10px] font-black px-2.5 py-1 rounded-full uppercase shrink-0">Ozone Solar Fleet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Service Area Right Cards -->
+                <div class="lg:col-span-4 flex flex-col gap-4 text-left">
+                    <div class="glass-card p-5 rounded-2xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between cursor-pointer hover:bg-white dark:hover:bg-neutral-800 hover:shadow-md transition-all group" onclick="focusMapZone(34.0736, -118.4004, 'Beverly Hills')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-pin text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Beverly Hills & Bel-Air</h4>
+                                <p class="text-[10px] text-dark/50 dark:text-white/40 font-medium">Van #01 & #03 Active</p>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-dark/70 dark:text-white/60 mt-2">Active daily coordinates. Self-powered solar Sprinter van stationed at Sunset Corridor.</p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between cursor-pointer hover:bg-white dark:hover:bg-neutral-800 hover:shadow-md transition-all group" onclick="focusMapZone(34.0900, -118.3617, 'West Hollywood')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-accent/20 text-dark flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-pin text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">West Hollywood & Melrose</h4>
+                                <p class="text-[10px] text-dark/50 dark:text-white/40 font-medium">Van #02 Active</p>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-dark/70 dark:text-white/60 mt-2">Weekly driveway reservations. Serving high clearance garage coordinates the best.</p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between cursor-pointer hover:bg-white dark:hover:bg-neutral-800 hover:shadow-md transition-all group" onclick="focusMapZone(34.0194, -118.4912, 'Santa Monica')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-pin text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Santa Monica & Brentwood</h4>
+                                <p class="text-[10px] text-dark/50 dark:text-white/40 font-medium">Van #04 Active</p>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-dark/70 dark:text-white/60 mt-2">Oceanfront & parkside reservations. Fully-stocked fleet stationed local coordinates.</p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between cursor-pointer hover:bg-white dark:hover:bg-neutral-800 hover:shadow-md transition-all group" onclick="focusMapZone(34.0522, -118.2437, 'Downtown LA')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-pin text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Downtown High-Rise Areas</h4>
+                                <p class="text-[10px] text-dark/50 dark:text-white/40 font-medium">Van #01 Stationed</p>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-dark/70 dark:text-white/60 mt-2">Serving luxury apartments with designated parking docks. Pre-arranged HOA clearance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Coverage statistics -->
+            <div class="pt-10 mt-10 border-t border-secondary/40 dark:border-white/5 grid grid-cols-2 md:grid-cols-4 gap-6 font-nunito">
+                <div class="text-center bg-bg/20 dark:bg-neutral-900 p-4 rounded-2xl border border-secondary/60 dark:border-white/5">
+                    <span class="text-2xl font-black text-primary">18 Miles</span>
+                    <h5 class="text-[10px] uppercase font-black text-dark/50 dark:text-white/40 mt-1">Service Radius</h5>
+                </div>
+                <div class="text-center bg-bg/20 dark:bg-neutral-900 p-4 rounded-2xl border border-secondary/60 dark:border-white/5">
+                    <span class="text-2xl font-black text-primary">Same-Day</span>
+                    <h5 class="text-[10px] uppercase font-black text-dark/50 dark:text-white/40 mt-1">Priority Booking</h5>
+                </div>
+                <div class="text-center bg-bg/20 dark:bg-neutral-900 p-4 rounded-2xl border border-secondary/60 dark:border-white/5">
+                    <span class="text-2xl font-black text-primary">10.5 ft</span>
+                    <h5 class="text-[10px] uppercase font-black text-dark/50 dark:text-white/40 mt-1">Van Height Clearance</h5>
+                </div>
+                <div class="text-center bg-bg/20 dark:bg-neutral-900 p-4 rounded-2xl border border-secondary/60 dark:border-white/5">
+                    <span class="text-2xl font-black text-primary">100% On-Board</span>
+                    <h5 class="text-[10px] uppercase font-black text-dark/50 dark:text-white/40 mt-1">Clean Power & Water</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 — CUSTOMER SUPPORT & FAQ EXPERIENCE -->
+    <section class="relative py-24 bg-gradient-to-br from-[#FEFAE0] via-[#FAEDCD]/30 to-[#FEFAE0] dark:from-[#121210] dark:via-neutral-900 dark:to-[#121210] overflow-hidden font-poppins">
+        <!-- Floating shapes -->
+        <div class="absolute top-1/3 left-10 w-72 h-72 bg-accent/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <!-- Header section -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-secondary/40 dark:bg-neutral-800 px-3.5 py-1.5 rounded-full inline-block">FAQs & Support</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-dark dark:text-white tracking-tight">Dispatch Knowledge Base</h2>
+                <p class="text-xs sm:text-sm text-dark/70 dark:text-white/60 font-nunito font-semibold leading-relaxed">
+                    Browse common answers regarding vehicle clearances, reservation coordinates, power utilities, and same-day priority dispatches.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 font-nunito">
+                <!-- Left side accordion cards -->
+                <div class="lg:col-span-7 space-y-4 text-left">
+                    
+                    <!-- FAQ Question 1 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(1)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">How quickly do you respond to driveway coordination inquiries?</span>
+                            <span id="faqIcon-1" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                Our automated mobile dispatch center processes online coordinate inquiries immediately. General pings receive standard email or text coordination slot updates in less than 12 minutes on average.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 2 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(2)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">Do you offer emergency mobile grooming services?</span>
+                            <span id="faqIcon-2" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                Yes. We have dedicated same-day priority dispatch blocks reserved for pets needing urgent flea bath therapy, mat removal, or other immediate care coordinates. Reach out via our Priority Dispatch line.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 3 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(3)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">Can I track the grooming van’s live route coordinate coordinates?</span>
+                            <span id="faqIcon-3" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                Yes! Once your mobile grooming appointment is verified, our dispatch deck triggers a live GPS Sprinter link. You can track our real-time coordinates directly from your phone.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 4 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(4)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">Do you groom large breeds in the mobile Mercedes Sprinter vans?</span>
+                            <span id="faqIcon-4" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-4" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                Absolutely. Our high-clearance Mercedes Sprinter vans are equipped with heavy-duty electric grooming tables and deep luxury hydrobaths capable of serving breeds weighing up to 130 lbs comfortably.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 5 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(5)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">Are your grooming products and clean water supplies pet-safe?</span>
+                            <span id="faqIcon-5" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-5" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                Yes. We use premium, organic, biodegradable, and hypoallergenic styling products. Our vans have clean onboard freshwater tanks and carbon-filtration systems to ensure absolute safety.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 6 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(6)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">What are the driveway size requirements for the grooming vans?</span>
+                            <span id="faqIcon-6" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-6" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                Our custom Mercedes Sprinter vans require a clearance height of 10.5 feet and a flat, level driveway or street parking space of approximately two car lengths. We do not require hookups to your electricity or water.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 7 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(7)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">Is there a surcharge for high-congestion or high-rise areas?</span>
+                            <span id="faqIcon-7" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-7" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                No, we serve all designated residential zones within our 18-mile radius without additional traffic surcharges. However, high-rise or apartment coordinates must have pre-arranged HOA parking clearances.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Question 8 -->
+                    <div class="glass-card rounded-2xl border border-secondary dark:border-white/10 shadow-sm overflow-hidden transition-all duration-300">
+                        <button onclick="toggleFaqAccordion(8)" class="w-full px-6 py-5 flex justify-between items-center gap-4 text-dark dark:text-white hover:bg-secondary/15 dark:hover:bg-neutral-800/50 transition-colors">
+                            <span class="font-poppins font-extrabold text-sm sm:text-base">What is your cancellation or rescheduling policy?</span>
+                            <span id="faqIcon-8" class="text-primary text-xs shrink-0 transition-transform duration-300"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div id="faqContent-8" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 pt-2 text-xs sm:text-sm text-dark/70 dark:text-white/60 leading-relaxed font-medium border-t border-secondary/20 dark:border-white/5">
+                                We require at least 24 hours notice for any cancellations or schedule modifications. This allows our dispatch team to re-optimize coordinates and offer the slot to another pet on our waitlist.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right side support console card -->
+                <div class="lg:col-span-5 relative mt-6 lg:mt-0 text-left font-nunito">
+                    <div class="glass-card p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-2xl space-y-6 relative overflow-hidden">
+                        
+                        <!-- Visual Image Card -->
+                        <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-secondary dark:border-white/10 shadow shadow-inner">
+                            <img src="images/contact_img_6.jpg" class="w-full h-full object-cover" />
+                        </div>
+
+                        <!-- Live Dispatch Console Status -->
+                        <div class="flex justify-between items-center p-4 bg-white/70 dark:bg-neutral-900/70 border border-secondary dark:border-white/15 rounded-2xl">
+                            <div class="flex items-center gap-3">
+                                <span class="relative flex h-3 w-3 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-dark dark:text-white font-poppins">Grooming Dispatch Console</h4>
+                                    <p class="text-[10px] text-dark/60 dark:text-white/40">ONLINE & READY</p>
+                                </div>
+                            </div>
+                            <span class="text-[9px] font-black bg-primary/20 text-primary px-2 py-0.5 rounded-full uppercase">Verified</span>
+                        </div>
+
+                        <!-- Review Snippets -->
+                        <div class="border-t border-secondary/40 dark:border-white/5 pt-4">
+                            <div class="flex items-center gap-1 text-amber-500 text-xs mb-1.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-xs text-dark/70 dark:text-white/60 italic font-semibold leading-normal">
+                                "The dispatch agent coordinated gate clearances for my community ahead of arrival. Absolute 5-star operations support!"
+                            </p>
+                            <h5 class="text-[10px] font-bold text-dark/40 dark:text-white/40 uppercase mt-2">— Mark T., Bel-Air</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini CTA Banner -->
+            <div class="mt-16 bg-white/60 dark:bg-neutral-900/60 backdrop-blur border border-secondary dark:border-white/10 p-8 rounded-[2.2rem] shadow-lg flex flex-col md:flex-row justify-between items-center gap-6 text-left">
+                <div class="space-y-1.5">
+                    <h3 class="font-poppins font-extrabold text-lg text-dark dark:text-white">Need Immediate Service Clearance?</h3>
+                    <p class="text-xs text-dark/70 dark:text-white/60 font-semibold leading-relaxed max-w-xl">
+                        Skip standard email inquiries. Tap our direct call or message portals below to establish priority same-day route coordinates.
+                    </p>
+                </div>
+                <div class="flex gap-3 shrink-0">
+                    <a href="tel:8005557297" class="px-6 py-3 bg-primary hover:bg-dark text-white rounded-xl font-bold text-xs uppercase tracking-wider transition duration-300 shadow">Call Now</a>
+                    <a href="https://wa.me/13105550199" target="_blank" class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition duration-300 shadow">WhatsApp Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6 — PREMIUM FINAL CTA & SOCIAL EXPERIENCE -->
+    <section class="relative py-24 bg-dark text-white text-center overflow-hidden font-poppins">
+        <!-- Luxury dog image background and dark overlays -->
+        <div class="absolute inset-0 z-0">
+            <img src="images/contact_img_7.jpg" class="w-full h-full object-cover opacity-15" />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/95 to-dark/90"></div>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10 space-y-12">
+            <!-- Top Heading -->
+            <div class="space-y-4 max-w-3xl mx-auto text-center">
+                <span class="text-secondary font-bold text-xs uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full inline-block">Join Our Premium Community</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-secondary tracking-tight">Your Pet Deserves The Best <br /> Grooming Experience</h2>
+                <p class="text-xs sm:text-sm text-white/80 font-nunito font-semibold max-w-2xl mx-auto leading-relaxed">
+                    Check out our interactive social community coordinates. Connect with pet lovers who trust PawSpa for luxury mobile dog grooming and stress-free driveway spa treatments.
+                </p>
+            </div>
+
+            <!-- Social Floating Grid Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 font-nunito max-w-5xl mx-auto">
+                
+                <!-- Instagram Card -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.03] flex flex-col justify-between items-center group cursor-pointer" onclick="window.open('https://instagram.com','_blank')">
+                    <div class="text-3xl text-pink-500 group-hover:scale-110 transition-transform"><i class="fa-brands fa-instagram"></i></div>
+                    <div class="mt-4">
+                        <h4 class="font-poppins font-bold text-xs">Instagram</h4>
+                        <p class="text-[10px] text-white/40 uppercase font-black tracking-wider mt-1">45k Followers</p>
+                    </div>
+                    <span class="mt-3 text-[9px] font-bold text-secondary uppercase tracking-widest">Follow</span>
+                </div>
+
+                <!-- Facebook Card -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.03] flex flex-col justify-between items-center group cursor-pointer" onclick="window.open('https://facebook.com','_blank')">
+                    <div class="text-3xl text-blue-500 group-hover:scale-110 transition-transform"><i class="fa-brands fa-facebook"></i></div>
+                    <div class="mt-4">
+                        <h4 class="font-poppins font-bold text-xs">Facebook</h4>
+                        <p class="text-[10px] text-white/40 uppercase font-black tracking-wider mt-1">12k Members</p>
+                    </div>
+                    <span class="mt-3 text-[9px] font-bold text-secondary uppercase tracking-widest">Follow</span>
+                </div>
+
+                <!-- TikTok Card -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.03] flex flex-col justify-between items-center group cursor-pointer" onclick="window.open('https://tiktok.com','_blank')">
+                    <div class="text-3xl text-sky-400 group-hover:scale-110 transition-transform"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="mt-4">
+                        <h4 class="font-poppins font-bold text-xs">TikTok</h4>
+                        <p class="text-[10px] text-white/40 uppercase font-black tracking-wider mt-1">80k Views</p>
+                    </div>
+                    <span class="mt-3 text-[9px] font-bold text-secondary uppercase tracking-widest">Follow</span>
+                </div>
+
+                <!-- YouTube Card -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.03] flex flex-col justify-between items-center group cursor-pointer" onclick="window.open('https://youtube.com','_blank')">
+                    <div class="text-3xl text-red-500 group-hover:scale-110 transition-transform"><i class="fa-brands fa-youtube"></i></div>
+                    <div class="mt-4">
+                        <h4 class="font-poppins font-bold text-xs">YouTube</h4>
+                        <p class="text-[10px] text-white/40 uppercase font-black tracking-wider mt-1">5M Views</p>
+                    </div>
+                    <span class="mt-3 text-[9px] font-bold text-secondary uppercase tracking-widest">Follow</span>
+                </div>
+
+                <!-- WhatsApp Card -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.03] flex flex-col justify-between items-center group cursor-pointer col-span-2 md:col-span-1" onclick="window.open('https://wa.me/13105550199','_blank')">
+                    <div class="text-3xl text-green-500 group-hover:scale-110 transition-transform"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="mt-4">
+                        <h4 class="font-poppins font-bold text-xs">WhatsApp</h4>
+                        <p class="text-[10px] text-white/40 uppercase font-black tracking-wider mt-1">Support Desk</p>
+                    </div>
+                    <span class="mt-3 text-[9px] font-bold text-secondary uppercase tracking-widest">Connect</span>
+                </div>
+
+            </div>
+
+            <!-- Large Premium CTA Banner -->
+            <div class="bg-gradient-to-r from-primary/30 to-[#FAEDCD]/20 border border-white/10 p-8 sm:p-12 rounded-[2.8rem] max-w-4xl mx-auto shadow-2xl relative overflow-hidden space-y-6">
+                <!-- Decorative glowing sphere -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full filter blur-[50px] pointer-events-none"></div>
+
+                <div class="space-y-3">
+                    <h3 class="font-poppins font-extrabold text-xl sm:text-3xl text-white">Book A Luxury Grooming Session Today</h3>
+                    <p class="text-xs sm:text-sm text-white/70 max-w-2xl mx-auto leading-relaxed">
+                        Ready to skip coordination emails and establish priority spa dispatches? Launch our smart calendar dashboard and secure your slot today.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <a href="booking.html" class="px-8 py-3.5 bg-primary hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-sm"></i> Schedule Appointment
+                    </a>
+                    <a href="tel:8005557297" class="px-8 py-3.5 bg-white/10 hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider border border-white/20 transition-all duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-sm text-primary"></i> Talk To Groomers
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Slate-Green Footer -->
+    <footer class="bg-dark text-white pt-16 pb-10 border-t border-white/10 font-poppins relative z-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12 text-center md:text-left">
+                <!-- 1. Company Info -->
+                <div class="lg:col-span-2 flex flex-col items-center md:items-start">
+                    <a href="index.html" class="flex items-center gap-2.5 mb-4 justify-center md:justify-start group shrink-0">
+                        <div class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:bg-dark transition-all duration-300">
+                            <i class="fa-solid fa-paw text-base"></i>
+                            <i class="fa-solid fa-van-shuttle text-[9px] -ml-1 mt-2.5"></i>
+                        </div>
+                        <span class="font-serif font-bold text-2xl tracking-wide text-white">PawSpa</span>
+                    </a>
+                    <p class="text-white/70 mb-5 text-xs sm:text-sm leading-relaxed font-semibold max-w-sm">The premium luxury mobile pet spa bringing the 5-star cage-free salon experience directly to your driveway coordinates.</p>
+                    <!-- Social Media Icons -->
+                    <div class="flex space-x-3 justify-center md:justify-start">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Facebook"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary hover:scale-105 transition-all duration-300" title="Twitter"><i class="fa-brands fa-twitter text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Quick Links -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Quick Links</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-semibold">
+                        <li><a href="index.html" class="hover:text-primary transition-all duration-300">Home</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-all duration-300">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Spa Services</a></li>
+                        <li><a href="packages.html" class="hover:text-primary transition-all duration-300">Grooming Packages</a></li>
+                        <li><a href="booking.html" class="hover:text-primary transition-all duration-300">Book Driveway</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Spa Care -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Spa Care</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-white/70 font-semibold">
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Precision Cuts</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Ozone Baths</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Dermal Wellness</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Nail & Paw Care</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-all duration-300">Spa Extras</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Contact & Newsletter -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-bold mb-4 text-primary uppercase tracking-wider text-xs">Contact Dispatch</h4>
+                    <p class="text-xs sm:text-sm text-white/70 mb-2 font-semibold"><i class="fa-solid fa-phone mr-1.5 text-primary"></i> (800) 555-PAWS</p>
+                    <p class="text-xs sm:text-sm text-white/70 mb-5 font-semibold"><i class="fa-solid fa-envelope mr-1.5 text-primary"></i> support@pawspa.com</p>
+                    
+                    <h4 class="font-bold mb-3 text-primary uppercase tracking-wider text-[10px]">Newsletter</h4>
+                    <div class="flex w-full max-w-xs justify-center md:justify-start">
+                        <input type="email" placeholder="Email Address" class="w-full bg-white/10 border-none rounded-l-xl px-3.5 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white/20 transition-all">
+                        <button class="bg-primary px-3.5 py-2 rounded-r-xl hover:bg-white hover:text-dark transition-all duration-300" title="Subscribe"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer Links -->
+            <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] sm:text-xs text-white/50 font-medium text-center md:text-left">
+                <p>&copy; 2026 PawSpa Mobile Grooming. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Premium Mock Live Chat Dialog Modal (For Wow-factor UX!) -->
+    <div id="mockChatPanel" class="fixed bottom-6 right-6 w-[360px] max-w-[calc(100vw-32px)] bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-secondary dark:border-white/10 rounded-2xl shadow-2xl z-50 flex flex-col hidden transform scale-95 origin-bottom-right transition-all duration-300 font-nunito text-left">
+        <div class="p-4 bg-primary text-white rounded-t-2xl flex justify-between items-center font-poppins">
+            <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-green-400 animate-ping"></div>
+                <div>
+                    <h4 class="text-xs font-bold">Concierge Chat Desk</h4>
+                    <p class="text-[9px] opacity-75">Replies under 60 seconds</p>
+                </div>
+            </div>
+            <button onclick="toggleMockChat()" class="text-white hover:opacity-80 text-xl transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="mockChatBody" class="flex-grow p-4 space-y-3 h-64 overflow-y-auto text-xs bg-bg/20 dark:bg-neutral-900/30">
+            <div class="flex gap-2">
+                <div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0"><i class="fa-solid fa-paw text-[10px]"></i></div>
+                <div class="bg-white dark:bg-neutral-800 p-2.5 rounded-xl rounded-tl-none border border-secondary/40 dark:border-white/5 font-semibold text-dark dark:text-white max-w-[80%] leading-relaxed">
+                    Hello! Welcome to PawSpa Mobile Concierge. How can we pamper your best friend today? Let us know your coordinates!
+                </div>
+            </div>
+        </div>
+        <div class="p-3 border-t border-secondary/40 dark:border-white/5 bg-white/50 dark:bg-neutral-900 flex gap-2">
+            <input type="text" id="mockChatInput" onkeydown="handleChatKeyDown(event)" placeholder="Type message..." class="flex-grow bg-white dark:bg-neutral-800 border border-secondary dark:border-white/10 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white/90 font-semibold" />
+            <button onclick="sendMockChatMessage()" class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center hover:bg-dark transition shrink-0"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+        </div>
+    </div>
+
+    <!-- Universal Scripts -->
+    <script>
+        const toggleDarkMode = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        const toggleDirection = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('dir', newDir);
+            localStorage.setItem('dir', newDir);
+            updateDirToggleLabels();
+        };
+
+        const updateDirToggleLabels = () => {
+            const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+            const btns = document.querySelectorAll('#dirToggleBtn, #dirToggleBtnDrawer');
+            btns.forEach(btn => {
+                btn.innerText = currentDir.toUpperCase();
+            });
+        };
+
+        let map;
+        const markers = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDirToggleLabels();
+
+            // Initialize Leaflet Map
+            const mapContainer = document.getElementById('leafletMap');
+            if (mapContainer) {
+                map = L.map('leafletMap', { scrollWheelZoom: false }).setView([34.0736, -118.4004], 11);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                const pawIcon = L.divIcon({
+                    html: `<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-lg border-2 border-white"><i class="fa-solid fa-paw text-[11px]"></i></div>`,
+                    className: 'custom-div-icon',
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16]
+                });
+
+                const zones = [
+                    { name: 'Beverly Hills', coords: [34.0736, -118.4004], desc: 'Premium Driveway Priority Zone' },
+                    { name: 'West Hollywood', coords: [34.0900, -118.3617], desc: 'Active Sprinter Route Grid' },
+                    { name: 'Santa Monica', coords: [34.0194, -118.4912], desc: 'Coastal Dog Care Hub' },
+                    { name: 'Downtown LA', coords: [34.0522, -118.2437], desc: 'Metropolitan Styling Coordinates' }
+                ];
+
+                zones.forEach(zone => {
+                    const m = L.marker(zone.coords, { icon: pawIcon }).addTo(map);
+                    m.bindPopup(`<div class="font-poppins p-1"><h4 class="font-bold text-xs text-dark">${zone.name}</h4><p class="text-[10px] text-dark/70 mt-0.5">${zone.desc}</p></div>`);
+                    markers[zone.name] = m;
+                });
+            }
+        });
+
+        // Map focus zone function
+        window.focusMapZone = function(lat, lng, name) {
+            if (map) {
+                map.setView([lat, lng], 13, { animate: true, duration: 1.5 });
+                if (markers[name]) {
+                    markers[name].openPopup();
+                }
+            }
+        };
+
+        // FAQ Accordion Toggle
+        window.toggleFaqAccordion = function(id) {
+            const content = document.getElementById(`faqContent-${id}`);
+            const icon = document.getElementById(`faqIcon-${id}`);
+            if (content && icon) {
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                // Close all other FAQs
+                for (let i = 1; i <= 8; i++) {
+                    if (i !== id) {
+                        const otherContent = document.getElementById(`faqContent-${i}`);
+                        const otherIcon = document.getElementById(`faqIcon-${i}`);
+                        if (otherContent && otherIcon) {
+                            otherContent.style.maxHeight = '0px';
+                            otherIcon.innerHTML = '<i class="fa-solid fa-plus"></i>';
+                        }
+                    }
+                }
+
+                if (isOpen) {
+                    content.style.maxHeight = '0px';
+                    icon.innerHTML = '<i class="fa-solid fa-plus"></i>';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.innerHTML = '<i class="fa-solid fa-minus"></i>';
+                }
+            }
+        };
+    </script>
+</body>
+</html>
