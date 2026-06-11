@@ -273,6 +273,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
 <body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">

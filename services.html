@@ -283,6 +283,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
 <body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
@@ -706,8 +714,8 @@
     <header class="relative pt-16 pb-28 lg:pt-24 lg:pb-40 overflow-hidden bg-gradient-to-br from-bg via-secondary/15 to-bg dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950">
         <!-- Premium Aligned Background Image with Radial Overlay Blend -->
         <div class="absolute inset-0 z-0">
-            <img src="images/services_img_1.jpg" alt="Luxury Grooming Experience" class="w-full h-full object-cover object-center opacity-[0.06] dark:opacity-[0.03] pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-b from-bg/90 via-bg/40 to-bg dark:from-neutral-950/95 dark:via-neutral-900/60 dark:to-neutral-950 z-10"></div>
+            <img src="images/services_hero_bg.jpg" alt="Luxury Grooming Experience" class="w-full h-full object-cover object-center opacity-30 dark:opacity-20 pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/30 to-bg dark:from-neutral-950/90 dark:via-neutral-900/50 dark:to-neutral-950 z-10"></div>
         </div>
 
         <!-- Glowing background structures -->
@@ -730,7 +738,7 @@
                         </span>
                     </h1>
                     
-                    <p class="text-xs sm:text-sm text-dark/70 dark:text-neutral-350 leading-relaxed font-semibold font-nunito max-w-2xl">
+                    <p class="text-xs sm:text-sm text-dark/70 dark:text-neutral-350 leading-relaxed font-semibold font-nunito max-w-2xl mx-auto">
                         Indulge your pet in organic herbal mud washes, therapeutic de-shedding bubble baths, and expert hand-scissored styling. Our state-of-the-art Mercedes Sprinter mobile units bring five-star hygiene care directly to your curb coordinates.
                     </p>
 
@@ -739,16 +747,16 @@
                         <p class="text-[10px] text-dark/40 dark:text-white/40 font-black uppercase tracking-widest">Recommended Breed Specialists</p>
                         <div class="flex flex-wrap gap-2 font-nunito text-xs">
                             <span class="px-3 py-1.5 bg-white/80 dark:bg-neutral-800 border border-secondary dark:border-white/10 rounded-full text-dark dark:text-white font-bold flex items-center gap-1.5 shadow-sm hover:border-primary cursor-default transition-colors">
-                                🐩 Poodle Mixes
+                                <i class="fa-solid fa-dog text-primary text-xs"></i> Poodle Mixes
                             </span>
                             <span class="px-3 py-1.5 bg-white/80 dark:bg-neutral-800 border border-secondary dark:border-white/10 rounded-full text-dark dark:text-white font-bold flex items-center gap-1.5 shadow-sm hover:border-primary cursor-default transition-colors">
-                                🐕 Golden Retrievers
+                                <i class="fa-solid fa-bone text-primary text-xs"></i> Golden Retrievers
                             </span>
                             <span class="px-3 py-1.5 bg-white/80 dark:bg-neutral-800 border border-secondary dark:border-white/10 rounded-full text-dark dark:text-white font-bold flex items-center gap-1.5 shadow-sm hover:border-primary cursor-default transition-colors">
-                                🐶 French Bulldogs
+                                <i class="fa-solid fa-paw text-primary text-xs"></i> French Bulldogs
                             </span>
                             <span class="px-3 py-1.5 bg-white/80 dark:bg-neutral-800 border border-secondary dark:border-white/10 rounded-full text-dark dark:text-white font-bold flex items-center gap-1.5 shadow-sm hover:border-primary cursor-default transition-colors">
-                                🐾 Pomeranians
+                                <i class="fa-solid fa-shield-dog text-primary text-xs"></i> Pomeranians
                             </span>
                         </div>
                     </div>
@@ -875,20 +883,22 @@
                 
                 <!-- Panel 1: Full Grooming -->
                 <div class="relative rounded-[2.5rem] overflow-hidden group shadow-2xl h-[400px] md:h-[500px] flex items-center bg-neutral-900">
-                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/services_img_3.jpg');"></div>
+                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/home2_full_grooming.jpg');"></div>
                     <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"></div>
 
                     <div class="container mx-auto px-8 md:px-16 relative z-10 flex flex-col items-start text-left max-w-2xl">
-                        <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow">Premium Standard</span>
+                        <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-award text-xs animate-pulse"></i> Premium Standard
+                        </span>
                         <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white mb-4">1. Full Grooming & Scissoring</h3>
                         <p class="text-xs md:text-sm text-white/80 font-semibold leading-relaxed mb-6">
                             Complete artistic custom-scissoring standard according to breed specifications. Includes sensory Facials, hygienic sanitary trim, clean ear defense, and custom claw filing.
                         </p>
                         <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white/90 font-bold mb-6">
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Custom scissoring</li>
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Sensory Facials</li>
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Fluff warm drying</li>
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Claw filing</li>
+                            <li><i class="fa-solid fa-scissors text-primary mr-2"></i> Custom scissoring</li>
+                            <li><i class="fa-solid fa-face-smile text-primary mr-2"></i> Sensory Facials</li>
+                            <li><i class="fa-solid fa-wind text-primary mr-2"></i> Fluff warm drying</li>
+                            <li><i class="fa-solid fa-paw text-primary mr-2"></i> Claw filing</li>
                         </ul>
                         <a href="booking.html" class="inline-flex items-center gap-2 bg-primary hover:bg-white hover:text-dark text-white px-6 py-3 rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-300">
                             Book Treatment <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -898,20 +908,22 @@
 
                 <!-- Panel 2: Luxury Bath & Blow Dry -->
                 <div class="relative rounded-[2.5rem] overflow-hidden group shadow-2xl h-[400px] md:h-[500px] flex items-center justify-end bg-neutral-900">
-                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/services_img_4.jpg');"></div>
+                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/home2_spa_bath.jpg');"></div>
                     <div class="absolute inset-0 bg-gradient-to-l from-black/85 via-black/45 to-transparent"></div>
 
                     <div class="container mx-auto px-8 md:px-16 relative z-10 flex flex-col items-start lg:items-end text-left lg:text-right max-w-2xl">
-                        <span class="bg-accent text-dark text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow">Therapeutic Hydration</span>
+                        <span class="bg-accent text-dark text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-droplet text-xs text-primary animate-pulse"></i> Therapeutic Hydration
+                        </span>
                         <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white mb-4">2. Luxury Bath & Blow Dry</h3>
                         <p class="text-xs md:text-sm text-white/80 font-semibold leading-relaxed mb-6">
                             Heated ozone aeration hydro-massage deep-cleanses individual pores. Features deep organic tea tree oil treatments, skin scale removal, and professional blow drying.
                         </p>
                         <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white/90 font-bold mb-6 text-left lg:text-right">
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Ozone hydro-massage</li>
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> med rinses</li>
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Tearless facials</li>
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Organic botanical bar</li>
+                            <li><i class="fa-solid fa-water-ladder text-accent mr-2"></i> Ozone hydro-massage</li>
+                            <li><i class="fa-solid fa-soap text-accent mr-2"></i> med rinses</li>
+                            <li><i class="fa-solid fa-eye-slash text-accent mr-2"></i> Tearless facials</li>
+                            <li><i class="fa-solid fa-leaf text-accent mr-2"></i> Organic botanical bar</li>
                         </ul>
                         <a href="booking.html" class="inline-flex items-center gap-2 bg-accent hover:bg-white hover:text-dark text-dark px-6 py-3 rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-300">
                             Book Treatment <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -921,20 +933,22 @@
 
                 <!-- Panel 3: Puppy Grooming -->
                 <div class="relative rounded-[2.5rem] overflow-hidden group shadow-2xl h-[400px] md:h-[500px] flex items-center bg-neutral-900">
-                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/services_img_5.jpg');"></div>
+                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/home2_puppy_grooming.jpg');"></div>
                     <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"></div>
 
                     <div class="container mx-auto px-8 md:px-16 relative z-10 flex flex-col items-start text-left max-w-2xl">
-                        <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow">Anxious & Puppy Care</span>
+                        <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-heart text-xs text-accent animate-pulse"></i> Anxious & Puppy Care
+                        </span>
                         <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white mb-4">3. Intro Puppy Grooming</h3>
                         <p class="text-xs md:text-sm text-white/80 font-semibold leading-relaxed mb-6">
                             A slower-paced, reassuring introductory coordinate slot targeting young puppies and senior pets. Focuses heavily on sensory adaptation to warm water and reassuring styling clippers.
                         </p>
                         <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white/90 font-bold mb-6">
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Positive reinforcement</li>
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Soft water introduction</li>
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Low-noise clipping</li>
-                            <li><i class="fa-solid fa-check text-primary mr-2"></i> Behavioral breaks</li>
+                            <li><i class="fa-solid fa-heart text-primary mr-2"></i> Positive reinforcement</li>
+                            <li><i class="fa-solid fa-hand-holding-droplet text-primary mr-2"></i> Soft water introduction</li>
+                            <li><i class="fa-solid fa-volume-low text-primary mr-2"></i> Low-noise clipping</li>
+                            <li><i class="fa-solid fa-mug-hot text-primary mr-2"></i> Behavioral breaks</li>
                         </ul>
                         <a href="booking.html" class="inline-flex items-center gap-2 bg-primary hover:bg-white hover:text-dark text-white px-6 py-3 rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-300">
                             Book Treatment <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -944,20 +958,22 @@
 
                 <!-- Panel 4: Nail & Paw Care -->
                 <div class="relative rounded-[2.5rem] overflow-hidden group shadow-2xl h-[400px] md:h-[500px] flex items-center justify-end bg-neutral-900">
-                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/services_img_6.jpg');"></div>
+                    <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image: url('images/home2_nail_paw.jpg');"></div>
                     <div class="absolute inset-0 bg-gradient-to-l from-black/85 via-black/45 to-transparent"></div>
 
                     <div class="container mx-auto px-8 md:px-16 relative z-10 flex flex-col items-start lg:items-end text-left lg:text-right max-w-2xl">
-                        <span class="bg-accent text-dark text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow">Essential Hygiene</span>
+                        <span class="bg-accent text-dark text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-hand-holding-hand text-xs text-primary animate-pulse"></i> Essential Hygiene
+                        </span>
                         <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white mb-4">4. Claw Grind & Paw Care</h3>
                         <p class="text-xs md:text-sm text-white/80 font-semibold leading-relaxed mb-6">
                             Maintains skeletal paw alignments. Features high-speed precision claw grinding, antiseptic pad clipping, and protective soothing herbal coordinate wax wraps.
                         </p>
                         <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white/90 font-bold mb-6 text-left lg:text-right">
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Antiseptic clipping</li>
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Claw grinding</li>
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Pad moisture wraps</li>
-                            <li><i class="fa-solid fa-check text-accent mr-2"></i> Herbal protective wax</li>
+                            <li><i class="fa-solid fa-briefcase-medical text-accent mr-2"></i> Antiseptic clipping</li>
+                            <li><i class="fa-solid fa-circle-notch text-accent mr-2"></i> Claw grinding</li>
+                            <li><i class="fa-solid fa-kit-medical text-accent mr-2"></i> Pad moisture wraps</li>
+                            <li><i class="fa-solid fa-spa text-accent mr-2"></i> Herbal protective wax</li>
                         </ul>
                         <a href="booking.html" class="inline-flex items-center gap-2 bg-accent hover:bg-white hover:text-dark text-dark px-6 py-3 rounded-xl font-bold uppercase tracking-wider text-xs shadow-md transition duration-300">
                             Book Treatment <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -1036,7 +1052,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-sm">
-                                <i class="fa-solid fa-wind"></i>
+                                <i class="fa-solid fa-spa"></i>
                             </div>
                             <span class="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">$45 • 40 Mins</span>
                         </div>
@@ -1052,7 +1068,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shadow-sm">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <i class="fa-solid fa-droplet"></i>
                             </div>
                             <span class="text-[10px] font-bold text-accent bg-accent/10 border border-accent/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">$30 • 20 Mins</span>
                         </div>
@@ -1068,7 +1084,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-sm">
-                                <i class="fa-solid fa-heart-pulse"></i>
+                                <i class="fa-solid fa-hand-holding-medical"></i>
                             </div>
                             <span class="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">$40 • 30 Mins</span>
                         </div>
@@ -1084,7 +1100,7 @@
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shadow-sm">
-                                <i class="fa-solid fa-scissors"></i>
+                                <i class="fa-solid fa-brush"></i>
                             </div>
                             <span class="text-[10px] font-bold text-accent bg-accent/10 border border-accent/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">$50 • 45 Mins</span>
                         </div>
@@ -1278,14 +1294,14 @@
                         
                         <!-- Before Image (Base) -->
                         <div class="absolute inset-0">
-                            <img src="images/services_img_8.jpg" class="w-full h-full object-cover">
+                            <img src="images/teddy_before.jpg" class="w-full h-full object-cover">
                             <span class="absolute bottom-4 left-4 bg-black/60 text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider">Before Treatment</span>
                         </div>
                         
                         <!-- After Image (Resizable Container overlay) -->
                         <div class="absolute inset-y-0 left-0 right-0 overflow-hidden w-1/2" id="afterContainer">
                             <!-- Match inner image dimensions perfectly -->
-                            <img src="images/services_img_7.jpg" class="absolute inset-y-0 left-0 w-[440px] h-[372px] object-cover max-w-none">
+                            <img src="images/teddy_after.jpg" class="absolute inset-y-0 left-0 w-[440px] h-[380px] object-cover max-w-none">
                             <span class="absolute bottom-4 right-4 bg-primary text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow">After Spa Care</span>
                         </div>
                         
@@ -1340,7 +1356,7 @@
     </section>
 
     <!-- SECTION 6: VIP Packages & Final Experience CTA -->
-    <section class="relative py-24 bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('images/services_img_9.jpg');">
+    <section class="relative py-24 bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('images/home2_luxury_bg.jpg');">
         <!-- Spotlight Glow -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-primary/20 rounded-full blur-[150px] pointer-events-none animate-pulse"></div>
 
@@ -1349,10 +1365,10 @@
             <!-- Heading -->
             <div class="max-w-2xl mx-auto mb-16">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-secondary font-bold text-xs uppercase tracking-widest mb-4">
-                    <i class="fa-solid fa-crown text-xs"></i> Luxury Pricing Packages
+                    <i class="fa-solid fa-crown text-xs"></i> Elite VIP Spa Upgrades
                 </span>
                 <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-6">
-                    Give Your Dog The Ultimate Grooming Experience
+                    Tailored VIP Spa Packages & Upgrades
                 </h2>
                 <p class="text-xs md:text-sm text-white/80 font-medium leading-relaxed">
                     Transparent, cage-free driveway standard programs targeted to satisfy all breed specifications.
@@ -1561,6 +1577,76 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             updateDirToggleLabels();
+
+            // ── Before/After Comparison Slider ──
+            (function() {
+                const slider = document.getElementById('beforeAfterSlider');
+                if (!slider) return;
+
+                const afterContainer = document.getElementById('afterContainer');
+                const sliderHandler = document.getElementById('sliderHandler');
+                const afterImg = afterContainer.querySelector('img');
+
+                // Function to update dimensions of the after image to match the container
+                function updateDimensions() {
+                    if (slider && afterImg) {
+                        afterImg.style.width = `${slider.offsetWidth}px`;
+                        afterImg.style.height = `${slider.offsetHeight}px`;
+                    }
+                }
+
+                // Initialize dimensions and update on window resize
+                updateDimensions();
+                window.addEventListener('resize', updateDimensions);
+                // Also update after a slight delay to ensure correct rendering
+                setTimeout(updateDimensions, 200);
+
+                let isDragging = false;
+
+                function moveSlider(clientX) {
+                    const rect = slider.getBoundingClientRect();
+                    let x = clientX - rect.left;
+                    
+                    // Constrain x within bounds
+                    if (x < 0) x = 0;
+                    if (x > rect.width) x = rect.width;
+                    
+                    const percent = (x / rect.width) * 100;
+                    afterContainer.style.width = `${percent}%`;
+                    sliderHandler.style.left = `${percent}%`;
+                }
+
+                // Mouse events
+                sliderHandler.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    e.preventDefault();
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    moveSlider(e.clientX);
+                });
+
+                // Touch events for mobile
+                sliderHandler.addEventListener('touchstart', (e) => {
+                    isDragging = true;
+                }, { passive: true });
+
+                window.addEventListener('touchend', () => {
+                    isDragging = false;
+                });
+
+                window.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    if (e.touches.length > 0) {
+                        moveSlider(e.touches[0].clientX);
+                    }
+                });
+            })();
         });
     </script>
 </body>

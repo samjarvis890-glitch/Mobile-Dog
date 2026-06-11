@@ -243,6 +243,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 
 <!-- AOS Library for smooth scroll animations -->
@@ -788,28 +796,35 @@
                         <p class="text-white/80 text-sm font-semibold">Precision cuts + blowout + style</p>
                     </div>
                 </div>
-                <div class="bg-white/60 dark:bg-neutral-800/60 backdrop-blur-md rounded-3xl p-6 shadow-md bento-card border border-secondary/40 dark:border-white/10">
-                    <i class="fa-solid fa-hot-tub text-[#D4A373] text-3xl mb-4"></i>
-                    <h3 class="text-xl font-bold text-dark dark:text-white">Luxury Spa Bath</h3>
-                    <p class="text-sm mt-2 text-dark/80 dark:text-white/80 font-medium">Hydro-massage, essential oils, and blueberry facial.</p>
-                </div>
-                <div class="bg-white/60 dark:bg-neutral-800/60 backdrop-blur-md rounded-3xl p-6 bento-card border border-secondary/40 dark:border-white/10">
-                    <i class="fa-solid fa-baby-carriage text-[#CCD5AE] text-3xl mb-4"></i>
-                    <h3 class="text-xl font-bold text-dark dark:text-white">Puppy Grooming</h3>
-                    <p class="text-sm mt-2 text-dark/80 dark:text-white/80 font-medium">First grooming experience with extra patience.</p>
-                </div>
-                <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card" style="background-image: url('images/home2_nail_paw.jpg'); min-height: 280px;">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                    <div class="relative p-5 h-full flex flex-col justify-end">
-                        <i class="fa-regular fa-hand-peace text-white text-2xl"></i>
-                        <h3 class="text-white font-bold text-xl">Nail & Paw Care</h3>
+                <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card border border-secondary/20 dark:border-white/10" style="background-image: url('images/home2_spa_bath.jpg'); min-height: 200px;">
+                    <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all"></div>
+                    <div class="relative p-6 h-full flex flex-col justify-end">
+                        <i class="fa-solid fa-hot-tub text-white text-3xl mb-3 drop-shadow"></i>
+                        <h3 class="text-white text-xl font-bold">Luxury Spa Bath</h3>
+                        <p class="text-white/80 text-sm font-medium">Hydro-massage, essential oils, and blueberry facial.</p>
                     </div>
                 </div>
-                <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card border border-secondary/20 dark:border-white/10" style="background-image: url('images/service_flea_treatment.jpg'); min-height: 200px;">
+                <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card border border-secondary/20 dark:border-white/10" style="background-image: url('images/home2_puppy_grooming.jpg'); min-height: 200px;">
+                    <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all"></div>
+                    <div class="relative p-6 h-full flex flex-col justify-end">
+                        <i class="fa-solid fa-baby-carriage text-white text-3xl mb-3 drop-shadow"></i>
+                        <h3 class="text-white text-xl font-bold">Puppy Grooming</h3>
+                        <p class="text-white/80 text-sm font-medium">First grooming experience with extra patience.</p>
+                    </div>
+                </div>
+                <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card border border-secondary/20 dark:border-white/10" style="background-image: url('images/home2_nail_paw.jpg'); min-height: 280px;">
+                    <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all"></div>
+                    <div class="relative p-6 h-full flex flex-col justify-end">
+                        <i class="fa-regular fa-hand-peace text-white text-3xl mb-3 drop-shadow"></i>
+                        <h3 class="text-white text-xl font-bold">Nail & Paw Care</h3>
+                        <p class="text-white/80 text-sm font-medium">Smooth nail grinding and nourishing paw balm.</p>
+                    </div>
+                </div>
+                <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card border border-secondary/20 dark:border-white/10" style="background-image: url('images/home2_flea_treatment.jpg'); min-height: 200px;">
                     <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-all"></div>
                     <div class="relative p-6 h-full flex flex-col justify-end">
                         <i class="fa-solid fa-bug text-white text-3xl mb-3 drop-shadow"></i>
-                        <h3 class="text-xl font-bold text-white">Flea Treatment</h3>
+                        <h3 class="text-white text-xl font-bold">Flea Treatment</h3>
                         <p class="text-sm text-white/80 font-medium">Organic, vet-grade solutions.</p>
                     </div>
                 </div>
@@ -841,7 +856,7 @@
                 </div>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <span class="bg-white dark:bg-neutral-800 text-dark dark:text-white border border-secondary/40 dark:border-white/10 rounded-full px-5 py-2 text-sm shadow-md font-semibold"><i class="fa-regular fa-clock mr-1 text-[#D4A373]"></i> Emergency grooming support</span>
-                    <span class="bg-[#D4A373]/20 dark:bg-primary/10 text-dark dark:text-white border border-primary/20 dark:border-white/10 rounded-full px-5 py-2 text-sm font-semibold">✨ 24h cancellation flexibility</span>
+                    <span class="bg-[#D4A373]/20 dark:bg-primary/10 text-dark dark:text-white border border-primary/20 dark:border-white/10 rounded-full px-5 py-2 text-sm font-semibold"><i class="fa-regular fa-calendar-check mr-1 text-[#D4A373]"></i> 24h cancellation flexibility</span>
                 </div>
             </div>
         </div>
@@ -910,13 +925,13 @@
                 <div class="swipe-card bg-white dark:bg-neutral-800 border border-secondary/40 dark:border-white/10 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between">
                     <div class="grid grid-cols-2 shrink-0">
                         <div class="relative w-full aspect-square overflow-hidden">
-                            <img src="images/home2_before_1.jpg" alt="Before" class="w-full h-full object-cover">
+                            <img src="images/teddy_before.jpg" alt="Before" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-black/30 flex items-end p-3">
                                 <span class="text-white font-bold text-xs uppercase tracking-wider">Before</span>
                             </div>
                         </div>
                         <div class="relative w-full aspect-square overflow-hidden">
-                            <img src="images/home2_after_1.jpg" alt="After" class="w-full h-full object-cover">
+                            <img src="images/teddy_after.jpg" alt="After" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-black/20 flex items-end p-3">
                                 <span class="text-white font-bold text-xs uppercase tracking-wider">After</span>
                             </div>
@@ -933,13 +948,13 @@
                 <div class="swipe-card bg-white dark:bg-neutral-800 border border-secondary/40 dark:border-white/10 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between">
                     <div class="grid grid-cols-2 shrink-0">
                         <div class="relative w-full aspect-square overflow-hidden">
-                            <img src="images/home2_before_2.jpg" alt="Before" class="w-full h-full object-cover">
+                            <img src="images/bella_before.jpg" alt="Before" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-black/30 flex items-end p-3">
                                 <span class="text-white font-bold text-xs uppercase tracking-wider">Before</span>
                             </div>
                         </div>
                         <div class="relative w-full aspect-square overflow-hidden">
-                            <img src="images/home2_after_2.jpg" alt="After" class="w-full h-full object-cover">
+                            <img src="images/bella_after.jpg" alt="After" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-black/20 flex items-end p-3">
                                 <span class="text-white font-bold text-xs uppercase tracking-wider">After</span>
                             </div>
@@ -956,13 +971,13 @@
                 <div class="swipe-card bg-white dark:bg-neutral-800 border border-secondary/40 dark:border-white/10 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between">
                     <div class="grid grid-cols-2 shrink-0">
                         <div class="relative w-full aspect-square overflow-hidden">
-                            <img src="images/home2_before_3.jpg" alt="Before" class="w-full h-full object-cover">
+                            <img src="images/coco_before.jpg" alt="Before" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-black/30 flex items-end p-3">
                                 <span class="text-white font-bold text-xs uppercase tracking-wider">Before</span>
                             </div>
                         </div>
                         <div class="relative w-full aspect-square overflow-hidden">
-                            <img src="images/home2_after_3.jpg" alt="After" class="w-full h-full object-cover">
+                            <img src="images/coco_after.jpg" alt="After" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-black/20 flex items-end p-3">
                                 <span class="text-white font-bold text-xs uppercase tracking-wider">After</span>
                             </div>

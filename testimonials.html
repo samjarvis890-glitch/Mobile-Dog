@@ -230,6 +230,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
 <body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
@@ -681,7 +689,7 @@
                     <p class="text-xs text-dark/80 dark:text-white/80 font-bold mb-4">"The ozone bubble bath did wonders for Teddy's skin allergies. He smells clean for weeks!"</p>
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-full overflow-hidden bg-neutral-200">
-                            <img src="images/testimonials_img_1.jpg" class="w-full h-full object-cover" />
+                            <img src="images/avatar1.png" class="w-full h-full object-cover" />
                         </div>
                         <div>
                             <h4 class="text-[10px] text-dark dark:text-white uppercase tracking-widest font-black font-poppins">Sarah Jenkins</h4>
@@ -698,7 +706,7 @@
                     <p class="text-xs text-dark/80 dark:text-white/80 font-bold mb-4">"Incredibly professional. They parsed active Sprinter coordinates and arrived perfectly on ."</p>
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-full overflow-hidden bg-neutral-200">
-                            <img src="images/testimonials_img_2.jpg" class="w-full h-full object-cover" />
+                            <img src="images/avatar2.png" class="w-full h-full object-cover" />
                         </div>
                         <div>
                             <h4 class="text-[10px] text-dark dark:text-white uppercase tracking-widest font-black font-poppins">David Torres</h4>
@@ -715,7 +723,7 @@
                     <p class="text-xs text-dark/80 dark:text-white/80 font-bold mb-4">"Absolutely stress-free. No cages, no barking kenneled dogs, just custom luxury care."</p>
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-full overflow-hidden bg-neutral-200">
-                            <img src="images/testimonials_img_3.jpg" class="w-full h-full object-cover" />
+                            <img src="images/avatar3.png" class="w-full h-full object-cover" />
                         </div>
                         <div>
                             <h4 class="text-[10px] text-dark dark:text-white uppercase tracking-widest font-black font-poppins">Michelle Chen</h4>
@@ -760,7 +768,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch font-nunito">
                 <!-- Large Featured Video Player Mockup -->
                 <div class="lg:col-span-7 relative rounded-[2.8rem] overflow-hidden aspect-[16/10] border border-white/10 group shadow-2xl">
-                    <img src="images/testimonials_img_4.jpg" alt="Featured Video Testimonial" class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 opacity-85" />
+                    <img src="images/coco_after.jpg" alt="Featured Video Testimonial" class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 opacity-85" />
                     <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
                     
                     <!-- Play button pulse control -->
@@ -772,7 +780,7 @@
                     <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end z-10">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-white/20 shrink-0">
-                                <img src="images/testimonials_img_1.jpg" class="w-full h-full object-cover" />
+                                <img src="images/avatar1.png" class="w-full h-full object-cover" />
                             </div>
                             <div class="text-left">
                                 <h4 class="font-poppins font-extrabold text-sm text-white">First Grooming Experience</h4>
@@ -790,7 +798,7 @@
                     <div class="bg-white/5 border border-white/10 p-4 rounded-3xl flex items-center justify-between gap-4 hover:bg-white/10 transition-all duration-300 cursor-pointer" onclick="alert('Loading VIP Luxury Spa Review...')">
                         <div class="flex items-center gap-3">
                             <div class="relative w-16 h-12 rounded-xl overflow-hidden shrink-0">
-                                <img src="images/testimonials_img_5.jpg" class="w-full h-full object-cover opacity-80" />
+                                <img src="images/teddy_after.jpg" class="w-full h-full object-cover opacity-80" />
                                 <i class="fa-solid fa-play text-[10px] absolute inset-0 m-auto text-white bg-primary w-5 h-5 rounded-full flex items-center justify-center shadow"></i>
                             </div>
                             <div>
@@ -805,7 +813,7 @@
                     <div class="bg-white/5 border border-white/10 p-4 rounded-3xl flex items-center justify-between gap-4 hover:bg-white/10 transition-all duration-300 cursor-pointer" onclick="alert('Loading Stress-Free Grooming Story...')">
                         <div class="flex items-center gap-3">
                             <div class="relative w-16 h-12 rounded-xl overflow-hidden shrink-0">
-                                <img src="images/testimonials_img_6.jpg" class="w-full h-full object-cover opacity-80" />
+                                <img src="images/why_choose_us_dog.png" class="w-full h-full object-cover opacity-80" />
                                 <i class="fa-solid fa-play text-[10px] absolute inset-0 m-auto text-white bg-primary w-5 h-5 rounded-full flex items-center justify-center shadow"></i>
                             </div>
                             <div>
@@ -820,7 +828,7 @@
                     <div class="bg-white/5 border border-white/10 p-4 rounded-3xl flex items-center justify-between gap-4 hover:bg-white/10 transition-all duration-300 cursor-pointer" onclick="alert('Loading Mobile Convenience Story...')">
                         <div class="flex items-center gap-3">
                             <div class="relative w-16 h-12 rounded-xl overflow-hidden shrink-0">
-                                <img src="images/testimonials_img_7.jpg" class="w-full h-full object-cover opacity-80" />
+                                <img src="images/bella_after.jpg" class="w-full h-full object-cover opacity-80" />
                                 <i class="fa-solid fa-play text-[10px] absolute inset-0 m-auto text-white bg-primary w-5 h-5 rounded-full flex items-center justify-center shadow"></i>
                             </div>
                             <div>
@@ -866,7 +874,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
-                                <img src="images/testimonials_img_1.jpg" class="w-full h-full object-cover" />
+                                <img src="images/home2_avatar_1.jpg" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h4 class="font-poppins font-extrabold text-sm text-dark dark:text-white">Sarah Reynolds</h4>
@@ -893,7 +901,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
-                                <img src="images/testimonials_img_2.jpg" class="w-full h-full object-cover" />
+                                <img src="images/avatar2.png" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h4 class="font-poppins font-extrabold text-sm text-dark dark:text-white">David K.</h4>
@@ -920,7 +928,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
-                                <img src="images/testimonials_img_3.jpg" class="w-full h-full object-cover" />
+                                <img src="images/avatar1.png" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h4 class="font-poppins font-extrabold text-sm text-dark dark:text-white">Sophia G.</h4>
@@ -947,7 +955,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
-                                <img src="images/testimonials_img_5.jpg" class="w-full h-full object-cover" />
+                                <img src="images/home2_avatar_2.jpg" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h4 class="font-poppins font-extrabold text-sm text-dark dark:text-white">Marcus T.</h4>
@@ -974,7 +982,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
-                                <img src="images/testimonials_img_6.jpg" class="w-full h-full object-cover" />
+                                <img src="images/avatar3.png" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h4 class="font-poppins font-extrabold text-sm text-dark dark:text-white">Chloe L.</h4>
@@ -1001,7 +1009,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
-                                <img src="images/testimonials_img_8.jpg" class="w-full h-full object-cover" />
+                                <img src="images/avatar2.png" class="w-full h-full object-cover" />
                             </div>
                             <div>
                                 <h4 class="font-poppins font-extrabold text-sm text-dark dark:text-white">James L.</h4>
@@ -1031,7 +1039,7 @@
                 <!-- Left Side custom before/after story image -->
                 <div class="lg:col-span-6 relative mt-8 lg:mt-0">
                     <div class="relative w-full max-w-md mx-auto aspect-[4/5] rounded-[3rem] overflow-hidden border-2 border-secondary dark:border-white/10 shadow-2xl z-10">
-                        <img src="images/testimonials_img_9.jpg" alt="Before and After transformation" class="w-full h-full object-cover" />
+                        <img src="images/home2_full_grooming.jpg" alt="Before and After transformation" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-dark/50 to-transparent"></div>
                     </div>
 
@@ -1101,7 +1109,7 @@
                         </div>
                         <span class="text-[9px] text-dark/40 dark:text-white/40 font-bold">@pawspa</span>
                     </div>
-                    <img src="images/testimonials_img_10.jpg" class="w-full h-48 object-cover" />
+                    <img src="images/bella_after.jpg" class="w-full h-48 object-cover" />
                     <div class="p-4 text-left">
                         <p class="text-[10px] text-dark/70 dark:text-white/70 leading-relaxed font-semibold italic">"Best afternoon spa date! Bella smells like lavender #PawSpa"</p>
                         <div class="flex items-center gap-4 mt-3 text-[9px] text-dark/40 dark:text-white/40 font-bold uppercase tracking-wider">
@@ -1121,7 +1129,7 @@
                         <span class="text-[9px] text-dark/40 dark:text-white/40 font-bold">@pawspa_studio</span>
                     </div>
                     <div class="relative w-full h-48 overflow-hidden bg-black shrink-0">
-                        <img src="images/testimonials_img_11.jpg" class="w-full h-full object-cover opacity-80" />
+                        <img src="images/home2_spa_bath.jpg" class="w-full h-full object-cover opacity-80" />
                         <i class="fa-solid fa-play text-xs absolute inset-0 m-auto text-white bg-primary/95 w-8 h-8 rounded-full flex items-center justify-center shadow"></i>
                     </div>
                     <div class="p-4 text-left">
@@ -1202,7 +1210,7 @@
     <section class="relative py-24 bg-dark text-white text-center overflow-hidden font-poppins">
         <!-- Background Dog Portrait -->
         <div class="absolute inset-0 z-0">
-            <img src="images/testimonials_img_12.jpg" class="w-full h-full object-cover opacity-15" />
+            <img src="images/services_hero_bg.jpg" class="w-full h-full object-cover opacity-15" />
             <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/95 to-dark/90"></div>
         </div>
 
@@ -1228,7 +1236,7 @@
                     </p>
                     <div class="flex items-center gap-3 pt-2">
                         <div class="w-10 h-10 rounded-xl overflow-hidden border border-white/20 shrink-0">
-                            <img src="images/testimonials_img_13.jpg" class="w-full h-full object-cover" />
+                            <img src="images/home2_avatar_1.jpg" class="w-full h-full object-cover" />
                         </div>
                         <div>
                             <h4 class="font-poppins font-extrabold text-sm text-white">The Peterson Family</h4>

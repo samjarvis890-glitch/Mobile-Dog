@@ -209,9 +209,17 @@
             display: none; /* Chrome, Safari, Opera */
         }
 
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
-<body class="bg-bg text-dark antialiased overflow-hidden font-sans transition-colors duration-300">
+<body class="bg-bg text-dark antialiased font-sans transition-colors duration-300">
 
     <!-- FULL SCREEN PREMIUM LOGIN SECTION -->
     <section class="relative h-screen flex items-center justify-center bg-cover bg-center px-4 py-2" style="background-image: url('images/login_img_1.jpg');">
@@ -234,11 +242,8 @@
                     </a>
                 </div>
                 
-                <div class="space-y-1.5">
-                    <div class="flex items-center gap-1.5 text-primary font-bold text-[11px] uppercase tracking-widest font-poppins">
-                        <i class="fa-solid fa-key"></i> Secure Access Portal
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-dark dark:text-white tracking-tight">Identity Check</h2>
+                <div class="space-y-1.5 text-center">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-dark dark:text-white tracking-tight">Welcome Back/Login</h2>
                     <p class="text-[11px] text-dark/60 dark:text-white/50 font-semibold font-nunito leading-tight">Please enter your registered credentials to authorize session access.</p>
                 </div>
 
@@ -263,7 +268,7 @@
                     </div>
 
                     <button type="submit" class="w-full py-3.5 bg-primary hover:bg-dark text-white rounded-2xl font-bold uppercase tracking-wider text-xs shadow-lg hover:shadow-primary/20 transition-all duration-300 flex items-center justify-center gap-2 font-poppins scale-100 hover:scale-[1.01]">
-                        <i class="fa-solid fa-circle-check text-sm"></i> Authorize Session
+                        <i class="fa-solid fa-circle-check text-sm"></i> Login
                     </button>
                 </form>
 
@@ -287,7 +292,7 @@
                 <!-- Footer link -->
                 <div class="text-center pt-1.5 font-nunito text-[11px] font-semibold text-dark/70 dark:text-white/60">
                     <span>New around here? </span>
-                    <a href="register.html" class="text-primary font-bold hover:underline">Create a client profile</a>
+                    <a href="register.html" class="text-primary font-bold hover:underline">Sign Up/Create Account</a>
                 </div>
             </div>
         </div>

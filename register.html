@@ -209,9 +209,17 @@
             display: none; /* Chrome, Safari, Opera */
         }
 
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
-<body class="bg-bg text-dark antialiased overflow-hidden font-sans transition-colors duration-300">
+<body class="bg-bg text-dark antialiased font-sans transition-colors duration-300">
 
     <!-- FULL SCREEN PREMIUM REGISTRATION SECTION -->
     <section class="relative min-h-screen flex items-center justify-center bg-cover bg-center px-4 py-6" style="background-image: url('images/register_img_1.jpg');">
@@ -234,12 +242,9 @@
                     </a>
                 </div>
 
-                <div class="space-y-1.5">
-                    <div class="flex items-center gap-2 text-primary font-bold text-[11px] uppercase tracking-widest font-poppins">
-                        <i class="fa-solid fa-circle-user animate-pulse"></i> VIP Onboarding
-                    </div>
+                <div class="space-y-1.5 text-center">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-dark dark:text-white tracking-tight">Onboarding Profile</h2>
-                    <p class="text-[11px] text-dark/60 dark:text-white/50 font-semibold font-nunito leading-tight">Enter your credentials and pet specifications to configure your dashboard access.</p>
+                    <p class="text-[11px] text-dark/60 dark:text-white/50 font-semibold font-nunito leading-tight">Create your client profile and pet specifications to get started.</p>
                 </div>
 
                 <!-- Registration Form -->

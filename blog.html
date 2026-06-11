@@ -265,6 +265,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
 <body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
@@ -702,18 +710,18 @@
                 
                 <!-- Left Side: Featured Magazine Spotlight Cover -->
                 <div class="lg:col-span-6 relative">
-                    <div class="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-neutral-800 group">
-                        <img src="images/blog_img_1.jpg" alt="Premium Groomed Puppy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/40 to-transparent"></div>
+                    <div class="aspect-[16/9] w-full rounded-[2.5rem] overflow-hidden border border-secondary dark:border-white/5 relative group">
+                        <img src="images/services_img_2.jpg" alt="Premium Groomed Puppy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent"></div>
                         
                         <!-- Premium Story Meta Card -->
                         <div class="absolute bottom-6 left-6 right-6 space-y-3 text-left">
                             <span class="bg-[#CCD5AE] text-dark text-[9px] px-3 py-1 rounded-full font-black uppercase tracking-widest inline-block">Featured Cover Story</span>
                             <h3 class="font-serif font-bold text-xl md:text-2xl text-white leading-snug">Spring Coat Conditioning: Preventing Poodle Matt & Tangles</h3>
                             <p class="text-xs text-white/80 font-nunito font-semibold leading-relaxed">Discover veterinarian-reviewed grooming hacks to maintain coat elasticity and reduce stress during local driveway styling sessions.</p>
-                            <div class="flex items-center gap-3 pt-2">
-                                <img src="images/blog_img_2.jpg" class="w-8 h-8 rounded-full border border-white/50 object-cover" alt="Author" />
-                                <span class="text-[10px] text-white/90 font-bold uppercase tracking-wider font-poppins">By Emma Stone • 5 min read</span>
+                            <div class="flex items-center gap-2">
+                                <img src="images/home2_avatar_1.jpg" class="w-8 h-8 rounded-full border border-white/50 object-cover" alt="Author" />
+                                <span class="text-white/90 text-xs font-semibold">Emma Stone</span>
                             </div>
                         </div>
                     </div>
@@ -736,8 +744,9 @@
                         
                         <!-- Story Card 1 -->
                         <a href="#mosaicGrid" class="flex gap-4 p-3 bg-white/60 dark:bg-neutral-850 rounded-2xl border border-secondary dark:border-white/5 hover:border-primary transition-all duration-300 group">
-                            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
-                                <img src="images/blog_img_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-secondary/40 dark:border-white/5 relative group">
+                                <img src="images/service_spa_bath.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                                <div class="absolute inset-0 bg-dark/10"></div>
                             </div>
                             <div class="flex flex-col justify-center text-left">
                                 <span class="text-[8px] text-primary uppercase tracking-widest font-black mb-0.5">Hygiene Remedies</span>
@@ -748,8 +757,9 @@
 
                         <!-- Story Card 2 -->
                         <a href="#mosaicGrid" class="flex gap-4 p-3 bg-white/60 dark:bg-neutral-850 rounded-2xl border border-secondary dark:border-white/5 hover:border-primary transition-all duration-300 group">
-                            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
-                                <img src="images/blog_img_4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-secondary/40 dark:border-white/5 relative group">
+                                <img src="images/testimonials_img_6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                                <div class="absolute inset-0 bg-dark/10"></div>
                             </div>
                             <div class="flex flex-col justify-center text-left">
                                 <span class="text-[8px] text-accent uppercase tracking-widest font-black mb-0.5">Calming Routines</span>
@@ -783,12 +793,13 @@
             </div>
 
             <!-- Bento/Mosaic Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-[22rem]">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-auto lg:auto-rows-[22rem] lg:grid-rows-[22rem_22rem_auto]">
                 
                 <!-- Article 1: Large Mosaic Bento Hero -->
                 <div class="bento-card md:col-span-2 lg:row-span-2 bg-gradient-to-br from-[#FAEDCD]/50 to-[#CCD5AE]/30 dark:from-neutral-800/50 dark:to-neutral-900/50 rounded-[2.5rem] p-6 sm:p-8 border border-secondary/50 dark:border-white/10 flex flex-col justify-between overflow-hidden relative group">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img src="images/blog_img_5.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 dark:opacity-40" alt="Puppy Tips">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] border border-secondary/60 dark:border-white/5">
+                        <img src="images/home2_puppy_grooming.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 dark:opacity-40" alt="Puppy Tips">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9.5px] font-black uppercase px-3 py-1 rounded-full tracking-wider shadow font-poppins">Puppy Tips</span>
                         <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/40 to-transparent"></div>
                     </div>
                     <div class="relative z-10 self-start bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full font-poppins">
@@ -807,8 +818,8 @@
                             Introducing your young puppy to their very first bath or nail grind requires immense patience, behavioral positive reinforcement, and specialized hypoallergenic puppy shampoo.
                         </p>
                         <div class="flex items-center justify-between pt-4 border-t border-white/10">
-                            <div class="flex items-center gap-3">
-                                <img src="images/blog_img_6.jpg" class="w-10 h-10 rounded-full object-cover border border-white/20" alt="Emma Stone">
+                            <div class="flex items-center gap-2">
+                                <img src="images/home2_avatar_1.jpg" class="w-10 h-10 rounded-full object-cover border border-white/20" alt="Emma Stone">
                                 <div>
                                     <p class="text-xs font-bold text-white font-poppins">Emma Stone</p>
                                     <p class="text-[9px] text-white/60">Canine Stylist</p>
@@ -823,23 +834,26 @@
 
                 <!-- Article 2: Card (Standard Grid Height) -->
                 <div class="bento-card bg-[#FEFAE0]/90 dark:bg-neutral-800 rounded-[2.5rem] p-6 border border-secondary/50 dark:border-white/10 flex flex-col justify-between overflow-hidden relative group">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img src="images/blog_img_7.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-20 dark:opacity-10" alt="Grooming Frequency">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] border border-secondary/60 dark:border-white/5">
+                        <img src="images/services_img_1.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-20 dark:opacity-10" alt="Grooming Frequency">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9.5px] font-black uppercase px-3 py-1 rounded-full tracking-wider shadow font-poppins">Grooming Frequency</span>
                         <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#FEFAE0] dark:to-neutral-800"></div>
                     </div>
-                    <div class="relative z-10 flex justify-between items-center">
-                        <span class="bg-[#CCD5AE] text-dark text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins">Schedules</span>
-                        <span class="text-dark/50 dark:text-white/50 text-[10px] font-semibold"><i class="fa-solid fa-eye"></i> 1.2k views</span>
+                    <div class="relative z-10 w-full flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-[#CCD5AE] text-dark text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins font-black">Schedules</span>
+                            <span class="text-dark/50 dark:text-white/50 text-[10px] font-semibold"><i class="fa-solid fa-eye"></i> 1.2k views</span>
+                        </div>
+                        <div class="text-left space-y-2 mt-4 flex-grow">
+                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2 hover:text-primary transition-colors">
+                                How Often Should Dogs Be Groomed?
+                            </h4>
+                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito leading-relaxed">
+                                Schedules differ dramatically by breed type. A double-coated Husky requires deep deshedding every 6 weeks, while short-haired breeds can wait up to 10 weeks. Regular maintenance ensures active protection against knots, matting, and seasonal skin allergies.
+                            </p>
+                        </div>
                     </div>
-                    <div class="relative z-10 text-left space-y-2 mt-4">
-                        <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2 hover:text-primary transition-colors">
-                            How Often Should Dogs Be Groomed?
-                        </h4>
-                        <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito">
-                            Schedules differ dramatically by breed type. A double-coated Husky requires deep deshedding every 6 weeks, while short-haired breeds can wait up to 10 weeks. Regular maintenance ensures active protection against knots, matting, and seasonal skin allergies.
-                        </p>
-                    </div>
-                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-auto">
+                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-6 w-full">
                         <span class="text-[10px] font-bold text-primary font-poppins"><i class="fa-solid fa-clock"></i> 4 min read</span>
                         <a href="#" class="text-xs font-bold text-dark dark:text-white hover:text-primary transition-all flex items-center gap-1">
                             Read <i class="fa-solid fa-chevron-right text-[8px]"></i>
@@ -849,8 +863,9 @@
 
                 <!-- Article 3: Card with dark backdrop overlay -->
                 <div class="bento-card bg-neutral-900 rounded-[2.5rem] p-6 border border-white/5 flex flex-col justify-between overflow-hidden relative group">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img src="images/blog_img_8.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" alt="Spa Treatments">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] border border-secondary/60 dark:border-white/5">
+                        <img src="images/home2_spa_bath.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" alt="Spa Treatments">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9.5px] font-black uppercase px-3 py-1 rounded-full tracking-wider shadow font-poppins">Spa Treatments</span>
                         <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
                     </div>
                     <div class="relative z-10 self-start bg-accent text-dark text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins">
@@ -863,8 +878,8 @@
                         <p class="text-xs text-white/80 line-clamp-2 font-nunito">
                             Why organic blueberry facials and customized hot-oil coat wraps are essential steps for cellular tear-stain removal and skin hydration.
                         </p>
-                        <div class="flex items-center gap-2 pt-2 text-[10px] text-white/60">
-                            <img src="images/blog_img_9.jpg" class="w-6 h-6 rounded-full object-cover" alt="Sophia Lin">
+                        <div class="flex items-center gap-2 mt-4 text-[11px] text-dark/50 dark:text-white/40">
+                            <img src="images/home2_avatar_2.jpg" class="w-6 h-6 rounded-full object-cover" alt="Sophia Lin" />
                             <span>Sophia Lin • 6 min read</span>
                         </div>
                     </div>
@@ -872,18 +887,25 @@
 
                 <!-- Article 4: Card -->
                 <div class="bento-card bg-[#FEFAE0]/90 dark:bg-neutral-800 rounded-[2.5rem] p-6 border border-secondary/50 dark:border-white/10 flex flex-col justify-between overflow-hidden relative group">
-                    <div class="relative z-10 self-start bg-[#D4A373]/20 text-primary dark:text-[#D4A373] text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins">
-                        Seasonal Care
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] border border-secondary/60 dark:border-white/5">
+                        <img src="images/testimonials_img_10.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-10" alt="Seasonal Care">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9.5px] font-black uppercase px-3 py-1 rounded-full tracking-wider shadow font-poppins">Seasonal Care</span>
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#FEFAE0] dark:to-neutral-800"></div>
                     </div>
-                    <div class="relative z-10 text-left space-y-2 mt-4">
-                        <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2">
-                            Seasonal Coat Care Guide
-                        </h4>
-                        <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito">
-                            Transitioning from winter cold directly to humid spring triggers deep shedding cycles. Learn exactly how to brush out dense undercoats without scratching vulnerable skin, utilizing professional-grade de-shedding combs and nourishing botanical sprays.
-                        </p>
+                    <div class="relative z-10 w-full flex flex-col flex-grow">
+                        <span class="self-start bg-[#D4A373]/20 text-primary dark:text-[#D4A373] text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins font-black">
+                            Seasonal Care
+                        </span>
+                        <div class="text-left space-y-2 mt-4 flex-grow">
+                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2">
+                                Seasonal Coat Care Guide
+                            </h4>
+                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito leading-relaxed">
+                                Transitioning from winter cold directly to humid spring triggers deep shedding cycles. Learn exactly how to brush out dense undercoats without scratching vulnerable skin, utilizing professional-grade de-shedding combs and nourishing botanical sprays.
+                            </p>
+                        </div>
                     </div>
-                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-auto">
+                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-6 w-full">
                         <span class="text-[10px] font-bold text-primary font-poppins"><i class="fa-solid fa-clock"></i> 8 min read</span>
                         <a href="#" class="text-xs font-bold text-dark dark:text-white hover:text-primary transition-all flex items-center gap-1">
                             Read <i class="fa-solid fa-chevron-right text-[8px]"></i>
@@ -893,19 +915,26 @@
 
                 <!-- Article 5: Card -->
                 <div class="bento-card bg-[#FEFAE0]/90 dark:bg-neutral-800 rounded-[2.5rem] p-6 border border-secondary/50 dark:border-white/10 flex flex-col justify-between overflow-hidden relative group">
-                    <div class="relative z-10 self-start bg-primary/10 text-primary text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins">
-                        Therapy Basics
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] border border-secondary/60 dark:border-white/5">
+                        <img src="images/about_img_9.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-10" alt="Therapy Basics">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9.5px] font-black uppercase px-3 py-1 rounded-full tracking-wider shadow font-poppins">Therapy Basics</span>
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#FEFAE0] dark:to-neutral-800"></div>
                     </div>
-                    <div class="relative z-10 text-left space-y-2 mt-4">
-                        <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2">
-                            Stress-Free Grooming Techniques
-                        </h4>
-                        <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito">
-                            Using simple positive conditioning methods, scent familiarity, and sound mufflers to remove salon anxiety entirely from sensitive or elderly dogs. Banish fear and introduce your pet to a peaceful cage-free styling environment.
-                        </p>
+                    <div class="relative z-10 w-full flex flex-col flex-grow">
+                        <span class="self-start bg-primary/10 text-primary text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins font-black">
+                            Therapy Basics
+                        </span>
+                        <div class="text-left space-y-2 mt-4 flex-grow">
+                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2">
+                                Stress-Free Grooming Techniques
+                            </h4>
+                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito leading-relaxed">
+                                Using simple positive conditioning methods, scent familiarity, and sound mufflers to remove salon anxiety entirely from sensitive or elderly dogs. Banish fear and introduce your pet to a peaceful cage-free styling environment.
+                            </p>
+                        </div>
                     </div>
-                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-auto">
-                        <span class="text-[10px] font-bold text-[#CCD5AE] font-poppins"><i class="fa-solid fa-clock"></i> 5 min read</span>
+                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-6 w-full">
+                        <span class="text-[10px] font-bold text-primary font-poppins"><i class="fa-solid fa-clock"></i> 5 min read</span>
                         <a href="#" class="text-xs font-bold text-dark dark:text-white hover:text-primary transition-all flex items-center gap-1">
                             Read <i class="fa-solid fa-chevron-right text-[8px]"></i>
                         </a>
@@ -914,22 +943,25 @@
 
                 <!-- Article 6: Card -->
                 <div class="bento-card bg-[#FEFAE0]/90 dark:bg-neutral-800 rounded-[2.5rem] p-6 border border-secondary/50 dark:border-white/10 flex flex-col justify-between overflow-hidden relative group">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img src="images/blog_img_10.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-10" alt="Skin Care">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[16/10] border border-secondary/60 dark:border-white/5">
+                        <img src="images/home2_flea_treatment.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-10" alt="Skin Care">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9.5px] font-black uppercase px-3 py-1 rounded-full tracking-wider shadow font-poppins">Skin Care</span>
                         <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#FEFAE0] dark:to-neutral-800"></div>
                     </div>
-                    <div class="relative z-10 self-start bg-primary text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins">
-                        Skin Hygiene
+                    <div class="relative z-10 w-full flex flex-col flex-grow">
+                        <span class="self-start bg-primary text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full font-poppins font-black">
+                            Skin Hygiene
+                        </span>
+                        <div class="text-left space-y-2 mt-4 flex-grow">
+                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2">
+                                Healthy Skin & Fur Care
+                            </h4>
+                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito leading-relaxed">
+                                Skin conditions like dry scales or yeast-prone ears require expert veterinary guidance and gentle enzymatic washes. Understand how diet connects directly to the shine of their coat and how ozone baths promote deep dermal cell restoration.
+                            </p>
+                        </div>
                     </div>
-                    <div class="relative z-10 text-left space-y-2 mt-4">
-                        <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2">
-                            Healthy Skin & Fur Care
-                        </h4>
-                        <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-4 font-nunito">
-                            Skin conditions like dry scales or yeast-prone ears require expert veterinary guidance and gentle enzymatic washes. Understand how diet connects directly to the shine of their coat and how ozone baths promote deep dermal cell restoration.
-                        </p>
-                    </div>
-                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-auto">
+                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-secondary/50 dark:border-white/10 mt-6 w-full">
                         <span class="text-[10px] font-bold text-primary font-poppins"><i class="fa-solid fa-clock"></i> 6 min read</span>
                         <a href="#" class="text-xs font-bold text-dark dark:text-white hover:text-primary transition-all flex items-center gap-1">
                             Read <i class="fa-solid fa-chevron-right text-[8px]"></i>
@@ -949,9 +981,9 @@
                 <!-- Left Immersive Visual Panel -->
                 <div class="lg:col-span-5 relative">
                     <!-- Layered Image Stack -->
-                    <div class="relative w-full max-w-md mx-auto aspect-square rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white dark:border-neutral-800">
-                        <img src="images/blog_img_11.jpg" class="w-full h-full object-cover" alt="Husky Grooming Session">
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark/65 via-transparent to-transparent"></div>
+                    <div class="relative w-full aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-secondary dark:border-white/10 shadow-2xl">
+                        <img src="images/why_choose_us_dog.png" class="w-full h-full object-cover" alt="Husky Grooming Session">
+                        <div class="absolute inset-0 bg-dark/15"></div>
                     </div>
 
 
@@ -1052,133 +1084,103 @@
             <!-- Categories Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 
-                <!-- Category 1 -->
-                <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3] border border-secondary/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500">
-                    <img src="images/blog_img_7.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Grooming Tips">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/65 to-transparent transition-opacity group-hover:opacity-90"></div>
+                <!-- Domain 1 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] border border-secondary dark:border-white/10 group shadow-md text-left">
+                    <img src="images/home2_full_grooming.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Grooming Tips">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/45 to-transparent"></div>
                     
-                    <div class="absolute inset-0 p-8 flex flex-col justify-between text-left">
-                        <div class="self-end bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider font-poppins">
-                            14 Articles
-                        </div>
-                        <div class="space-y-2">
-                            <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center mb-2">
-                                <i class="fa-solid fa-scissors"></i>
-                            </div>
-                            <h3 class="text-xl font-serif font-bold text-white">Grooming Tips</h3>
-                            <p class="text-xs text-white/80 line-clamp-2 font-nunito">Professional coat trimming guidelines, breed shapes, and tangling solutions.</p>
-                            <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-primary dark:text-[#D4A373] mt-2 group-hover:underline">
-                                Explore Domain <i class="fa-solid fa-arrow-right-long ml-1 transition-transform group-hover:translate-x-1"></i>
+                    <div class="absolute inset-0 p-5 flex flex-col justify-between items-start z-10">
+                        <span class="bg-[#FAEDCD]/25 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">14 Articles</span>
+                        <div class="space-y-1.5 w-full">
+                            <h4 class="font-poppins font-bold text-sm text-white">Grooming Tips</h4>
+                            <p class="text-[10px] text-white/70 font-semibold line-clamp-2 leading-relaxed">Professional coat trimming guidelines, breed shapes, and tangling solutions.</p>
+                            <a href="#mosaicGrid" class="text-[9.5px] text-primary hover:text-white font-bold uppercase tracking-wider transition-colors inline-block pt-1 flex items-center gap-1">
+                                Explore Domain <i class="fa-solid fa-arrow-right text-[8px]"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Category 2 -->
-                <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3] border border-secondary/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500">
-                    <img src="images/blog_img_8.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Puppy Care">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/65 to-transparent transition-opacity group-hover:opacity-90"></div>
+                <!-- Domain 2 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] border border-secondary dark:border-white/10 group shadow-md text-left">
+                    <img src="images/service_puppy_grooming.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Puppy Care">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/45 to-transparent"></div>
                     
-                    <div class="absolute inset-0 p-8 flex flex-col justify-between text-left">
-                        <div class="self-end bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider font-poppins">
-                            9 Articles
-                        </div>
-                        <div class="space-y-2">
-                            <div class="w-10 h-10 rounded-xl bg-accent text-dark flex items-center justify-center mb-2">
-                                <i class="fa-solid fa-baby"></i>
-                            </div>
-                            <h3 class="text-xl font-serif font-bold text-white">Puppy Care</h3>
-                            <p class="text-xs text-white/80 line-clamp-2 font-nunito">Safe, gentle intro therapies, sound acclimatization, and soft coat hydration.</p>
-                            <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-accent mt-2 group-hover:underline">
-                                Explore Domain <i class="fa-solid fa-arrow-right-long ml-1 transition-transform group-hover:translate-x-1"></i>
+                    <div class="absolute inset-0 p-5 flex flex-col justify-between items-start z-10">
+                        <span class="bg-[#FAEDCD]/25 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">9 Articles</span>
+                        <div class="space-y-1.5 w-full">
+                            <h4 class="font-poppins font-bold text-sm text-white">Puppy Care</h4>
+                            <p class="text-[10px] text-white/70 font-semibold line-clamp-2 leading-relaxed">Safe, gentle intro therapies, sound acclimatization, and soft coat hydration.</p>
+                            <a href="#mosaicGrid" class="text-[9.5px] text-primary hover:text-white font-bold uppercase tracking-wider transition-colors inline-block pt-1 flex items-center gap-1">
+                                Explore Domain <i class="fa-solid fa-arrow-right text-[8px]"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Category 3 -->
-                <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3] border border-secondary/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500">
-                    <img src="images/blog_img_13.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Dog Nutrition">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/65 to-transparent transition-opacity group-hover:opacity-90"></div>
+                <!-- Domain 3 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] border border-secondary dark:border-white/10 group shadow-md text-left">
+                    <img src="images/testimonials_img_5.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Dog Nutrition">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/45 to-transparent"></div>
                     
-                    <div class="absolute inset-0 p-8 flex flex-col justify-between text-left">
-                        <div class="self-end bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider font-poppins">
-                            12 Articles
-                        </div>
-                        <div class="space-y-2">
-                            <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center mb-2">
-                                <i class="fa-solid fa-bone"></i>
-                            </div>
-                            <h3 class="text-xl font-serif font-bold text-white">Dog Nutrition</h3>
-                            <p class="text-xs text-white/80 line-clamp-2 font-nunito">Essential fatty acids, dietary shine boosts, and foods supporting skin barrier repair.</p>
-                            <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-primary dark:text-[#D4A373] mt-2 group-hover:underline">
-                                Explore Domain <i class="fa-solid fa-arrow-right-long ml-1 transition-transform group-hover:translate-x-1"></i>
+                    <div class="absolute inset-0 p-5 flex flex-col justify-between items-start z-10">
+                        <span class="bg-[#FAEDCD]/25 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">12 Articles</span>
+                        <div class="space-y-1.5 w-full">
+                            <h4 class="font-poppins font-bold text-sm text-white">Dog Nutrition</h4>
+                            <p class="text-[10px] text-white/70 font-semibold line-clamp-2 leading-relaxed">Essential fatty acids, dietary shine boosts, and foods supporting skin barrier repair.</p>
+                            <a href="#mosaicGrid" class="text-[9.5px] text-primary hover:text-white font-bold uppercase tracking-wider transition-colors inline-block pt-1 flex items-center gap-1">
+                                Explore Domain <i class="fa-solid fa-arrow-right text-[8px]"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Category 4 -->
-                <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3] border border-secondary/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500">
-                    <img src="images/blog_img_14.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Spa Treatments">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/65 to-transparent transition-opacity group-hover:opacity-90"></div>
+                <!-- Domain 4 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] border border-secondary dark:border-white/10 group shadow-md text-left">
+                    <img src="images/packages_img_6.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Spa Treatments">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/45 to-transparent"></div>
                     
-                    <div class="absolute inset-0 p-8 flex flex-col justify-between text-left">
-                        <div class="self-end bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider font-poppins">
-                            16 Articles
-                        </div>
-                        <div class="space-y-2">
-                            <div class="w-10 h-10 rounded-xl bg-accent text-dark flex items-center justify-center mb-2">
-                                <i class="fa-solid fa-spa"></i>
-                            </div>
-                            <h3 class="text-xl font-serif font-bold text-white">Spa Treatments</h3>
-                            <p class="text-xs text-white/80 line-clamp-2 font-nunito">Hot wraps, blueberry facials, tear removal details, and deep paw balms.</p>
-                            <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-accent mt-2 group-hover:underline">
-                                Explore Domain <i class="fa-solid fa-arrow-right-long ml-1 transition-transform group-hover:translate-x-1"></i>
+                    <div class="absolute inset-0 p-5 flex flex-col justify-between items-start z-10">
+                        <span class="bg-[#FAEDCD]/25 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">16 Articles</span>
+                        <div class="space-y-1.5 w-full">
+                            <h4 class="font-poppins font-bold text-sm text-white">Spa Treatments</h4>
+                            <p class="text-[10px] text-white/70 font-semibold line-clamp-2 leading-relaxed">Hot wraps, blueberry facials, tear removal details, and deep paw balms.</p>
+                            <a href="#mosaicGrid" class="text-[9.5px] text-primary hover:text-white font-bold uppercase tracking-wider transition-colors inline-block pt-1 flex items-center gap-1">
+                                Explore Domain <i class="fa-solid fa-arrow-right text-[8px]"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Category 5 -->
-                <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3] border border-secondary/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500">
-                    <img src="images/blog_img_15.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Seasonal Grooming">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/65 to-transparent transition-opacity group-hover:opacity-90"></div>
+                <!-- Domain 5 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] border border-secondary dark:border-white/10 group shadow-md text-left">
+                    <img src="images/services_img_7.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Seasonal Grooming">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/45 to-transparent"></div>
                     
-                    <div class="absolute inset-0 p-8 flex flex-col justify-between text-left">
-                        <div class="self-end bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider font-poppins">
-                            8 Articles
-                        </div>
-                        <div class="space-y-2">
-                            <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center mb-2">
-                                <i class="fa-solid fa-snowflake"></i>
-                            </div>
-                            <h3 class="text-xl font-serif font-bold text-white">Seasonal Grooming</h3>
-                            <p class="text-xs text-white/80 line-clamp-2 font-nunito">Shedding spikes in hot summers, winter insulation locks, and wet mud protection.</p>
-                            <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-primary dark:text-[#D4A373] mt-2 group-hover:underline">
-                                Explore Domain <i class="fa-solid fa-arrow-right-long ml-1 transition-transform group-hover:translate-x-1"></i>
+                    <div class="absolute inset-0 p-5 flex flex-col justify-between items-start z-10">
+                        <span class="bg-[#FAEDCD]/25 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">8 Articles</span>
+                        <div class="space-y-1.5 w-full">
+                            <h4 class="font-poppins font-bold text-sm text-white">Seasonal Grooming</h4>
+                            <p class="text-[10px] text-white/70 font-semibold line-clamp-2 leading-relaxed">Shedding spikes in hot summers, winter insulation locks, and wet mud protection.</p>
+                            <a href="#mosaicGrid" class="text-[9.5px] text-primary hover:text-white font-bold uppercase tracking-wider transition-colors inline-block pt-1 flex items-center gap-1">
+                                Explore Domain <i class="fa-solid fa-arrow-right text-[8px]"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Category 6 -->
-                <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3] border border-secondary/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500">
-                    <img src="images/blog_img_10.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Pet Wellness">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/65 to-transparent transition-opacity group-hover:opacity-90"></div>
+                <!-- Domain 6 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] border border-secondary dark:border-white/10 group shadow-md text-left">
+                    <img src="images/service_flea_treatment.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Pet Wellness">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/45 to-transparent"></div>
                     
-                    <div class="absolute inset-0 p-8 flex flex-col justify-between text-left">
-                        <div class="self-end bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider font-poppins">
-                            15 Articles
-                        </div>
-                        <div class="space-y-2">
-                            <div class="w-10 h-10 rounded-xl bg-accent text-dark flex items-center justify-center mb-2">
-                                <i class="fa-solid fa-shield-dog"></i>
-                            </div>
-                            <h3 class="text-xl font-serif font-bold text-white">Pet Wellness</h3>
-                            <p class="text-xs text-white/80 line-clamp-2 font-nunito">Stress reduction, cage-free comfort studies, and psychological calming steps.</p>
-                            <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-accent mt-2 group-hover:underline">
-                                Explore Domain <i class="fa-solid fa-arrow-right-long ml-1 transition-transform group-hover:translate-x-1"></i>
+                    <div class="absolute inset-0 p-5 flex flex-col justify-between items-start z-10">
+                        <span class="bg-[#FAEDCD]/25 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg">15 Articles</span>
+                        <div class="space-y-1.5 w-full">
+                            <h4 class="font-poppins font-bold text-sm text-white">Pet Wellness</h4>
+                            <p class="text-[10px] text-white/70 font-semibold line-clamp-2 leading-relaxed">Stress reduction, cage-free comfort studies, and psychological calming steps.</p>
+                            <a href="#mosaicGrid" class="text-[9.5px] text-primary hover:text-white font-bold uppercase tracking-wider transition-colors inline-block pt-1 flex items-center gap-1">
+                                Explore Domain <i class="fa-solid fa-arrow-right text-[8px]"></i>
                             </a>
                         </div>
                     </div>
@@ -1212,7 +1214,7 @@
                 <div class="lg:col-span-5 bg-white dark:bg-neutral-800 rounded-[2.5rem] p-8 border border-secondary/60 dark:border-white/10 flex flex-col justify-between text-left shadow-xl">
                     <div class="space-y-6">
                         <div class="relative w-28 h-28 rounded-3xl overflow-hidden border-4 border-primary/20 shadow-md">
-                            <img src="images/blog_img_16.jpg" class="w-full h-full object-cover" alt="Sophia Lin Portrait">
+                            <img src="images/home2_avatar_2.jpg" class="w-full h-full object-cover" alt="Sophia Lin Portrait">
                         </div>
                         <div class="space-y-2">
                             <span class="bg-primary/10 text-primary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-poppins inline-block">Chief Behaviorist</span>
@@ -1240,7 +1242,7 @@
                     <!-- Transformation Card 1 -->
                     <div class="bg-white/80 dark:bg-neutral-800/80 rounded-[2rem] p-6 border border-secondary/50 dark:border-white/10 shadow-lg flex flex-col sm:flex-row gap-6 items-center text-left hover:scale-[1.01] transition-transform">
                         <div class="w-full sm:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden shrink-0 border border-secondary/30">
-                            <img src="images/blog_img_17.jpg" class="w-full h-full object-cover" alt="Golden retriever Max">
+                            <img src="images/teddy_after.jpg" class="w-full h-full object-cover" alt="Golden retriever Max">
                         </div>
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
@@ -1258,7 +1260,7 @@
                     <!-- Transformation Card 2 -->
                     <div class="bg-white/80 dark:bg-neutral-800/80 rounded-[2rem] p-6 border border-secondary/50 dark:border-white/10 shadow-lg flex flex-col sm:flex-row gap-6 items-center text-left hover:scale-[1.01] transition-transform">
                         <div class="w-full sm:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden shrink-0 border border-secondary/30">
-                            <img src="images/blog_img_18.jpg" class="w-full h-full object-cover" alt="Bella Poodle">
+                            <img src="images/bella_after.jpg" class="w-full h-full object-cover" alt="Bella Poodle">
                         </div>
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
@@ -1314,74 +1316,57 @@
             <!-- Floating Latest Article Cards (3 Column) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 relative z-10">
                 
-                <!-- Article Card 1 -->
-                <div class="bg-bg/40 dark:bg-neutral-800 rounded-t-[4rem] rounded-b-[2rem] border border-secondary dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col group text-left">
-                    <div class="aspect-video w-full overflow-hidden relative">
-                        <img src="images/blog_img_19.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Mobile Grooming Benefits">
-                        <div class="absolute top-4 left-4 bg-primary text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-poppins shadow">
-                            Driveway Life
-                        </div>
+                <!-- Latest Insight 1 -->
+                <div class="flex flex-col bg-[#FAF9F5] dark:bg-neutral-800/40 rounded-[2.2rem] border border-secondary dark:border-white/5 hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 group">
+                    <div class="relative rounded-t-[2rem] overflow-hidden aspect-[16/9]">
+                        <img src="images/home2_luxury_bg.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Mobile Grooming Benefits">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-lg tracking-wider font-poppins">Driveway Life</span>
                     </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <span class="text-[10px] text-dark/50 dark:text-white/50 font-bold uppercase tracking-wider font-poppins">May 15, 2026 • Emma Stone</span>
-                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2 hover:text-primary transition-colors">
-                                Mobile Grooming Benefits
-                            </h4>
-                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-3 font-nunito font-semibold leading-relaxed">
+                    <div class="p-6 text-left flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <p class="text-[10px] text-dark/40 dark:text-white/40 font-bold uppercase tracking-widest">May 15, 2026 • Emma Stone</p>
+                            <h4 class="font-serif font-bold text-base text-dark dark:text-white group-hover:text-primary transition-colors">Mobile Grooming Benefits</h4>
+                            <p class="text-xs text-dark/70 dark:text-white/60 font-semibold leading-relaxed line-clamp-2">
                                 Zero-commute, cage-free spaces, and completely direct master styling. Explore why busy pet owners are turning driveway spaces into complete luxurious grooming salons.
                             </p>
                         </div>
-                        <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-primary mt-6 hover:text-dark dark:hover:text-white transition-colors group/link">
-                            Read Article <i class="fa-solid fa-arrow-right text-[10px] ml-1 transition-transform group-hover/link:translate-x-1"></i>
-                        </a>
+                        <a href="#mosaicGrid" class="text-[10px] text-primary hover:text-dark font-black uppercase tracking-wider transition-colors inline-block pt-1">Read Article <i class="fa-solid fa-chevron-right text-[8px]"></i></a>
                     </div>
                 </div>
 
-                <!-- Article Card 2 -->
-                <div class="bg-bg/40 dark:bg-neutral-800 rounded-t-[4rem] rounded-b-[2rem] border border-secondary dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col group text-left">
-                    <div class="aspect-video w-full overflow-hidden relative">
-                        <img src="images/blog_img_20.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="VIP Pet Spa Experiences">
-                        <div class="absolute top-4 left-4 bg-accent text-dark text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-poppins shadow">
-                            Exclusive
-                        </div>
+                <!-- Latest Insight 2 -->
+                <div class="flex flex-col bg-[#FAF9F5] dark:bg-neutral-800/40 rounded-[2.2rem] border border-secondary dark:border-white/5 hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 group">
+                    <div class="relative rounded-t-[2rem] overflow-hidden aspect-[16/9]">
+                        <img src="images/home2_van_interior.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="VIP Pet Spa Experiences">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-lg tracking-wider font-poppins">Exclusive</span>
                     </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <span class="text-[10px] text-dark/50 dark:text-white/50 font-bold uppercase tracking-wider font-poppins">May 12, 2026 • Sophia Lin</span>
-                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2 hover:text-primary transition-colors">
-                                VIP Pet Spa Experiences
-                            </h4>
-                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-3 font-nunito font-semibold leading-relaxed">
+                    <div class="p-6 text-left flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <p class="text-[10px] text-dark/40 dark:text-white/40 font-bold uppercase tracking-widest">May 12, 2026 • Sophia Lin</p>
+                            <h4 class="font-serif font-bold text-base text-dark dark:text-white group-hover:text-primary transition-colors">VIP Pet Spa Experiences</h4>
+                            <p class="text-xs text-dark/70 dark:text-white/60 font-semibold leading-relaxed line-clamp-2">
                                 Step inside our customized high-end Mercedes Sprinter vans to discover aromatherapy diffusers, gentle hydrobath massage flows, and top-tier organic treatment systems.
                             </p>
                         </div>
-                        <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-primary mt-6 hover:text-dark dark:hover:text-white transition-colors group/link">
-                            Read Article <i class="fa-solid fa-arrow-right text-[10px] ml-1 transition-transform group-hover/link:translate-x-1"></i>
-                        </a>
+                        <a href="#mosaicGrid" class="text-[10px] text-primary hover:text-dark font-black uppercase tracking-wider transition-colors inline-block pt-1">Read Article <i class="fa-solid fa-chevron-right text-[8px]"></i></a>
                     </div>
                 </div>
 
-                <!-- Article Card 3 -->
-                <div class="bg-bg/40 dark:bg-neutral-800 rounded-t-[4rem] rounded-b-[2rem] border border-secondary dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col group text-left">
-                    <div class="aspect-video w-full overflow-hidden relative">
-                        <img src="images/blog_img_21.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Grooming Myths">
-                        <div class="absolute top-4 left-4 bg-primary text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-poppins shadow">
-                            Pet Myths
-                        </div>
+                <!-- Latest Insight 3 -->
+                <div class="flex flex-col bg-[#FAF9F5] dark:bg-neutral-800/40 rounded-[2.2rem] border border-secondary dark:border-white/5 hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 group">
+                    <div class="relative rounded-t-[2rem] overflow-hidden aspect-[16/9]">
+                        <img src="images/home2_nail_paw.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Grooming Myths">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-lg tracking-wider font-poppins">Pet Myths</span>
                     </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <span class="text-[10px] text-dark/50 dark:text-white/50 font-bold uppercase tracking-wider font-poppins">May 09, 2026 • Emma Stone</span>
-                            <h4 class="font-serif font-bold text-lg text-dark dark:text-white line-clamp-2 hover:text-primary transition-colors">
-                                Grooming Myths Explained
-                            </h4>
-                            <p class="text-xs text-dark/70 dark:text-white/70 line-clamp-5 font-nunito font-semibold leading-relaxed">
+                    <div class="p-6 text-left flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <p class="text-[10px] text-dark/40 dark:text-white/40 font-bold uppercase tracking-widest">May 09, 2026 • Emma Stone</p>
+                            <h4 class="font-serif font-bold text-base text-dark dark:text-white group-hover:text-primary transition-colors">Grooming Myths Explained</h4>
+                            <p class="text-xs text-dark/70 dark:text-white/60 font-semibold leading-relaxed line-clamp-2">
                                 Demystifying bad advice about double-coat shaving, human baby shampoos on canine skin layers, and nail-grinding fear conditioning. Our styling experts explain correct groomer .
+                            </p>
                         </div>
-                        <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-primary mt-6 hover:text-dark dark:hover:text-white transition-colors group/link">
-                            Read Article <i class="fa-solid fa-arrow-right text-[10px] ml-1 transition-transform group-hover/link:translate-x-1"></i>
-                        </a>
+                        <a href="#mosaicGrid" class="text-[10px] text-primary hover:text-dark font-black uppercase tracking-wider transition-colors inline-block pt-1">Read Article <i class="fa-solid fa-chevron-right text-[8px]"></i></a>
                     </div>
                 </div>
 
@@ -1390,7 +1375,7 @@
             <!-- IMMERSIVE FINAL LUXURY CTA BANNER -->
             <div class="relative rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white dark:border-neutral-800 text-center py-20 px-6 max-w-5xl mx-auto z-10 group">
                 <div class="absolute inset-0 z-0 overflow-hidden">
-                    <img src="images/blog_img_22.jpg" class="w-full h-full object-cover transition-transform duration-[12s] group-hover:scale-105 opacity-20 dark:opacity-10" alt="Beautiful Dog Portrait">
+                    <img src="images/services_hero_bg.jpg" class="w-full h-full object-cover transition-transform duration-[12s] group-hover:scale-105 opacity-20 dark:opacity-10" alt="Beautiful Dog Portrait">
                     <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-dark"></div>
                 </div>
 

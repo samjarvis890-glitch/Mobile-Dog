@@ -256,6 +256,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
 <body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
@@ -662,7 +670,7 @@
      <section class="relative min-h-[95vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden bg-neutral-950 font-poppins pt-24 pb-20 md:py-28">
          <!-- Cinematic Aligned Background Image under deep gradient overlay -->
          <div class="absolute inset-0 z-0">
-             <img src="images/gallery_img_1.jpg" alt="Pristine Dog Care Portfolio" class="w-full h-full object-cover object-center opacity-15 scale-100 pointer-events-none" />
+             <img src="images/services_hero_bg.jpg" alt="Pristine Dog Care Portfolio" class="w-full h-full object-cover object-center opacity-15 scale-100 pointer-events-none" />
              <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/90 via-neutral-950/70 to-neutral-950 z-10"></div>
          </div>
 
@@ -671,7 +679,7 @@
                  <!-- Left Column: Content -->
                  <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
                      <span class="inline-flex items-center gap-2 bg-primary/20 border border-primary/40 text-primary px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest animate-pulse font-poppins">
-                         <i class="fa-solid fa-camera text-xs"></i> ✨ LUXURY PORTFOLIO WALL
+                         <i class="fa-solid fa-images text-xs"></i> LUXURY PORTFOLIO WALL
                      </span>
                      
                      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-poppins font-black text-white leading-tight">
@@ -719,7 +727,7 @@
                      <!-- Collage Card 1: Teddy (Golden Retriever Mix) -->
                      <div class="absolute w-[220px] aspect-[4/5] bg-white/10 dark:bg-neutral-800/40 backdrop-blur-xl border border-white/20 p-3 rounded-[2rem] shadow-2xl transform -rotate-12 -translate-x-16 -translate-y-8 hover:rotate-0 hover:-translate-y-12 hover:scale-105 hover:z-30 transition-all duration-500 group cursor-pointer" onclick="openLightbox(0)">
                          <div class="w-full h-[80%] rounded-[1.5rem] overflow-hidden">
-                             <img src="images/gallery_img_2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                             <img src="images/teddy_after.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                          </div>
                          <div class="pt-3 text-center">
                              <h4 class="font-poppins font-black text-xs text-white">Teddy’s Groom</h4>
@@ -730,7 +738,7 @@
                      <!-- Collage Card 2: Bella (Labradoodle) -->
                      <div class="absolute w-[210px] aspect-[4/5] bg-white/10 dark:bg-neutral-800/40 backdrop-blur-xl border border-white/20 p-3 rounded-[2rem] shadow-2xl transform rotate-6 translate-x-16 translate-y-12 hover:rotate-0 hover:-translate-y-4 hover:scale-105 hover:z-30 transition-all duration-500 group cursor-pointer" onclick="openLightbox(1)">
                          <div class="w-full h-[80%] rounded-[1.5rem] overflow-hidden">
-                             <img src="images/gallery_img_3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                             <img src="images/bella_after.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                          </div>
                          <div class="pt-3 text-center">
                              <h4 class="font-poppins font-black text-xs text-white">Bella’s Spa</h4>
@@ -741,7 +749,7 @@
                      <!-- Collage Card 3: Coco (Poodle Mix) -->
                      <div class="absolute w-[180px] aspect-[4/5] bg-white/10 dark:bg-neutral-800/40 backdrop-blur-xl border border-white/20 p-3 rounded-[2rem] shadow-2xl transform -rotate-3 -translate-y-24 translate-x-4 hover:rotate-0 hover:-translate-y-36 hover:scale-105 hover:z-30 transition-all duration-500 group cursor-pointer" onclick="openLightbox(2)">
                          <div class="w-full h-[80%] rounded-[1.5rem] overflow-hidden">
-                             <img src="images/gallery_img_4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                             <img src="images/coco_after.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                          </div>
                          <div class="pt-3 text-center">
                              <h4 class="font-poppins font-black text-xs text-white">Coco’s Trim</h4>
@@ -777,7 +785,7 @@
                 <!-- Masonry Card 1 -->
                 <div class="flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(0)">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
-                        <img src="images/gallery_img_2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src="images/teddy_before.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Before</span>
                     </div>
                     <div class="p-4 text-left flex-grow flex flex-col justify-between">
@@ -796,7 +804,7 @@
                 <!-- Masonry Card 2 -->
                 <div class="flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(1)">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
-                        <img src="images/gallery_img_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src="images/bella_before.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-4 left-4 bg-accent text-dark text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Active Wash</span>
                     </div>
                     <div class="p-4 text-left flex-grow flex flex-col justify-between">
@@ -815,7 +823,7 @@
                 <!-- Masonry Card 3 -->
                 <div class="flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(2)">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
-                        <img src="images/gallery_img_4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src="images/coco_after.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-4 left-4 bg-amber-500 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Finished Groom</span>
                     </div>
                     <div class="p-4 text-left flex-grow flex flex-col justify-between">
@@ -834,7 +842,7 @@
                 <!-- Masonry Card 4 -->
                 <div class="masonry-extra hidden flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(3)">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
-                        <img src="images/gallery_img_5.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src="images/home2_full_grooming.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Scissor Cut</span>
                     </div>
                     <div class="p-4 text-left flex-grow flex flex-col justify-between">
@@ -853,7 +861,7 @@
                 <!-- Masonry Card 5 -->
                 <div class="masonry-extra hidden flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(4)">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
-                        <img src="images/gallery_img_6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src="images/home2_spa_bath.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-4 left-4 bg-red-500 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Spa Treat</span>
                     </div>
                     <div class="p-4 text-left flex-grow flex flex-col justify-between">
@@ -872,7 +880,7 @@
                 <!-- Masonry Card 6 -->
                 <div class="masonry-extra hidden flex flex-col h-full bg-bg/25 dark:bg-neutral-800/20 rounded-[2rem] border border-secondary dark:border-white/10 p-4 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer" onclick="openLightbox(5)">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-secondary/40 dark:border-white/5">
-                        <img src="images/gallery_img_7.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src="images/services_img_7.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <span class="absolute top-4 left-4 bg-accent text-dark text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider shadow">Blow Dry</span>
                     </div>
                     <div class="p-4 text-left flex-grow flex flex-col justify-between">
@@ -920,12 +928,12 @@
                     <div id="sliderWrapper" class="relative w-full max-w-2xl aspect-[16/10] rounded-[2.5rem] overflow-hidden border-2 border-white/10 shadow-2xl select-none">
                         
                         <!-- After Image (Fully Visible Base Layer) -->
-                        <img src="images/gallery_img_8.jpg" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+                        <img src="images/teddy_after.jpg" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
                         <span class="absolute bottom-4 right-6 bg-green-500 text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-xl tracking-wider shadow-md z-20">Luxury After</span>
 
                         <!-- Before Image (Overlaid Layer that changes width dynamically) -->
                         <div id="beforeImageContainer" class="absolute inset-y-0 left-0 overflow-hidden w-1/2 z-10">
-                            <img src="images/gallery_img_9.jpg" class="absolute inset-y-0 left-0 w-full h-full object-cover max-w-none pointer-events-none" style="width: 100%;" />
+                            <img src="images/teddy_before.jpg" class="absolute inset-y-0 left-0 w-full h-full object-cover max-w-none pointer-events-none" style="width: 100%;" />
                             <span class="absolute bottom-4 left-6 bg-red-500 text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-xl tracking-wider shadow-md z-20">Intake Before</span>
                         </div>
 
@@ -1011,7 +1019,7 @@
                 <!-- Left Side: Large Featured Pet & Testimonial Overlay -->
                 <div class="lg:col-span-5 relative text-left font-nunito">
                     <div class="relative w-full aspect-[4/5] rounded-[3.2rem] overflow-hidden border border-secondary dark:border-white/10 shadow-2xl z-10 group">
-                        <img src="images/gallery_img_10.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <img src="images/why_choose_us_dog.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                         <div class="absolute inset-0 bg-gradient-to-t from-dark/65 via-dark/20 to-transparent"></div>
                     </div>
 
@@ -1042,7 +1050,7 @@
                                 <div class="space-y-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-secondary">
-                                            <img src="images/gallery_img_11.jpg" class="w-full h-full object-cover" />
+                                            <img src="images/teddy_after.jpg" class="w-full h-full object-cover" />
                                         </div>
                                         <div>
                                             <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Teddy</h4>
@@ -1064,7 +1072,7 @@
                                 <div class="space-y-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-secondary">
-                                            <img src="images/gallery_img_12.jpg" class="w-full h-full object-cover" />
+                                            <img src="images/coco_after.jpg" class="w-full h-full object-cover" />
                                         </div>
                                         <div>
                                             <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Coco</h4>
@@ -1086,7 +1094,7 @@
                                 <div class="space-y-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-secondary">
-                                            <img src="images/gallery_img_13.jpg" class="w-full h-full object-cover" />
+                                            <img src="images/bella_after.jpg" class="w-full h-full object-cover" />
                                         </div>
                                         <div>
                                             <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Bella</h4>
@@ -1132,7 +1140,7 @@
                 <!-- Left: Interactive hotspot visual panel -->
                 <div class="lg:col-span-7 relative flex justify-center">
                     <div class="relative w-full max-w-2xl aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-secondary dark:border-white/10 shadow-2xl">
-                        <img src="images/gallery_img_14.jpg" class="w-full h-full object-cover" />
+                        <img src="images/home2_van_interior.jpg" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-dark/25"></div>
 
                         <!-- Hotspot 1: On-Board Solar power grid -->
@@ -1216,7 +1224,7 @@
     <section class="relative py-24 bg-dark text-white text-center overflow-hidden font-poppins">
         <!-- Dog lifestyle background with dark overlays -->
         <div class="absolute inset-0 z-0">
-            <img src="images/gallery_img_15.jpg" class="w-full h-full object-cover opacity-15" />
+            <img src="images/services_hero_bg.jpg" class="w-full h-full object-cover opacity-15" />
             <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/95 to-dark/90"></div>
         </div>
 
@@ -1236,7 +1244,7 @@
                 <!-- Social Feed Card 1 -->
                 <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(0, 'social')">
                     <div class="aspect-square relative overflow-hidden">
-                        <img src="images/gallery_img_16.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <img src="images/home2_full_grooming.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                             <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 1.2k</span>
                             <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 84</span>
@@ -1248,7 +1256,7 @@
                 <!-- Social Feed Card 2 -->
                 <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(1, 'social')">
                     <div class="aspect-square relative overflow-hidden">
-                        <img src="images/gallery_img_17.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <img src="images/home2_puppy_grooming.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                             <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 940</span>
                             <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 62</span>
@@ -1260,7 +1268,7 @@
                 <!-- Social Feed Card 3 -->
                 <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(2, 'social')">
                     <div class="aspect-square relative overflow-hidden">
-                        <img src="images/gallery_img_18.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <img src="images/home2_spa_bath.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                             <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 2.4k</span>
                             <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 185</span>
@@ -1272,7 +1280,7 @@
                 <!-- Social Feed Card 4 -->
                 <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] group cursor-pointer" onclick="openLightbox(3, 'social')">
                     <div class="aspect-square relative overflow-hidden">
-                        <img src="images/gallery_img_19.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <img src="images/home2_nail_paw.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                             <span class="text-xs"><i class="fa-solid fa-heart text-red-500 mr-1 animate-bounce"></i> 1.8k</span>
                             <span class="text-xs"><i class="fa-solid fa-comment text-white mr-1"></i> 98</span>
@@ -1436,8 +1444,213 @@
             });
         };
 
+        // ── BEFORE/AFTER COMPARISON SLIDER ──
+        const handleSliderMove = (value) => {
+            const beforeContainer = document.getElementById('beforeImageContainer');
+            const sliderLine = document.getElementById('sliderLine');
+            if (beforeContainer && sliderLine) {
+                beforeContainer.style.width = value + '%';
+                sliderLine.style.left = value + '%';
+            }
+        };
+
+        // Expose function globally
+        window.handleSliderMove = handleSliderMove;
+
+        // ── MASONRY VIEW MORE MASONRY ──
+        const revealExtraMasonry = () => {
+            const extraCards = document.querySelectorAll('.masonry-extra');
+            extraCards.forEach(card => {
+                card.classList.remove('hidden');
+            });
+            const viewMoreBtn = document.getElementById('viewMoreBtn');
+            if (viewMoreBtn) {
+                viewMoreBtn.style.display = 'none';
+            }
+        };
+
+        window.revealExtraMasonry = revealExtraMasonry;
+
+        // ── VAN INTERIOR RIG HOTSPOTS ──
+        const toggleHotspotPopover = (id) => {
+            const cardIds = [1, 2, 3];
+            cardIds.forEach(cardId => {
+                const card = document.getElementById('hotspotCard-' + cardId);
+                if (card) {
+                    if (cardId === id) {
+                        card.classList.toggle('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        };
+
+        window.toggleHotspotPopover = toggleHotspotPopover;
+
+        // ── PORTFOLIO LIGHTBOX SYSTEM ──
+        const masonryItems = [
+            {
+                name: "Teddy",
+                breed: "Golden Retriever Mix",
+                img: "images/teddy_after.jpg",
+                caption: "Teddy’s summer styling and wash was completely stress-free. The organic botanical conditioner worked absolute wonders!"
+            },
+            {
+                name: "Bella",
+                breed: "Labradoodle",
+                img: "images/bella_after.jpg",
+                caption: "Bella smells like vanilla lavender! The on-board hydrobath is amazing, fully self-powered right in our driveway."
+            },
+            {
+                name: "Coco",
+                breed: "Poodle Mix",
+                img: "images/coco_after.jpg",
+                caption: "Coco used to hate salon grooming, but PawSpa’s gentle cage-free process has transformed her behavior completely."
+            },
+            {
+                name: "Milo",
+                breed: "Golden Retriever",
+                img: "images/home2_full_grooming.jpg",
+                caption: "Incredible scissoring detail on Milo's paws and tail. They treat your dog like their own best friend."
+            },
+            {
+                name: "Rocky",
+                breed: "Shih Tzu",
+                img: "images/home2_spa_bath.jpg",
+                caption: "Rocky loved the lavender bubble bath! Professional, prompt, and exceptionally cleanly mobile fleet."
+            },
+            {
+                name: "Bailey",
+                breed: "Cocker Spaniel",
+                img: "images/services_img_7.jpg",
+                caption: "Excellent deshedding blowout. The van has dedicated high-power solar blowers that make drying exceptionally safe."
+            }
+        ];
+
+        const socialItems = [
+            {
+                name: "Insta Feature",
+                breed: "@PawSpa Ambassadog",
+                img: "images/home2_full_grooming.jpg",
+                caption: "Love seeing our driveway transformation! Best mobile pet care in town. #PawSpa"
+            },
+            {
+                name: "TikTok Trend",
+                breed: "#drivewaytransformation",
+                img: "images/home2_puppy_grooming.jpg",
+                caption: "Rocky's first mobile grooming session was a major success. Safe, sanitary, and so easy!"
+            },
+            {
+                name: "Client Stories",
+                breed: "@PawSpa Ambassadog",
+                img: "images/home2_spa_bath.jpg",
+                caption: "Pure pampering right at our doorstep. Thank you for taking such good care of our buddy!"
+            },
+            {
+                name: "Community Post",
+                breed: "@PawSpa Ambassadog",
+                img: "images/home2_nail_paw.jpg",
+                caption: "The ozone bubble facial was an absolute game changer. Spotless and fresh! #drivewayspa"
+            }
+        ];
+
+        let currentLightboxIndex = 0;
+        let currentLightboxType = 'masonry';
+
+        const openLightbox = (index, type = 'masonry') => {
+            currentLightboxIndex = index;
+            currentLightboxType = type;
+            updateLightboxContent();
+            
+            const lightbox = document.getElementById('luxuryLightbox');
+            if (lightbox) {
+                lightbox.classList.remove('hidden');
+                setTimeout(() => {
+                    lightbox.classList.remove('opacity-0');
+                    lightbox.classList.add('opacity-100');
+                    const img = document.getElementById('lightboxZoomImg');
+                    if (img) {
+                        img.classList.remove('scale-95');
+                        img.classList.add('scale-100');
+                    }
+                }, 10);
+            }
+        };
+
+        const closeLightbox = () => {
+            const lightbox = document.getElementById('luxuryLightbox');
+            if (lightbox) {
+                lightbox.classList.remove('opacity-100');
+                lightbox.classList.add('opacity-0');
+                const img = document.getElementById('lightboxZoomImg');
+                if (img) {
+                    img.classList.remove('scale-100');
+                    img.classList.add('scale-95');
+                }
+                setTimeout(() => {
+                    lightbox.classList.add('hidden');
+                }, 300);
+            }
+        };
+
+        const updateLightboxContent = () => {
+            const items = currentLightboxType === 'masonry' ? masonryItems : socialItems;
+            const item = items[currentLightboxIndex];
+            if (!item) return;
+
+            const petName = document.getElementById('lightboxPetName');
+            const breed = document.getElementById('lightboxBreed');
+            const zoomImg = document.getElementById('lightboxZoomImg');
+            const caption = document.getElementById('lightboxCaption');
+
+            if (petName) petName.innerText = item.name;
+            if (breed) breed.innerText = item.breed;
+            if (zoomImg) zoomImg.src = item.img;
+            if (caption) caption.innerText = item.caption;
+        };
+
+        const nextLightboxImage = () => {
+            const items = currentLightboxType === 'masonry' ? masonryItems : socialItems;
+            currentLightboxIndex = (currentLightboxIndex + 1) % items.length;
+            updateLightboxContent();
+        };
+
+        const prevLightboxImage = () => {
+            const items = currentLightboxType === 'masonry' ? masonryItems : socialItems;
+            currentLightboxIndex = (currentLightboxIndex - 1 + items.length) % items.length;
+            updateLightboxContent();
+        };
+
+        window.openLightbox = openLightbox;
+        window.closeLightbox = closeLightbox;
+        window.nextLightboxImage = nextLightboxImage;
+        window.prevLightboxImage = prevLightboxImage;
+
+        // ── DOM CONTENT LOADED INITIALIZATIONS ──
         document.addEventListener('DOMContentLoaded', () => {
             updateDirToggleLabels();
+
+            // Initialize Swiper carousel for client stories
+            if (typeof Swiper !== 'undefined') {
+                new Swiper('.happyPetsSwiper', {
+                    slidesPerView: 1,
+                    spaceBetween: 24,
+                    loop: true,
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    breakpoints: {
+                        768: {
+                            slidesPerView: 2,
+                        },
+                        1024: {
+                            slidesPerView: 3,
+                        }
+                    }
+                });
+            }
         });
     </script>
 </body>

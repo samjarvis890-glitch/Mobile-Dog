@@ -230,6 +230,14 @@
             color: #f8fafc !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
+
+        /* Ensure consistent paragraph spacing under all headings */
+        h1:has(+ p), h2:has(+ p), h3:has(+ p), h4:has(+ p), h5:has(+ p), h6:has(+ p) {
+            margin-bottom: 0px !important;
+        }
+        h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p {
+            margin-top: 0.75rem !important;
+        }
 </style>
 </head>
 <body class="bg-bg text-dark antialiased overflow-x-hidden font-sans transition-colors duration-300">
@@ -663,7 +671,7 @@
          
          <div class="container mx-auto px-6 max-w-6xl relative z-10 text-center space-y-8">
              <span class="inline-flex items-center gap-2 bg-primary/15 border border-primary/20 text-primary dark:text-[#D4A373] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mx-auto animate-pulse font-poppins">
-                 <i class="fa-solid fa-tags text-xs"></i> ✨ LUXURY SPA PACKAGES
+                 <i class="fa-solid fa-crown text-xs"></i> ✨ LUXURY SPA PACKAGES
              </span>
              
              <div class="space-y-4 max-w-3xl mx-auto">
@@ -1089,7 +1097,7 @@
         <div class="container mx-auto px-6 max-w-7xl relative z-10">
             <!-- Top Heading -->
             <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-white/15 px-3.5 py-1.5 rounded-full inline-block">VIP Custom Upgrades</span>
+                <span class="text-primary font-bold text-xs uppercase tracking-widest bg-white/15 px-3.5 py-1.5 rounded-full inline-block">Premium Spa Enhancements</span>
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">A La Carte VIP Add-Ons</h2>
                 <p class="text-xs sm:text-sm text-white/70 font-nunito font-semibold leading-relaxed">
                     Treat your best friend to customized sensory, styling, and skin treatments to elevate their regular mobile spa coordinates.
@@ -1101,7 +1109,7 @@
                 
                 <!-- Upgrade Card 1 -->
                 <div class="relative rounded-[2rem] overflow-hidden aspect-[4/3] border border-white/10 group shadow-lg">
-                    <img src="images/packages_img_2.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img src="images/services_img_7.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
                     
                     <div class="absolute inset-0 p-6 flex flex-col justify-between items-start z-10">
@@ -1116,7 +1124,7 @@
 
                 <!-- Upgrade Card 2 -->
                 <div class="relative rounded-[2rem] overflow-hidden aspect-[4/3] border border-white/10 group shadow-lg">
-                    <img src="images/packages_img_3.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img src="images/home2_nail_paw.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
                     
                     <div class="absolute inset-0 p-6 flex flex-col justify-between items-start z-10">
@@ -1131,7 +1139,7 @@
 
                 <!-- Upgrade Card 3 -->
                 <div class="relative rounded-[2rem] overflow-hidden aspect-[4/3] border border-white/10 group shadow-lg">
-                    <img src="images/packages_img_4.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img src="images/home2_spa_bath.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
                     
                     <div class="absolute inset-0 p-6 flex flex-col justify-between items-start z-10">
@@ -1157,11 +1165,11 @@
     </section>
 
     <!-- SECTION 5 — HAPPY CLIENT SAVINGS & REWARDS EXPERIENCE -->
-    <section class="relative py-24 bg-gradient-to-b from-[#FEFAE0] via-[#FAEDCD]/30 to-[#FEFAE0] dark:from-[#0c0d0a] dark:via-neutral-900 dark:to-[#0c0d0a] overflow-hidden font-poppins">
-        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+    <section class="relative py-24 bg-gradient-to-b from-[#FAF9F5] to-[#FAF9F5] dark:from-[#11120f] dark:to-[#0c0d0a] overflow-hidden font-poppins">
+        <div class="container mx-auto px-6 max-w-7xl relative z-10 pb-12">
 
             <!-- Section Heading — centered -->
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
                 <span class="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 text-dark dark:text-[#CCD5AE] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest font-poppins">
                     <i class="fa-solid fa-chart-line text-xs"></i> Membership Analytics
                 </span>
@@ -1175,19 +1183,22 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
                 <!-- Card 1: Fintech Loyalty Rewards Dashboard Simulator -->
-                <div class="font-nunito text-left">
+                <div class="font-nunito text-left transition-all duration-300 hover:-translate-y-1">
                     <!-- Fintech loyalty simulator card -->
-                    <div class="glass-card p-6 sm:p-8 rounded-[2.5rem] border border-secondary dark:border-white/15 shadow-xl space-y-6 h-full">
-                        <div class="flex justify-between items-center">
+                    <div class="glass-card p-6 sm:p-8 rounded-[2.5rem] border border-secondary dark:border-white/15 shadow-xl space-y-6 h-full relative overflow-hidden group">
+                        <!-- Subtle background glow -->
+                        <div class="absolute -right-20 -bottom-20 w-48 h-48 bg-[#D4A373]/10 dark:bg-[#D4A373]/5 rounded-full filter blur-[50px] pointer-events-none group-hover:scale-110 transition-all duration-500"></div>
+                        
+                        <div class="flex justify-between items-center relative z-10">
                             <div>
                                 <h4 class="text-[10px] text-dark/40 dark:text-white/40 uppercase tracking-widest font-black font-poppins">Rewards Profile</h4>
                                 <h3 class="text-lg font-bold text-dark dark:text-white font-poppins">Ambassador Status</h3>
                             </div>
-                            <span class="bg-primary/25 border border-primary/30 text-primary text-[10px] font-black uppercase px-3 py-1 rounded-xl shadow-sm">Gold Tier</span>
+                            <span class="bg-gradient-to-r from-[#D4A373] to-[#b88555] text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-xl shadow-sm tracking-wider font-poppins">Gold Tier</span>
                         </div>
 
                         <!-- Statistics lists -->
-                        <div class="grid grid-cols-3 gap-4 border-t border-b border-secondary/40 dark:border-white/5 py-4">
+                        <div class="grid grid-cols-3 gap-4 border-t border-b border-secondary/40 dark:border-white/5 py-4 relative z-10">
                             <div>
                                 <span class="text-2xl font-extrabold text-primary font-poppins">$480</span>
                                 <span class="text-[9px] text-dark/40 dark:text-white/40 block font-bold uppercase mt-1">Annual Savings</span>
@@ -1203,33 +1214,35 @@
                         </div>
 
                         <!-- Progress savings visual -->
-                        <div class="space-y-2">
+                        <div class="space-y-3 relative z-10">
                             <div class="flex justify-between text-[10px] font-bold text-dark/50 dark:text-white/40 uppercase">
-                                <span>Points to Next free Upgrade</span>
-                                <span>80% Achieved</span>
+                                <span>Points to Next Free Upgrade</span>
+                                <span class="text-primary">80% Achieved</span>
                             </div>
-                            <div class="w-full h-2 bg-secondary dark:bg-neutral-800 rounded-full overflow-hidden">
-                                <div class="h-full bg-primary rounded-full" style="width: 80%;"></div>
+                            <div class="w-full h-2.5 bg-secondary dark:bg-neutral-800/80 rounded-full overflow-hidden p-[1px] border border-secondary/50 dark:border-white/5">
+                                <div class="h-full bg-gradient-to-r from-primary to-accent rounded-full animate-pulse" style="width: 80%;"></div>
                             </div>
+                            <p class="text-[9.5px] text-dark/40 dark:text-white/40 font-semibold leading-normal"><i class="fa-solid fa-sparkles text-primary mr-1"></i> You are only 50 points away from a free Ozone Spa Bath upgrade!</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Card 2: Member success stories swiper -->
-                <div class="space-y-6 h-full flex flex-col">
+                <div class="space-y-6 h-full flex flex-col transition-all duration-300 hover:-translate-y-1">
                     <div class="swiper packagesSwiper w-full py-4 relative z-10 flex-1">
                         <div class="swiper-wrapper">
                             
                             <!-- Story Slide 1 -->
-                            <div class="swiper-slide glass-card p-6 sm:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between h-full text-left">
+                            <div class="swiper-slide glass-card p-6 sm:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-md flex flex-col justify-between h-full text-left transition-all duration-300 hover:shadow-xl hover:border-primary/20 relative overflow-hidden">
+                                <i class="fa-solid fa-quote-right absolute top-6 right-8 text-primary/10 text-4xl pointer-events-none"></i>
                                 <div class="space-y-4">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
+                                        <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-primary/30 shrink-0">
                                             <img src="images/packages_img_5.jpg" class="w-full h-full object-cover" />
                                         </div>
                                         <div>
                                             <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Emily Reynolds</h4>
-                                            <p class="text-[9px] text-dark/40 dark:text-white/40 uppercase tracking-widest font-black font-poppins font-sans">Golden Paw Member</p>
+                                            <p class="text-[9px] text-dark/40 dark:text-white/40 uppercase tracking-widest font-black font-poppins">Golden Paw Member</p>
                                         </div>
                                     </div>
                                     <p class="text-xs text-dark/70 dark:text-white/60 font-semibold leading-relaxed italic">
@@ -1243,15 +1256,16 @@
                             </div>
 
                             <!-- Story Slide 2 -->
-                            <div class="swiper-slide glass-card p-6 sm:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-sm flex flex-col justify-between h-full text-left">
+                            <div class="swiper-slide glass-card p-6 sm:p-8 rounded-[2.5rem] border border-secondary dark:border-white/10 shadow-md flex flex-col justify-between h-full text-left transition-all duration-300 hover:shadow-xl hover:border-primary/20 relative overflow-hidden">
+                                <i class="fa-solid fa-quote-right absolute top-6 right-8 text-primary/10 text-4xl pointer-events-none"></i>
                                 <div class="space-y-4">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-12 h-12 rounded-xl overflow-hidden border border-secondary shrink-0">
+                                        <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-primary/30 shrink-0">
                                             <img src="images/packages_img_6.jpg" class="w-full h-full object-cover" />
                                         </div>
                                         <div>
                                             <h4 class="text-sm font-bold text-dark dark:text-white font-poppins">Mark Jenkins</h4>
-                                            <p class="text-[9px] text-dark/40 dark:text-white/40 uppercase tracking-widest font-black font-poppins font-sans">Platinum Paw Member</p>
+                                            <p class="text-[9px] text-dark/40 dark:text-white/40 uppercase tracking-widest font-black font-poppins">Platinum Paw Member</p>
                                         </div>
                                     </div>
                                     <p class="text-xs text-dark/70 dark:text-white/60 font-semibold leading-relaxed italic">
@@ -1271,61 +1285,124 @@
 
             </div>
         </div>
+
+        <!-- Curved Wave Bottom Divider -->
+        <div class="absolute bottom-0 left-0 right-0 z-10 pointer-events-none translate-y-[2px]">
+            <svg viewBox="0 0 1440 120" fill="none" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,96L80,85.3C160,75,320,53,480,58.7C640,64,800,96,960,96C1120,96,1280,64,1360,48L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="currentColor" class="text-[#12140f] dark:text-[#0c0d0a]"></path>
+            </svg>
+        </div>
     </section>
 
     <!-- SECTION 6 — FINAL PREMIUM CTA EXPERIENCE -->
-    <section class="relative py-24 bg-dark text-white text-center overflow-hidden font-poppins">
-        <!-- Background Dog Portrait -->
+    <section class="relative py-28 bg-gradient-to-tr from-[#12140f] via-[#25291e] to-[#12140f] text-white overflow-hidden font-poppins">
+        <!-- Background Dog Portrait with glowing overlays -->
         <div class="absolute inset-0 z-0">
-            <img src="images/packages_img_7.jpg" class="w-full h-full object-cover opacity-15" />
-            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/95 to-dark/90"></div>
+            <img src="images/packages_img_7.jpg" class="w-full h-full object-cover opacity-[0.08]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0c0d0a] via-[#12140f]/95 to-[#1c1f17]/90"></div>
         </div>
 
-        <div class="container mx-auto px-6 max-w-7xl relative z-10 space-y-12">
-            <!-- Top Heading -->
-            <div class="space-y-4 max-w-3xl mx-auto text-center font-nunito">
-                <span class="text-secondary font-bold text-xs uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full inline-block font-poppins">Treat Your Pup</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-secondary tracking-tight font-poppins">Give Your Dog A Five-Star Grooming Lifestyle</h2>
-                <p class="text-xs sm:text-sm text-white/80 font-semibold max-w-2xl mx-auto leading-relaxed">
-                    We believe grooming is essential pet healthcare. Pamper your best friend with convenient driveway dispatches, high-end organic products, and dedicated elite groomers who adore them.
-                </p>
-            </div>
+        <!-- Spotlight glowing filters -->
+        <div class="absolute top-1/4 right-0 w-80 h-80 bg-primary/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-0 w-80 h-80 bg-accent/5 rounded-full filter blur-[100px] pointer-events-none"></div>
 
-            <!-- Flagship Golden Paw highlight card -->
-            <div class="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-[2.5rem] max-w-2xl mx-auto shadow-2xl relative overflow-hidden text-left font-nunito">
-                <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
-                    <div class="space-y-2">
-                        <span class="bg-primary text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-xl shadow-sm font-poppins">Flagship Experience</span>
-                        <h4 class="font-poppins font-extrabold text-xl text-white">Golden Paw Priority Dispatch</h4>
-                        <p class="text-xs text-white/70 max-w-md">Our most popular driveway package includes 2 styled breed scissor grooms per month, dental cleaning, claw filing, and herbal baths.</p>
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Convincing Copy & CTAs -->
+                <div class="lg:col-span-7 text-left space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-secondary font-bold text-xs uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full inline-block font-poppins">Treat Your Pup</span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-secondary tracking-tight leading-tight">
+                            Give Your Dog A Five-Star <br />
+                            <span class="text-white">Grooming Lifestyle</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-white/80 max-w-xl leading-relaxed font-nunito font-semibold">
+                            We believe grooming is essential pet healthcare. Pamper your best friend with convenient driveway dispatches, high-end organic products, and dedicated elite groomers who adore them.
+                        </p>
                     </div>
-                    <div class="text-left sm:text-right shrink-0">
-                        <span class="text-3xl font-poppins font-extrabold text-primary">$129</span>
-                        <span class="text-[10px] text-white/40 block mt-1">/ month billed annually</span>
+
+                    <!-- Trust indicators / bullet grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-nunito text-xs text-white/90">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-van-shuttle text-primary text-sm mt-0.5"></i>
+                            <div>
+                                <h5 class="font-bold text-white">Climate-Controlled Fleet</h5>
+                                <p class="text-[10px] text-white/60 leading-normal">Self-powered Mercedes rigs parked at your driveway coordinates.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-leaf text-primary text-sm mt-0.5"></i>
+                            <div>
+                                <h5 class="font-bold text-white">100% Organic Rituals</h5>
+                                <p class="text-[10px] text-white/60 leading-normal">Tear-free blueberry facials, herbal bathing & paw therapy.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-shield-dog text-primary text-sm mt-0.5"></i>
+                            <div>
+                                <h5 class="font-bold text-white">Elite Cage-Free Care</h5>
+                                <p class="text-[10px] text-white/60 leading-normal">One-on-one attention from certified master pet stylists.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-calendar-days text-primary text-sm mt-0.5"></i>
+                            <div>
+                                <h5 class="font-bold text-white">24/7 Priority Scheduling</h5>
+                                <p class="text-[10px] text-white/60 leading-normal">Manage appointment calendars instantly from your user hub.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Action Buttons -->
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="booking.html" class="px-8 py-4 bg-primary hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-white/10 hover:scale-105 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check text-sm"></i> Schedule Appointment
+                        </a>
+                        <a href="contact.html" class="px-8 py-4 bg-white/10 hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider border border-white/10 hover:border-white transition-all duration-300 hover:scale-105 flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-sm text-primary animate-pulse"></i> Contact Dispatch
+                        </a>
                     </div>
                 </div>
-            </div>
 
-            <!-- Full-width Luxury Booking Banner -->
-            <div class="bg-gradient-to-r from-primary/30 to-[#FAEDCD]/20 border border-white/10 p-8 sm:p-12 rounded-[2.8rem] max-w-4xl mx-auto shadow-2xl relative overflow-hidden space-y-6">
-                <!-- Glowing decorative sphere -->
-                <div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full filter blur-[50px] pointer-events-none"></div>
+                <!-- Right Column: High-value Highlighted Card -->
+                <div class="lg:col-span-5 text-left">
+                    <div class="relative bg-gradient-to-b from-[#1b1d16] to-[#0f110c] border border-primary/30 p-8 rounded-[2.8rem] shadow-2xl overflow-hidden group">
+                        <!-- Glowing sphere -->
+                        <div class="absolute -top-12 -right-12 w-36 h-36 bg-primary/10 rounded-full filter blur-[50px] pointer-events-none group-hover:bg-primary/20 transition-all duration-500"></div>
+                        
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-primary text-white text-[9px] font-black uppercase px-3 py-1.5 rounded-xl shadow-sm tracking-wider font-poppins">
+                                Flagship Experience
+                            </span>
+                            <span class="bg-[#CCD5AE]/20 border border-[#CCD5AE]/30 text-[#CCD5AE] text-[9px] font-bold uppercase px-2.5 py-1 rounded-lg">
+                                Save 20%
+                            </span>
+                        </div>
 
-                <div class="space-y-3">
-                    <h3 class="font-poppins font-extrabold text-xl sm:text-3xl text-white">Book Your Premium Grooming Package Today</h3>
-                    <p class="text-xs sm:text-sm text-white/70 max-w-2xl mx-auto leading-relaxed font-nunito font-semibold">
-                        Ready to skip coordination and secure your priority driveway dispatch slot? Access our real-time calendar and styled intake options.
-                    </p>
+                        <div class="space-y-2 mb-6">
+                            <h4 class="font-poppins font-black text-xl text-white">Golden Paw Priority</h4>
+                            <p class="text-[10px] text-white/60 font-semibold leading-relaxed font-nunito">Our most popular cage-free mobile salon schedule.</p>
+                            <div class="pt-2 flex items-baseline gap-1.5">
+                                <span class="text-4xl font-poppins font-extrabold text-primary">$129</span>
+                                <span class="text-[10px] text-white/40">/ month billed annually</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-xs text-white/80 border-t border-white/5 pt-6 mb-8 font-semibold font-nunito">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-primary"></i> 2 Full Breed Styled Grooms</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-primary"></i> Ultrasonic Teeth Cleaning</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-primary"></i> Organic Herbal Oatmeal Bath</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-primary"></i> Premium Claw Filing & Balm</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-primary"></i> Tear-Free Blueberry Facial</li>
+                        </ul>
+
+                        <a href="booking.html" class="block w-full text-center bg-primary hover:bg-[#b88555] text-white text-xs font-bold py-4 rounded-2xl shadow-md transition-all duration-300 font-poppins scale-100 hover:scale-[1.02]">
+                            Book Flagship Now
+                        </a>
+                    </div>
                 </div>
 
-                <div class="flex flex-wrap justify-center gap-4 pt-2">
-                    <a href="booking.html" class="px-8 py-3.5 bg-primary hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-check text-sm"></i> Schedule Appointment
-                    </a>
-                    <a href="contact.html" class="px-8 py-3.5 bg-white/10 hover:bg-white hover:text-dark text-white rounded-2xl font-bold text-xs uppercase tracking-wider border border-white/20 transition-all duration-300 flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-sm text-primary"></i> Contact Groomers
-                    </a>
-                </div>
             </div>
         </div>
     </section>

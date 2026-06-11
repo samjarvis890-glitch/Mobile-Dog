@@ -1,0 +1,512 @@
+
+================ 404.html ================
+Line 188 | Type: img | Src: images/lost_dog_404.png
+  Alt: Lost Poodle 404
+  Context: ... argin-bottom: 0px !important; } h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p { margin-top: 0.75rem !important; }
+
+================ about.html ================
+Line 721 | Type: img | Src: images/about_img_1.jpg
+  Alt: Groomed Happy Dog
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 726 | Type: img | Src: images/about_img_2.jpg
+  Alt: Dog Bathing
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 731 | Type: img | Src: images/about_img_3.jpg
+  Alt: Special Treat
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 758 | Type: img | Src: images/about_img_4.jpg
+  Alt: NO ALT
+  Context: ... cage-free mobile salon experience that replaces stressful kennel visits with luxury custom therapies delivered right to your safe driveway coordinate.
+Line 821 | Type: img | Src: images/about_img_5.jpg
+  Alt: NO ALT
+  Context: ... on Timeline Our Journey of Devotion How we grew from a single customized eco-van in Beverly Hills to a premium coordinate-linked mobile fleet. 01 2016
+Line 832 | Type: img | Src: images/about_img_6.jpg
+  Alt: NO ALT
+  Context: ... Hills to a premium coordinate-linked mobile fleet. 01 2016 Brand Founded Emma and James founded PawSpa in a garage with one vision: cage-free comfort.
+Line 851 | Type: img | Src: images/about_img_7.jpg
+  Alt: NO ALT
+  Context: ... with one vision: cage-free comfort. First Mobile Van Launched our customized luxury Mercedes Benz Sprinter complete with heated water. 02 2018 03 2020
+Line 862 | Type: img | Src: images/about_img_8.jpg
+  Alt: NO ALT
+  Context: ... r complete with heated water. 02 2018 03 2020 1,000+ Happy Pets Crossed the milestone of 1,000 unique local coordinate clients with five-star reviews.
+Line 881 | Type: img | Src: images/about_img_9.jpg
+  Alt: NO ALT
+  Context: ... ordinate clients with five-star reviews. Luxury Expansion Integrated custom heated ozone hydro-therapy baths and citrus oil coat care. 04 2022 05 2026
+Line 900 | Type: img | Src: images/about_img_5.jpg
+  Alt: NO ALT
+  Context: ... rapy baths and citrus oil coat care. 04 2022 05 2026 Club Launch Released smart priority subscription plans and automatic en-route scheduling. 01 2016
+Line 922 | Type: img | Src: images/about_img_6.jpg
+  Alt: NO ALT
+  Context: ... n plans and automatic en-route scheduling. 01 2016 Brand Founded Emma and James founded PawSpa in a garage with one vision: cage-free comfort. 02 2018
+Line 944 | Type: img | Src: images/about_img_7.jpg
+  Alt: NO ALT
+  Context: ... with one vision: cage-free comfort. 02 2018 First Mobile Van Launched our customized luxury Mercedes Benz Sprinter complete with heated water. 03 2020
+Line 966 | Type: img | Src: images/about_img_8.jpg
+  Alt: NO ALT
+  Context: ... r complete with heated water. 03 2020 1,000+ Happy Pets Crossed the milestone of 1,000 unique local coordinate clients with five-star reviews. 04 2022
+Line 988 | Type: img | Src: images/about_img_9.jpg
+  Alt: NO ALT
+  Context: ... ordinate clients with five-star reviews. 04 2022 Luxury Expansion Integrated custom heated ozone hydro-therapy baths and citrus oil coat care. 05 2026
+Line 1015 | Type: img | Src: images/about_img_10.jpg
+  Alt: Founder Portrait
+  Context: ... ozone hydro-therapy baths and citrus oil coat care. 05 2026 Club Launch Released smart priority subscription plans and automatic en-route scheduling.
+Line 1037 | Type: img | Src: images/about_img_11.jpg
+  Alt: NO ALT
+  Context: ... ified stylers, certified animal behaviorists, and dermatological coat specialists who make sure every treatment feels like an elite luxury experience.
+Line 1056 | Type: img | Src: images/about_img_12.jpg
+  Alt: NO ALT
+  Context: ... ological coat specialists who make sure every treatment feels like an elite luxury experience. Marcus Vance Master Stylist & Hygiene Lead 9+ Yrs Exp •
+Line 1231 | Type: img | Src: images/about_img_13.jpg
+  Alt: Mercedes Sprinter Mobile Grooming Van
+  Context: ... High-End Fleet Inside Our Mobile Spa Experience Hover or click the glowing hotspot pins on the van to explore our self-powered spa interior features.
+Line 1327 | Type: img | Src: images/about_img_14.jpg
+  Alt: NO ALT
+  Context: ... ampoo Bar Formulated with natural lavender, protective citrus, and colloidal oatmeal shampoo varieties targeted to individual breed skin requirements.
+Line 1330 | Type: img | Src: images/about_img_15.jpg
+  Alt: NO ALT
+  Context: ... ampoo Bar Formulated with natural lavender, protective citrus, and colloidal oatmeal shampoo varieties targeted to individual breed skin requirements.
+Line 1333 | Type: img | Src: images/about_img_16.jpg
+  Alt: NO ALT
+  Context: ... ampoo Bar Formulated with natural lavender, protective citrus, and colloidal oatmeal shampoo varieties targeted to individual breed skin requirements.
+Line 1351 | Type: bg | Src: images/about_img_17.jpg
+  Context: ... section class="relative py-24 bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+
+================ blog.html ================
+Line 714 | Type: img | Src: images/blog_img_1.jpg
+  Alt: Premium Groomed Puppy
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 723 | Type: img | Src: images/blog_img_2.jpg
+  Alt: Author
+  Context: ... dle Matt & Tangles Discover veterinarian-reviewed grooming hacks to maintain coat elasticity and reduce stress during local driveway styling sessions.
+Line 748 | Type: img | Src: images/blog_img_3.jpg
+  Alt: NO ALT
+  Context: ... during local driveway styling sessions. By Emma Stone • 5 min read PawSpa Pet Journal Expert Grooming Insights, Pet Welfare & Style Tips Trending Now
+Line 760 | Type: img | Src: images/blog_img_4.jpg
+  Alt: NO ALT
+  Context: ... rnal Expert Grooming Insights, Pet Welfare & Style Tips Trending Now Hygiene Remedies Ozone Bubbles vs. Standard Water Baths 3 min read • Vet Approved
+Line 799 | Type: img | Src: images/blog_img_5.jpg
+  Alt: Puppy Tips
+  Context: ... ghts & Stories Dive into our premium, handpicked stories detailing stress-free techniques, coat restorative treatments, and luxurious pet care habits.
+Line 819 | Type: img | Src: images/blog_img_6.jpg
+  Alt: Emma Stone
+  Context: ... ppy to their very first bath or nail grind requires immense patience, behavioral positive reinforcement, and specialized hypoallergenic puppy shampoo.
+Line 835 | Type: img | Src: images/blog_img_7.jpg
+  Alt: Grooming Frequency
+  Context: ... th or nail grind requires immense patience, behavioral positive reinforcement, and specialized hypoallergenic puppy shampoo. Emma Stone Canine Stylist
+Line 863 | Type: img | Src: images/blog_img_8.jpg
+  Alt: Spa Treatments
+  Context: ... red breeds can wait up to 10 weeks. Regular maintenance ensures active protection against knots, matting, and seasonal skin allergies. 4 min read Read
+Line 877 | Type: img | Src: images/blog_img_9.jpg
+  Alt: Sophia Lin
+  Context: ... ments For Pets Why organic blueberry facials and customized hot-oil coat wraps are essential steps for cellular tear-stain removal and skin hydration.
+Line 886 | Type: img | Src: images/blog_img_12.jpg
+  Alt: Seasonal Care
+  Context: ... ic blueberry facials and customized hot-oil coat wraps are essential steps for cellular tear-stain removal and skin hydration. Sophia Lin • 6 min read
+Line 913 | Type: img | Src: images/blog_img_4.jpg
+  Alt: Therapy Basics
+  Context: ... t dense undercoats without scratching vulnerable skin, utilizing professional-grade de-shedding combs and nourishing botanical sprays. 8 min read Read
+Line 940 | Type: img | Src: images/blog_img_10.jpg
+  Alt: Skin Care
+  Context: ... salon anxiety entirely from sensitive or elderly dogs. Banish fear and introduce your pet to a peaceful cage-free styling environment. 5 min read Read
+Line 977 | Type: img | Src: images/blog_img_11.jpg
+  Alt: Husky Grooming Session
+  Context: ... tic washes. Understand how diet connects directly to the shine of their coat and how ozone baths promote deep dermal cell restoration. 6 min read Read
+Line 1081 | Type: img | Src: images/blog_img_7.jpg
+  Alt: Grooming Tips
+  Context: ... urated Pet Care Domains Filter our expert library by domain topic to find precisely the knowledge, styling tutorials, and guides relevant to your pet.
+Line 1103 | Type: img | Src: images/blog_img_8.jpg
+  Alt: Puppy Care
+  Context: ... and guides relevant to your pet. 14 Articles Grooming Tips Professional coat trimming guidelines, breed shapes, and tangling solutions. Explore Domain
+Line 1125 | Type: img | Src: images/blog_img_13.jpg
+  Alt: Dog Nutrition
+  Context: ... tangling solutions. Explore Domain 9 Articles Puppy Care Safe, gentle intro therapies, sound acclimatization, and soft coat hydration. Explore Domain
+Line 1147 | Type: img | Src: images/blog_img_14.jpg
+  Alt: Spa Treatments
+  Context: ... ration. Explore Domain 12 Articles Dog Nutrition Essential fatty acids, dietary shine boosts, and foods supporting skin barrier repair. Explore Domain
+Line 1169 | Type: img | Src: images/blog_img_15.jpg
+  Alt: Seasonal Grooming
+  Context: ... skin barrier repair. Explore Domain 16 Articles Spa Treatments Hot wraps, blueberry facials, tear removal details, and deep paw balms. Explore Domain
+Line 1191 | Type: img | Src: images/blog_img_10.jpg
+  Alt: Pet Wellness
+  Context: ... paw balms. Explore Domain 8 Articles Seasonal Grooming Shedding spikes in hot summers, winter insulation locks, and wet mud protection. Explore Domain
+Line 1239 | Type: img | Src: images/blog_img_16.jpg
+  Alt: Sophia Lin Portrait
+  Context: ... riends The Minds Behind PawSpa Journal Written by certified canine professionals, master stylists, and inspired by beautiful real pet transformations.
+Line 1267 | Type: img | Src: images/blog_img_17.jpg
+  Alt: Golden retriever Max
+  Context: ... cissor pressure accordingly. The journal captures these daily scientific insights to help parents establish identical sanctuaries at home." Sophia Lin
+Line 1285 | Type: img | Src: images/blog_img_18.jpg
+  Alt: Bella Poodle
+  Context: ... anic enzyme coat tips, we requested the oatmeal restore bath. His fur is incredibly smooth and irritation-free!" — Jessica M. & Max (Golden Retriever)
+Line 1344 | Type: img | Src: images/blog_img_19.jpg
+  Alt: Mobile Grooming Benefits
+  Context: ... s Stay Inspired With Luxury Pet Care Take an immersive look into our latest driveway stories, luxury VIP spa routines, and demystified pet-care myths.
+Line 1368 | Type: img | Src: images/blog_img_20.jpg
+  Alt: VIP Pet Spa Experiences
+  Context: ... s, and completely direct master styling. Explore why busy pet owners are turning driveway spaces into complete luxurious grooming salons. Read Article
+Line 1392 | Type: img | Src: images/blog_img_21.jpg
+  Alt: Grooming Myths
+  Context: ... gh-end Mercedes Sprinter vans to discover aromatherapy diffusers, gentle hydrobath massage flows, and top-tier organic treatment systems. Read Article
+Line 1417 | Type: img | Src: images/blog_img_22.jpg
+  Alt: Beautiful Dog Portrait
+  Context: ... at shaving, human baby shampoos on canine skin layers, and nail-grinding fear conditioning. Our styling experts explain correct groomer . Read Article
+
+================ booking.html ================
+Line 1287 | Type: bg | Src: images/booking_img_1.jpg
+  Context: ... g-dark text-white text-center relative overflow-hidden"> <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image:
+
+================ contact.html ================
+Line 708 | Type: img | Src: images/contact_img_1.jpg
+  Alt: NO ALT
+  Context: ... Spa Update: All luxury mobile units are active and operational today in Southern California. Same-day booking slots available for priority treatments.
+Line 726 | Type: img | Src: images/contact_hero_spa.png
+  Alt: Luxury Spa Pampering
+  Context: ... for priority treatments. Clara Evans • Spa Concierge Lead 99.4% Rating "Coordinating active mobile spa vans in West LA. Ask me anything in live chat!"
+Line 912 | Type: img | Src: images/contact_img_2.jpg
+  Alt: NO ALT
+  Context: ... erns, and preferred driveway coordinates. Our dispatch coordinators will verify van availability and reach out with a curated care plan immediately. “
+Line 929 | Type: img | Src: images/contact_img_3.jpg
+  Alt: NO ALT
+  Context: ... eynolds "My Golden Retriever absolutely loved the Luxury Lavender Mud Bath. PawSpa’s coordinates tracking and custom scheduling support are flawless!"
+Line 930 | Type: img | Src: images/contact_img_4.jpg
+  Alt: NO ALT
+  Context: ... eynolds "My Golden Retriever absolutely loved the Luxury Lavender Mud Bath. PawSpa’s coordinates tracking and custom scheduling support are flawless!"
+Line 931 | Type: img | Src: images/contact_img_5.jpg
+  Alt: NO ALT
+  Context: ... eynolds "My Golden Retriever absolutely loved the Luxury Lavender Mud Bath. PawSpa’s coordinates tracking and custom scheduling support are flawless!"
+Line 1256 | Type: img | Src: images/spa_faq_dog.png
+  Alt: NO ALT
+  Context: ... y cancellations or schedule modifications. This allows our dispatch team to re-optimize coordinates and offer the slot to another pet on our waitlist.
+Line 1308 | Type: img | Src: images/contact_img_7.jpg
+  Alt: NO ALT
+  Context: ... kip standard email inquiries. Tap our direct call or message portals below to establish priority same-day route coordinates. Call Now WhatsApp Support
+
+================ dashboard-admin.html ================
+Line 550 | Type: bg | Src: #grid
+  Context: ... </pattern> </defs> <rect width="100%" height="100%" fill="
+Line 1004 | Type: img | Src: images/dashboard-admin_img_1.jpg
+  Alt: NO ALT
+  Context: ... ow to preview system equalization balances: Sunny Sky Cloudy Haze Stormy Overcast 4,200 Watts Simulated Grid Input Equalized (100%) Solar Equalization
+Line 1016 | Type: img | Src: images/dashboard-admin_img_2.jpg
+  Alt: NO ALT
+  Context: ... ow to preview system equalization balances: Sunny Sky Cloudy Haze Stormy Overcast 4,200 Watts Simulated Grid Input Equalized (100%) Solar Equalization
+Line 1034 | Type: bg | Src: images/dashboard-admin_img_3.jpg
+  Context: ... r items-center"> <div class="absolute inset-0 opacity-15 pointer-events-none bg-cover bg-center" style="background-image:
+
+================ dashboard-user.html ================
+Line 361 | Type: img | Src: images/dashboard-user_img_1.jpg
+  Alt: NO ALT
+  Context: ... ottom: 0px !important; } h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p { margin-top: 0.75rem !important; } PawSpa
+Line 628 | Type: img | Src: images/dashboard-user_img_3.jpg
+  Alt: NO ALT
+  Context: ... Analytics Check billing history Suggested Upgrades View custom care Active Bookings Grooming Appointment Log All Bookings Upcoming Completed Cancelled
+Line 668 | Type: img | Src: images/dashboard-user_img_3.jpg
+  Alt: NO ALT
+  Context: ... l Bookings Upcoming Completed Cancelled Teddy Golden Retriever Signature Premium Pamper Bath Stylist: Marcus Vance May 25, 2026 at 10:00 AM Reschedule
+Line 705 | Type: img | Src: images/dashboard-user_img_3.jpg
+  Alt: NO ALT
+  Context: ... nce May 25, 2026 at 10:00 AM Reschedule Teddy Golden Retriever Ozone De-shedding & Wash Stylist: Elena Rostova Apr 12, 2026 at 2:30 PM Receipt Invoice
+Line 763 | Type: img | Src: images/dashboard-user_img_4.jpg
+  Alt: NO ALT
+  Context: ... ice Teddy Golden Retriever Citrus Tick & Flea Infusion Stylist: Marcus Vance Mar 10, 2026 at 9:00 AM Rebook Slot Active Companion Teddy's Profile Info
+Line 1150 | Type: bg | Src: images/dashboard-user_img_5.jpg
+  Context: ... r-white/5 relative overflow-hidden"> <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image:
+Line 1168 | Type: img | Src: images/dashboard-user_img_6.jpg
+  Alt: NO ALT
+  Context: ... re Tailored Care For Teddy Our behaviorist and styling systems recommend these seasonal upgrades based on Teddy's dry coat history and weight metrics.
+Line 1194 | Type: img | Src: images/dashboard-user_img_7.jpg
+  Alt: NO ALT
+  Context: ... ar dander, treat dry skin, and boost gloss. Deep pore oxygen hydration. Eliminates odor-causing bacteria. Perfect for sensitive skin types. $49.00 Add
+Line 1220 | Type: img | Src: images/dashboard-user_img_8.jpg
+  Alt: NO ALT
+  Context: ... g grid sweep for summer high-humidity comfort. Reduces seasonal shedding by 80%. Soothes heat-irritated skin. Prevents matting and tangles. $59.00 Add
+Line 1246 | Type: img | Src: images/dashboard-user_img_6.jpg
+  Alt: NO ALT
+  Context: ... Priority dispatch queue slot assignment. Direct hotline to your assigned mobile stylist. Live driveway arrival telemetry coordinates feed. $29.00 Add
+
+================ forgot-password.html ================
+Line 679 | Type: bg | Src: images/forgot-password_img_1.jpg
+  Context: ... -12 pb-20 md:py-32 overflow-hidden bg-cover bg-center" style="background-image: linear-gradient(rgba(250, 237, 205, 0.9), rgba(254, 250, 224, 0.95)),
+Line 753 | Type: bg | Src: images/forgot-password_img_1.jpg
+  Context: ... g-dark text-white text-center relative overflow-hidden"> <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image:
+
+================ gallery.html ================
+Line 673 | Type: img | Src: images/gallery_img_1.jpg
+  Alt: Pristine Dog Care Portfolio
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 730 | Type: img | Src: images/gallery_img_2.jpg
+  Alt: NO ALT
+  Context: ... tcomes of our professional grooming treatments. Explore Transformations Book Driveway Session 3,500+ Happy Puppies 100% Cage-Free 4.9 ★ Average Review
+Line 741 | Type: img | Src: images/gallery_img_3.jpg
+  Alt: NO ALT
+  Context: ... treatments. Explore Transformations Book Driveway Session 3,500+ Happy Puppies 100% Cage-Free 4.9 ★ Average Review Teddy’s Groom Golden Retriever Mix
+Line 752 | Type: img | Src: images/gallery_img_4.jpg
+  Alt: NO ALT
+  Context: ... nsformations Book Driveway Session 3,500+ Happy Puppies 100% Cage-Free 4.9 ★ Average Review Teddy’s Groom Golden Retriever Mix Bella’s Spa Labradoodle
+Line 788 | Type: img | Src: images/gallery_img_2.jpg
+  Alt: NO ALT
+  Context: ... ing Wall Witness the dramatic transformation of local pampered dogs. Click any image to launch our high-definition glassmorphism lightbox and details.
+Line 807 | Type: img | Src: images/gallery_img_3.jpg
+  Alt: NO ALT
+  Context: ... dy ★ 5.0 Golden Retriever Mix "Teddy’s summer styling and wash was completely stress-free. The organic botanical conditioner worked absolute wonders!"
+Line 826 | Type: img | Src: images/gallery_img_4.jpg
+  Alt: NO ALT
+  Context: ... Active Wash Bella ★ 4.9 Labradoodle "Bella smells like vanilla lavender! The on-board hydrobath is amazing, fully self-powered right in our driveway."
+Line 845 | Type: img | Src: images/gallery_img_5.jpg
+  Alt: NO ALT
+  Context: ... inished Groom Coco ★ 5.0 Poodle Mix "Coco used to hate salon grooming, but PawSpa’s gentle cage-free process has transformed her behavior completely."
+Line 864 | Type: img | Src: images/gallery_img_6.jpg
+  Alt: NO ALT
+  Context: ... tely." Scissor Cut Milo ★ 5.0 Golden Retriever "Incredible scissoring detail on Milo's paws and tail. They treat your dog like their own best friend."
+Line 883 | Type: img | Src: images/gallery_img_7.jpg
+  Alt: NO ALT
+  Context: ... own best friend." Spa Treat Rocky ★ 4.8 Shih Tzu "Rocky loved the lavender bubble bath! Professional, prompt, and exceptionally cleanly mobile fleet."
+Line 931 | Type: img | Src: images/gallery_img_8.jpg
+  Alt: NO ALT
+  Context: ... lider handle in the center and drag it left or right to reveal the astonishing difference between our intake coat state and final pampered spa finish.
+Line 936 | Type: img | Src: images/gallery_img_9.jpg
+  Alt: NO ALT
+  Context: ... in the center and drag it left or right to reveal the astonishing difference between our intake coat state and final pampered spa finish. Luxury After
+Line 1022 | Type: img | Src: images/gallery_img_10.jpg
+  Alt: NO ALT
+  Context: ... al wash 100% Resolved Coat Shine Improvement Herbal skin mud conditioning +95% Increase Groomer Safety Protocols Cage-free stress check 100% Certified
+Line 1053 | Type: img | Src: images/gallery_img_11.jpg
+  Alt: NO ALT
+  Context: ... ession is an opportunity to improve wellness and comfort. See what puppy owners across local coordinates are posting after their mobile spa makeovers.
+Line 1075 | Type: img | Src: images/gallery_img_12.jpg
+  Alt: NO ALT
+  Context: ... et salon, but PawSpa’s cage-free setup right in the driveway has changed everything. He happily bounds up the van ramp!" ★★★★★ star care Beverly Hills
+Line 1097 | Type: img | Src: images/gallery_img_13.jpg
+  Alt: NO ALT
+  Context: ... dedicated carbon filtration to ensure incredibly safe freshwater washes, and Coco smells beautifully of herbal lavender!" ★★★★★ star care Melrose Ave
+Line 1143 | Type: img | Src: images/gallery_img_14.jpg
+  Alt: NO ALT
+  Context: ... e our state-of-the-art mobile pet styling studio. Click the interactive hotspots below to discover how our self-contained ozone solar dispatches work.
+Line 1227 | Type: img | Src: images/gallery_img_15.jpg
+  Alt: NO ALT
+  Context: ... ld 1,200 Watts Clean Output Water Capacity 60 Gal carbon filtered Thermostatic Controls Constant 98.6°F warmth Sanitization Deck Medical UV sterilizer
+Line 1247 | Type: img | Src: images/gallery_img_16.jpg
+  Alt: NO ALT
+  Context: ... s Of Happy Pet Owners Check out what dog moms and dads are posting about their driveway transformations on Instagram and TikTok using our custom tags.
+Line 1259 | Type: img | Src: images/gallery_img_17.jpg
+  Alt: NO ALT
+  Context: ... py Pet Owners Check out what dog moms and dads are posting about their driveway transformations on Instagram and TikTok using our custom tags. 1.2k 84
+Line 1271 | Type: img | Src: images/gallery_img_18.jpg
+  Alt: NO ALT
+  Context: ... Owners Check out what dog moms and dads are posting about their driveway transformations on Instagram and TikTok using our custom tags. 1.2k 84 940 62
+Line 1283 | Type: img | Src: images/gallery_img_19.jpg
+  Alt: NO ALT
+  Context: ... eck out what dog moms and dads are posting about their driveway transformations on Instagram and TikTok using our custom tags. 1.2k 84 940 62 2.4k 185
+
+================ home2.html ================
+Line 791 | Type: bg | Src: images/home2_full_grooming.jpg
+  Context: ... top) --> <div class="lg:row-span-2 bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card" style="background-image:
+Line 809 | Type: bg | Src: images/home2_nail_paw.jpg
+  Context: ... </div> <div class="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card" style="background-image:
+Line 816 | Type: bg | Src: images/service_flea_treatment.jpg
+  Context: ... s="bg-cover bg-center rounded-3xl overflow-hidden relative group bento-card border border-secondary/20 dark:border-white/10" style="background-image:
+Line 835 | Type: img | Src: images/home2_van_interior.jpg
+  Alt: Luxury grooming van interior
+  Context: ... oils, and blueberry facial. Puppy Grooming First grooming experience with extra patience. Nail & Paw Care Flea Treatment Organic, vet-grade solutions.
+Line 921 | Type: img | Src: images/home2_before_1.jpg
+  Alt: Before
+  Context: ... apy & paw balm Join VIP 2,300+ active members — satisfaction guaranteed Radial Transformations From shaggy to chic — real results from our mobile spa.
+Line 927 | Type: img | Src: images/home2_after_1.jpg
+  Alt: After
+  Context: ... aw balm Join VIP 2,300+ active members — satisfaction guaranteed Radial Transformations From shaggy to chic — real results from our mobile spa. Before
+Line 944 | Type: img | Src: images/home2_before_2.jpg
+  Alt: Before
+  Context: ... ial Transformations From shaggy to chic — real results from our mobile spa. Before After "My golden doodle looks like it was royalty!" — Lisa K. ★★★★★
+Line 950 | Type: img | Src: images/home2_after_2.jpg
+  Alt: After
+  Context: ... nsformations From shaggy to chic — real results from our mobile spa. Before After "My golden doodle looks like it was royalty!" — Lisa K. ★★★★★ Before
+Line 967 | Type: img | Src: images/home2_before_3.jpg
+  Alt: Before
+  Context: ... spa. Before After "My golden doodle looks like it was royalty!" — Lisa K. ★★★★★ Before After "Incredible spa bath and fluffy blowout" — Michael ★★★★★
+Line 973 | Type: img | Src: images/home2_after_3.jpg
+  Alt: After
+  Context: ... efore After "My golden doodle looks like it was royalty!" — Lisa K. ★★★★★ Before After "Incredible spa bath and fluffy blowout" — Michael ★★★★★ Before
+Line 1002 | Type: img | Src: images/home2_luxury_bg.jpg
+  Alt: Luxury dog background
+  Context: ... out" — Michael ★★★★★ Before After "Nail grinding + teeth cleaning, pet was so calm" — Sophia ★★★★★ 98% of dogs show less stress 4.9 ★ from 2k+ reviews
+Line 1024 | Type: img | Src: images/home2_avatar_1.jpg
+  Alt: Dr. Emily R.
+  Context: ... a spa-like journey without leaving your driveway. Join the PawSpa family. Schedule Appointment Contact Support 24/7 emergency grooming No hidden fees
+Line 1041 | Type: img | Src: images/home2_avatar_2.jpg
+  Alt: James Carter
+  Context: ... ort 24/7 emergency grooming No hidden fees Dr. Emily R. "The mobile grooming concept is flawless. My poodle gets the royal treatment without anxiety."
+Line 1058 | Type: img | Src: images/avatar3.png
+  Alt: Sophia Watson
+  Context: ... ess. My poodle gets the royal treatment without anxiety." James Carter "Absolutely stunning results and the van is spotless. Truly a premium service."
+
+================ index.html ================
+Line 703 | Type: img | Src: images/avatar1.png
+  Alt: User
+  Context: ... -free, peaceful, and chemical-free luxury spa environment for your beloved dog without ever stepping away from home. Book Appointment Explore Services
+Line 704 | Type: img | Src: images/avatar2.png
+  Alt: User
+  Context: ... -free, peaceful, and chemical-free luxury spa environment for your beloved dog without ever stepping away from home. Book Appointment Explore Services
+Line 705 | Type: img | Src: images/avatar3.png
+  Alt: User
+  Context: ... -free, peaceful, and chemical-free luxury spa environment for your beloved dog without ever stepping away from home. Book Appointment Explore Services
+Line 722 | Type: img | Src: images/hero_dog.png
+  Alt: Luxury Groomed Dog
+  Context: ... al-free luxury spa environment for your beloved dog without ever stepping away from home. Book Appointment Explore Services Loved by 4,800+ happy pups
+Line 741 | Type: bg | Src: images/service_full_grooming.png
+  Context: ... <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-10 transition-opacity duration-300" style="background-image:
+Line 754 | Type: bg | Src: images/service_spa_bath.png
+  Context: ... <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-10 transition-opacity duration-300" style="background-image:
+Line 767 | Type: bg | Src: images/service_puppy_grooming.jpg
+  Context: ... <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-10 transition-opacity duration-300" style="background-image:
+Line 780 | Type: bg | Src: images/service_full_grooming.png
+  Context: ... <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-10 transition-opacity duration-300" style="background-image:
+Line 793 | Type: bg | Src: images/service_flea_treatment.jpg
+  Context: ... <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-10 transition-opacity duration-300" style="background-image:
+Line 806 | Type: bg | Src: images/service_teeth_cleaning.jpg
+  Context: ... <div class="absolute inset-0 bg-cover bg-center opacity-0 group-hover:opacity-10 transition-opacity duration-300" style="background-image:
+Line 827 | Type: img | Src: images/why_choose_us_dog.png
+  Alt: NO ALT
+  Context: ... te ticks and fleas. Learn More Teeth Cleaning Enzymatic plaque brushings, scaling, and refreshing breath sprays for outstanding gum health. Learn More
+Line 990 | Type: img | Src: images/home2_before_1.jpg
+  Alt: NO ALT
+  Context: ... ery Transformation Happy Pet Transformations View our visual before-and-after cases showing pure safety, hygiene, and elite artistic grooming results.
+Line 994 | Type: img | Src: images/home2_after_1.jpg
+  Alt: NO ALT
+  Context: ... nsformation Happy Pet Transformations View our visual before-and-after cases showing pure safety, hygiene, and elite artistic grooming results. Before
+Line 1013 | Type: img | Src: images/home2_before_2.jpg
+  Alt: NO ALT
+  Context: ... Before After Teddy's Trim 1.5 Hrs "Teddy had messy, matted golden coat locks. Our team gently restored skin wellness and trimmed locks to perfection."
+Line 1017 | Type: img | Src: images/home2_after_2.jpg
+  Alt: NO ALT
+  Context: ... After Teddy's Trim 1.5 Hrs "Teddy had messy, matted golden coat locks. Our team gently restored skin wellness and trimmed locks to perfection." Before
+Line 1036 | Type: img | Src: images/home2_before_3.jpg
+  Alt: NO ALT
+  Context: ... ore After Bella's Facial 1.2 Hrs "Bella received ozone bubble facial scrubs to address tear stains, returning with an ultra-clean, white muzzle look."
+Line 1040 | Type: img | Src: images/home2_after_3.jpg
+  Alt: NO ALT
+  Context: ... er Bella's Facial 1.2 Hrs "Bella received ozone bubble facial scrubs to address tear stains, returning with an ultra-clean, white muzzle look." Before
+Line 1060 | Type: bg | Src: images/hero_dog.png
+  Context: ... <!-- Dark Overlay behind section background --> <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image:
+Line 1096 | Type: img | Src: images/avatar1.png
+  Alt: NO ALT
+  Context: ... eway coordinates and slot timing coordinates inside our smart coordinate booking engine. Schedule Grooming Contact Us Trusted by local elite pet clubs
+Line 1115 | Type: img | Src: images/avatar2.png
+  Alt: NO ALT
+  Context: ... ubs Sarah M. Beverly Hills Client "PawSpa completely solved my poodle's separation anxiety! Standard hydro-massage was incredibly peaceful for Bella."
+
+================ login.html ================
+Line 225 | Type: bg | Src: images/login_img_1.jpg
+  Context: ... EMIUM LOGIN SECTION --> <section class="relative h-screen flex items-center justify-center bg-cover bg-center px-4 py-2" style="background-image:
+
+================ packages.html ================
+Line 664 | Type: img | Src: images/packages_img_1.jpg
+  Alt: Luxury Spa Packages
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 1112 | Type: img | Src: images/packages_img_2.jpg
+  Alt: NO ALT
+  Context: ... nts A La Carte VIP Add-Ons Treat your best friend to customized sensory, styling, and skin treatments to elevate their regular mobile spa coordinates.
+Line 1127 | Type: img | Src: images/packages_img_3.jpg
+  Alt: NO ALT
+  Context: ... elevate their regular mobile spa coordinates. $25 Only Aromatherapy Spa Natural lavender & chamomile mist to induce ultimate canine calm. Add To Plan
+Line 1142 | Type: img | Src: images/packages_img_4.jpg
+  Alt: NO ALT
+  Context: ... induce ultimate canine calm. Add To Plan $18 Only Paw Balm Therapy Organic shea butter & beeswax treatment to protect sensitive paw pads. Add To Plan
+Line 1241 | Type: img | Src: images/packages_img_5.jpg
+  Alt: NO ALT
+  Context: ... al Savings 250 Groom Points Free VIP Upgrades Points to Next Free Upgrade 80% Achieved You are only 50 points away from a free Ozone Spa Bath upgrade!
+Line 1264 | Type: img | Src: images/packages_img_6.jpg
+  Alt: NO ALT
+  Context: ... o $400 over the past year. The convenience of having our regular groomer park right outside is irreplaceable!" Verified Member Since 2024 ★ 5.0 Rating
+Line 1301 | Type: img | Src: images/packages_img_7.jpg
+  Alt: NO ALT
+  Context: ... us during emergency flea seasons. Highly professional, zero-water-connection water tanks are absolute genius!" Verified Member Since 2025 ★ 5.0 Rating
+
+================ register.html ================
+Line 225 | Type: bg | Src: images/register_img_1.jpg
+  Context: ... TRATION SECTION --> <section class="relative min-h-screen flex items-center justify-center bg-cover bg-center px-4 py-6" style="background-image:
+
+================ services.html ================
+Line 717 | Type: img | Src: images/home2_luxury_bg.jpg
+  Alt: Luxury Grooming Experience
+  Context: ... observer.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] }); }); })();
+Line 784 | Type: img | Src: images/services_img_2.jpg
+  Alt: Oliver Poodle
+  Context: ... curb coordinates. Recommended Breed Specialists Poodle Mixes Golden Retrievers French Bulldogs Pomeranians Book Driveway Session Explore Care Details
+Line 886 | Type: bg | Src: images/service_full_grooming.png
+  Context: ... <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image:
+Line 911 | Type: bg | Src: images/service_spa_bath.png
+  Context: ... <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image:
+Line 936 | Type: bg | Src: images/service_puppy_grooming.jpg
+  Context: ... <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image:
+Line 961 | Type: bg | Src: images/home2_nail_paw.jpg
+  Context: ... <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700 opacity-60" style="background-image:
+Line 1186 | Type: img | Src: images/services_img_7.jpg
+  Alt: Happy dog spa session
+  Context: ... tWidth + 24 : 340; track.scrollLeft += dir * cardWidth; }; rafId = requestAnimationFrame(step); })();
+Line 1297 | Type: img | Src: images/home2_before_1.jpg
+  Alt: NO ALT
+  Context: ... ch. Transformation Showcase Elite Grooming Transformations Slide the interactive handle to witness the luxury standard of our styling transformations.
+Line 1304 | Type: img | Src: images/home2_after_1.jpg
+  Alt: NO ALT
+  Context: ... n Showcase Elite Grooming Transformations Slide the interactive handle to witness the luxury standard of our styling transformations. Before Treatment
+Line 1359 | Type: bg | Src: images/services_img_9.jpg
+  Context: ... section class="relative py-24 bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+
+================ testimonials.html ================
+Line 692 | Type: img | Src: images/testimonials_img_1.jpg
+  Alt: NO ALT
+  Context: ... rt groomers and custom therapies directly to your driveway. "The ozone bubble bath did wonders for Teddy's skin allergies. He smells clean for weeks!"
+Line 709 | Type: img | Src: images/testimonials_img_2.jpg
+  Alt: NO ALT
+  Context: ... clean for weeks!" Sarah Jenkins Teddy's Mom (Toy Poodle) "Incredibly professional. They parsed active Sprinter coordinates and arrived perfectly on ."
+Line 726 | Type: img | Src: images/testimonials_img_3.jpg
+  Alt: NO ALT
+  Context: ... d arrived perfectly on ." David Torres Bella's Dad (Golden Mix) "Absolutely stress-free. No cages, no barking kenneled dogs, just custom luxury care."
+Line 771 | Type: img | Src: images/testimonials_img_4.jpg
+  Alt: Featured Video Testimonial
+  Context: ... perience. From anxious puppies getting their first bath to elderly dogs needing extra tender care, see why we are Beverly Hills' preferred mobile spa.
+Line 783 | Type: img | Src: images/testimonials_img_1.jpg
+  Alt: NO ALT
+  Context: ... perience. From anxious puppies getting their first bath to elderly dogs needing extra tender care, see why we are Beverly Hills' preferred mobile spa.
+Line 801 | Type: img | Src: images/testimonials_img_5.jpg
+  Alt: NO ALT
+  Context: ... eeding extra tender care, see why we are Beverly Hills' preferred mobile spa. First Grooming Experience Coco & Emily R., West Hollywood Duration: 1:45
+Line 816 | Type: img | Src: images/testimonials_img_6.jpg
+  Alt: NO ALT
+  Context: ... eferred mobile spa. First Grooming Experience Coco & Emily R., West Hollywood Duration: 1:45 VIP Luxury Spa Review Teddy & Mark J., Beverly Hills 0:58
+Line 831 | Type: img | Src: images/testimonials_img_7.jpg
+  Alt: NO ALT
+  Context: ... R., West Hollywood Duration: 1:45 VIP Luxury Spa Review Teddy & Mark J., Beverly Hills 0:58 Stress-Free Grooming Story Rocky & Sophia G., Bel Air 1:20
+Line 877 | Type: img | Src: images/testimonials_img_1.jpg
+  Alt: NO ALT
+  Context: ... Love Letters Explore reviews written by our neighborhood clients. Every story represents our commitment to cage-free comfort and elite styling craft.
+Line 904 | Type: img | Src: images/testimonials_img_2.jpg
+  Alt: NO ALT
+  Context: ... a's separation anxiety! Emma was incredibly gentle, and the blueberry facial scrub is pure heaven. She came back smelling like a luxury flower field."
+Line 931 | Type: img | Src: images/testimonials_img_3.jpg
+  Alt: NO ALT
+  Context: ... s. The Sprinter van was self-contained, solar-powered, clean, and parked right on our driveway. The priority booking coordinates are absolute genius."
+Line 958 | Type: img | Src: images/testimonials_img_5.jpg
+  Alt: NO ALT
+  Context: ... , but the groomer Sophia used a gentle behavior conditioning sander that kept him completely calm. Best behavior specialists in the business is best!"
+Line 985 | Type: img | Src: images/testimonials_img_6.jpg
+  Alt: NO ALT
+  Context: ... service and immediate coordinate dispatch scheduling. Coco's coat is soft, shiny, and smells like premium vanilla lavender! We are lifelong members."
+Line 1012 | Type: img | Src: images/testimonials_img_8.jpg
+  Alt: NO ALT
+  Context: ... are "The chamomile oatmeal rinse did wonders for Lola's seasonal skin allergies. She didn't itch once all week. Simply incredible botanical formulas!"
+Line 1042 | Type: img | Src: images/testimonials_img_9.jpg
+  Alt: Before and After transformation
+  Context: ... "Buster had never been groomed in a mobile van before, but he was completely relaxed. He loved the ozone hydro-massage tub and Emma's sweet handling."
+Line 1112 | Type: img | Src: images/testimonials_img_10.jpg
+  Alt: NO ALT
+  Context: ... hborhood Community We are proudly active across social media, showcasing real, unedited grooming sessions and customer interactions. Instagram @pawspa
+Line 1132 | Type: img | Src: images/testimonials_img_11.jpg
+  Alt: NO ALT
+  Context: ... ustomer interactions. Instagram @pawspa "Best afternoon spa date! Bella smells like lavender #PawSpa" ❤️ 342 Likes 💬 28 Comments TikTok @pawspa_studio
+Line 1213 | Type: img | Src: images/testimonials_img_12.jpg
+  Alt: NO ALT
+  Context: ... py today! Thank you so much! 🙏" Verified Client Screenshot 1,800+ Happy Pets 2,500+ Grooms Completed 96.2% Customer Retention 5.0 / 5.0 Average rating
+Line 1239 | Type: img | Src: images/testimonials_img_13.jpg
+  Alt: NO ALT
+  Context: ... different salons, but nothing compares to PawSpa's personal care, cage-free setup, and absolute groomer passion. It's the highlight of Rocky's month!"
